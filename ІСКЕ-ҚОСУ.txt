@@ -1,0 +1,24 @@
+QALA Жүйе — толық жоба
+======================
+1) ЖЫЛДАМ ІСКЕ ҚОСУ (тек Python 3.10+):
+     Windows: start-python.bat     macOS/Linux: ./start-python.sh
+     → http://localhost:3000   (демо: demo@qala.kz / Demo2026!)
+   dist/ ішінде дайын интерфейс бар, ештеңе жинаудың қажеті жоқ.
+
+2) ИНТЕРФЕЙСТІ ӨЗГЕРТІП ҚАЙТА ЖИНАУ (Node.js 20+):
+     npm install
+     npm run build        → dist/ жаңарады
+   немесе start.bat / start.sh (npm install + build + іске қосу автоматты).
+
+3) ТЕСТТЕР:
+     cd python_app
+     QALA_ENABLE_QALAKARTA=1 python -m unittest tests.test_qala     (42 тест)
+
+ҚАЛТАЛАР
+  src/          — React + TypeScript интерфейсі (src/system — QALA Жүйе беттері)
+  python_app/   — Python сервер (тек стандартты кітапхана)
+  android/      — Android қосымшасы (Capacitor + Chaquopy)
+  desktop/      — Windows (Electron) нұсқасы
+  dist/         — дайын жиналған интерфейс
+  docs/         — есептер, диаграммалар (SWOT, DFD, BPMN, UML), видео-сценарий
+  .env.example  — баптау үлгісі (.env деп көшіріп толтырыңыз)
