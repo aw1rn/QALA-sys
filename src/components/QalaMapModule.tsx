@@ -91,6 +91,51 @@ function haversineMeters(lat1: number, lng1: number, lat2: number, lng2: number)
   return 2 * R * Math.asin(Math.sqrt(a));
 }
 
+
+// ── Құралдар: сызғыш және жеткізу маршрутын оңтайландыру (QalaDebug tour алгоритмі) ──
+function hvM(a: [number, number], b: [number, number]): number {
+  const R = 6371000, t = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * t, dLng = (b[1] - a[1]) * t;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(b[0] * t) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function pathLen(pts: Array<[number, number]>): number {
+  let d = 0;
+  for (let i = 1; i < pts.length; i++) d += hvM(pts[i - 1], pts[i]);
+  return d;
+}
+/** Жақын көрші + 2-opt: бірінші нүктеден басталатын ең қысқа айналым */
+function optimizeTour(pts: Array<[number, number]>): Array<[number, number]> {
+  if (pts.length < 3) return pts.slice();
+  const left = pts.slice(1);
+  const order: Array<[number, number]> = [pts[0]];
+  while (left.length) {
+    const cur = order[order.length - 1];
+    let bi = 0;
+    for (let i = 1; i < left.length; i++) if (hvM(cur, left[i]) < hvM(cur, left[bi])) bi = i;
+    order.push(left.splice(bi, 1)[0]);
+  }
+  let improved = true;
+  while (improved) {
+    improved = false;
+    for (let i = 1; i < order.length - 1; i++) {
+      for (let k = i + 1; k < order.length; k++) {
+        const a = order[i - 1], b = order[i], c = order[k], d = order[k + 1];
+        const before = hvM(a, b) + (d ? hvM(c, d) : 0);
+        const after = hvM(a, c) + (d ? hvM(b, d) : 0);
+        if (after + 0.5 < before) {
+          order.splice(i, k - i + 1, ...order.slice(i, k + 1).reverse());
+          improved = true;
+        }
+      }
+    }
+  }
+  return order;
+}
+function fmtDist(m: number): string {
+  return m >= 1000 ? `${(m / 1000).toFixed(2)} км` : `${Math.round(m)} м`;
+}
+
 function pointNearPolyline(
   lat: number,
   lng: number,
@@ -343,6 +388,9 @@ export function QalaMapModule({
   const [busFromId, setBusFromId] = useState<string>(ASTANA_PLACES[0]?.id || 'baiterek');
   const [busToId, setBusToId] = useState<string>(ASTANA_PLACES[2]?.id || 'expo');
   const [busTick, setBusTick] = useState(0);
+  const [mapTool, setMapTool] = useState<null | 'ruler' | 'tour'>(null);
+  const [toolPts, setToolPts] = useState<Array<[number, number]>>([]);
+  const [tourOptimized, setTourOptimized] = useState(false);
 
   const speakRu = useCallback((text: string, force = false) => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -1453,6 +1501,11 @@ export function QalaMapModule({
 
   const handleMapClick = useCallback(
     async (lat: number, lng: number) => {
+      if (mapTool) {
+        setToolPts((p) => [...p, [lat, lng]]);
+        setTourOptimized(false);
+        return;
+      }
       let resolvedAddress = `Астана (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
       let resolvedLandmark = '';
       try {
@@ -1519,7 +1572,7 @@ export function QalaMapModule({
       }
       setPickPinTarget(null);
     },
-    [onNotify, onSetManualLocation, pickPinTarget]
+    [mapTool, onNotify, onSetManualLocation, pickPinTarget]
   );
 
   // Қабаттар топтарға бөлінген және реттелген: әр нысан түрі — жеке қабат
@@ -1614,7 +1667,7 @@ export function QalaMapModule({
           trafficSegments={visibility.traffic ? ASTANA_TRAFFIC_SEGMENTS : []}
           incidents={showIncidents ? incidents : []}
           busRoute={mode === 'bus' ? selectedBusRoute : null}
-          routeCoordinates={mode !== 'bus' ? routeResult?.coordinates || [] : []}
+          routeCoordinates={mapTool && toolPts.length > 1 ? toolPts : mode !== 'bus' ? routeResult?.coordinates || [] : []}
           taxiEndpoints={
             mode === 'taxi' || routeResult?.coordinates?.length
               ? {
@@ -1634,9 +1687,11 @@ export function QalaMapModule({
           liveBuses={liveBuses}
           simCarPosition={simCarPosition}
           onSelectFeature={(f) => {
+            if (mapTool) { setToolPts((p) => [...p, [f.lat, f.lng] as [number, number]]); setTourOptimized(false); return; }
             setSelectedFeature(f);
             setShowBookmarkForm(false);
           }}
+          deliveryStops={toolPts.map((p, i) => ({ id: `t${i}`, name: mapTool === 'tour' ? (i === 0 ? 'Старт' : `Нүкте ${i}`) : `${i + 1}`, address: '', lat: p[0], lng: p[1], done: false }))}
           onMapClick={handleMapClick}
           onStatsLoaded={(s) => setQkStats(s)}
           onViewportChange={(lat, lng, z) => {
@@ -1665,7 +1720,7 @@ export function QalaMapModule({
           incidents={showIncidents ? incidents : []}
           tomtomLiveEnabled={visibility.tomtomLive && layersData.tomtomConfigured}
           busRoute={mode === 'bus' ? selectedBusRoute : null}
-          routeCoordinates={mode !== 'bus' ? routeResult?.coordinates || [] : []}
+          routeCoordinates={mapTool && toolPts.length > 1 ? toolPts : mode !== 'bus' ? routeResult?.coordinates || [] : []}
           taxiEndpoints={
             mode === 'taxi' || routeResult?.coordinates?.length
               ? {
@@ -1685,13 +1740,51 @@ export function QalaMapModule({
           liveBuses={liveBuses}
           simCarPosition={simCarPosition}
           onSelectFeature={(f) => {
+            if (mapTool) { setToolPts((p) => [...p, [f.lat, f.lng] as [number, number]]); setTourOptimized(false); return; }
             setSelectedFeature(f);
             setShowBookmarkForm(false);
           }}
+          deliveryStops={toolPts.map((p, i) => ({ id: `t${i}`, name: mapTool === 'tour' ? (i === 0 ? 'Старт' : `Нүкте ${i}`) : `${i + 1}`, address: '', lat: p[0], lng: p[1], done: false }))}
           onMapClick={handleMapClick}
           className="h-full w-full"
         />
       )}
+
+      {/* MAP TOOLS: RULER + DELIVERY TOUR */}
+      <div className="absolute bottom-44 right-3 z-[530] flex flex-col items-end gap-1.5">
+        <div className="flex gap-1.5">
+          {([['ruler', '📏 Сызғыш'], ['tour', '🚚 Жеткізу']] as const).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              data-testid={`tool-${k}`}
+              onClick={() => { setMapTool(mapTool === k ? null : k); setToolPts([]); setTourOptimized(false); }}
+              className={`rounded-xl px-2.5 py-1.5 text-[11px] font-bold shadow-lg backdrop-blur ${mapTool === k ? 'bg-orange-500 text-white' : 'bg-white/90 text-slate-800 dark:bg-slate-800/90 dark:text-slate-100'}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {mapTool && (
+          <div className="w-60 rounded-2xl bg-white/95 p-2.5 text-[11px] text-slate-800 shadow-xl dark:bg-slate-900/95 dark:text-slate-100">
+            <div className="font-bold">{mapTool === 'ruler' ? 'Қашықтықты өлшеу' : 'Жеткізу маршруты (TSP)'}</div>
+            <div className="mt-0.5 text-slate-500">Картаны басып нүкте қосыңыз · {toolPts.length} нүкте</div>
+            <div className="mt-1 font-mono text-sm font-bold text-orange-600" data-testid="tool-distance">{fmtDist(pathLen(toolPts))}</div>
+            {mapTool === 'tour' && toolPts.length > 1 && (
+              <div className="text-slate-500">≈ {Math.round(pathLen(toolPts) / 1000 / 25 * 60 + toolPts.length * 3)} мин (25 км/сағ + 3 мин/нүкте){tourOptimized ? ' · оңтайландырылды ✓' : ''}</div>
+            )}
+            <div className="mt-1.5 flex gap-1.5">
+              {mapTool === 'tour' && (
+                <button type="button" data-testid="tool-optimize" disabled={toolPts.length < 3}
+                  onClick={() => { setToolPts((p) => optimizeTour(p)); setTourOptimized(true); }}
+                  className="rounded-lg bg-emerald-600 px-2 py-1 font-bold text-white disabled:opacity-40">Оңтайландыру</button>
+              )}
+              <button type="button" onClick={() => setToolPts((p) => p.slice(0, -1))} className="rounded-lg bg-slate-200 px-2 py-1 font-bold dark:bg-slate-700">↶</button>
+              <button type="button" onClick={() => { setToolPts([]); setTourOptimized(false); }} className="rounded-lg bg-slate-200 px-2 py-1 font-bold dark:bg-slate-700">Тазалау</button>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* FLOATING LIVE RADAR / SERGEK, PARKED CAR OR ACTIVE PARKING TIMER BANNER */}
       <div className="pointer-events-none absolute top-3.5 left-1/2 z-[520] flex -translate-x-1/2 flex-col items-center gap-1.5">

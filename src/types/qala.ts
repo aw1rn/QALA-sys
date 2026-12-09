@@ -61,7 +61,8 @@ export interface AstanaPlace {
 export interface ApartmentListing {
   id: string;
   title: string;
-  rentType: 'Аренда' | 'Посуточно';
+  rentType: 'Аренда' | 'Посуточно' | 'Продажа';
+  url?: string;
   rooms: number;
   area: number;
   floor: string;

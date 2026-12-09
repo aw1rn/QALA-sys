@@ -17,7 +17,7 @@ import { AstanaMap } from './AstanaMap';
 
 /** krisha.kz-тегі нақты хабарландырулар (сүзгілер сақталады) */
 function krishaUrl(rentType: string, rooms: 'Все' | 1 | 2 | 3): string {
-  const base = rentType === 'Посуточно' ? 'https://krisha.kz/arenda/kvartiry-posutochno/astana/' : 'https://krisha.kz/arenda/kvartiry/astana/';
+  const base = rentType === 'Продажа' ? 'https://krisha.kz/prodazha/kvartiry/astana/' : rentType === 'Посуточно' ? 'https://krisha.kz/arenda/kvartiry-posutochno/astana/' : 'https://krisha.kz/arenda/kvartiry/astana/';
   return rooms === 'Все' ? base : `${base}?das[live.rooms]=${rooms}`;
 }
 
@@ -46,7 +46,7 @@ export function QalaUyModule({
   onBuildRouteTo,
   onNotify,
 }: QalaUyModuleProps) {
-  const [rentType, setRentType] = useState<'Все' | 'Аренда' | 'Посуточно'>('Аренда');
+  const [rentType, setRentType] = useState<'Все' | 'Аренда' | 'Посуточно' | 'Продажа'>('Аренда');
   const [roomsFilter, setRoomsFilter] = useState<'Все' | 1 | 2 | 3>('Все');
   const [priceMin, setPriceMin] = useState('');
   const [priceMax, setPriceMax] = useState('');
@@ -306,7 +306,7 @@ export function QalaUyModule({
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400 tabular-nums">
                 Найдено: {filteredApartments.length} · медиана{' '}
-                {medianPrice.toLocaleString('ru-RU')} ₸/мес
+                {medianPrice.toLocaleString('ru-RU')} ₸{rentType === 'Продажа' ? '' : rentType === 'Посуточно' ? '/сут' : '/мес'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -347,7 +347,7 @@ export function QalaUyModule({
           {/* Filters */}
           <div className="mt-3 space-y-2.5">
             <div className="flex flex-wrap gap-1.5">
-              {(['Аренда', 'Посуточно', 'Все'] as const).map((t) => (
+              {(['Аренда', 'Посуточно', 'Продажа', 'Все'] as const).map((t) => (
                 <button
                   key={t}
                   type="button"
@@ -472,7 +472,7 @@ export function QalaUyModule({
                       <div className="font-display text-sm font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                         {apt.price.toLocaleString('ru-RU')} ₸
                         <span className="font-normal text-slate-600 dark:text-slate-400">
-                          {apt.rentType === 'Посуточно' ? '/сут' : '/мес'}
+                          {apt.rentType === 'Продажа' ? '' : apt.rentType === 'Посуточно' ? '/сут' : '/мес'}
                         </span>
                         <span className="mx-1.5 text-slate-400">·</span>
                         <span className="font-medium text-slate-700 dark:text-slate-300">
@@ -589,7 +589,7 @@ export function QalaUyModule({
                   <span className="text-slate-600 dark:text-slate-400">Цена</span>
                   <span className="font-mono font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                     {selectedApt.price.toLocaleString('ru-RU')} ₸
-                    {selectedApt.rentType === 'Посуточно' ? '/сут' : '/мес'}
+                    {selectedApt.rentType === 'Продажа' ? '' : selectedApt.rentType === 'Посуточно' ? '/сут' : '/мес'}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -607,6 +607,12 @@ export function QalaUyModule({
                     {selectedApt.source}
                   </span>
                 </div>
+                {selectedApt.url && (
+                  <a href={selectedApt.url} target="_blank" rel="noopener noreferrer"
+                    className="mt-1 block rounded-xl bg-orange-500 px-3 py-2 text-center text-xs font-semibold text-white hover:bg-orange-600">
+                    Открыть объявление ↗
+                  </a>
+                )}
               </div>
 
               {nearbyInfra && (
