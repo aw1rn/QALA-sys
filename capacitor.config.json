@@ -1,0 +1,14 @@
+{
+  "appId": "kz.qala.app",
+  "appName": "QALA",
+  "webDir": "dist",
+  "server": {
+    "url": "http://127.0.0.1:3000",
+    "cleartext": true,
+    "allowNavigation": ["*"],
+    "androidScheme": "http"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

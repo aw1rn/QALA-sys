@@ -1,0 +1,1092 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── «Дала» (Steppe Glass) палитрасы ──────────────────────────────
+     slate → жылы қоңыр бейтарап түстер, sky/indigo → көгілдір (teal) акцент.
+     Барлық модуль бір стильге автоматты түрде көшеді. */
+  --color-slate-50: #faf5ee;
+  --color-slate-100: #f3eadf;
+  --color-slate-200: #e6d9c8;
+  --color-slate-300: #cdbba6;
+  --color-slate-400: #a8927b;
+  --color-slate-500: #86705a;
+  --color-slate-600: #6b5440;
+  --color-slate-700: #4e3a26;
+  --color-slate-800: #3b2a19;
+  --color-slate-900: #2a1d10;
+  --color-slate-950: #1a1109;
+
+  --color-sky-50: #effbf8;
+  --color-sky-100: #d3f3ec;
+  --color-sky-200: #a8e6da;
+  --color-sky-300: #72d1c3;
+  --color-sky-400: #3fb5a7;
+  --color-sky-500: #14918a;
+  --color-sky-600: #0f766e;
+  --color-sky-700: #115e59;
+  --color-sky-800: #134e4a;
+  --color-sky-900: #123f3c;
+  --color-sky-950: #062826;
+
+  --color-indigo-50: #effbf8;
+  --color-indigo-100: #d3f3ec;
+  --color-indigo-200: #a8e6da;
+  --color-indigo-300: #72d1c3;
+  --color-indigo-400: #2ea59a;
+  --color-indigo-500: #0f857c;
+  --color-indigo-600: #0f766e;
+  --color-indigo-700: #115e59;
+  --color-indigo-800: #134e4a;
+  --color-indigo-900: #123f3c;
+  --color-indigo-950: #062826;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: #2a1d10;
+    background-color: #f7eee2;
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html.dark,
+  html.dark body {
+    color: #f7eee2;
+    background-color: #14100c;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* «Дала» Liquid Glass canvas: құм түсті фон + күн (сарғыш), көк аспан, көгілдір шарлар */
+.qala-liquid-canvas {
+  background:
+    radial-gradient(circle at 92% 2%, rgba(253, 186, 116, 0.78) 0%, transparent 38%),
+    radial-gradient(circle at 4% 52%, rgba(94, 234, 212, 0.5) 0%, transparent 40%),
+    radial-gradient(circle at 70% 104%, rgba(147, 197, 253, 0.6) 0%, transparent 42%),
+    radial-gradient(circle at 40% 0%, rgba(254, 215, 170, 0.45) 0%, transparent 36%),
+    #f7eee2;
+  background-attachment: scroll;
+}
+
+/* Түнгі дала: жылы қараңғы фон */
+.dark .qala-liquid-canvas {
+  background:
+    radial-gradient(circle at 92% 2%, rgba(234, 88, 12, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 4% 52%, rgba(20, 184, 166, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 70% 104%, rgba(59, 130, 246, 0.14) 0%, transparent 44%),
+    #14100c;
+  background-attachment: scroll;
+}
+
+/* Liquid Glass Presets: Winter Astana, Night Baiterek, Steppe Dawn */
+.qala-liquid-canvas.preset-winter {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(186, 230, 253, 0.85) 0%, transparent 46%),
+    radial-gradient(circle at 84% 20%, rgba(224, 242, 254, 0.85) 0%, transparent 44%),
+    radial-gradient(circle at 60% 85%, rgba(147, 197, 253, 0.6) 0%, transparent 48%),
+    linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 48%, #dbeafe 100%);
+}
+.dark .qala-liquid-canvas.preset-winter {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 85% 22%, rgba(14, 165, 233, 0.18) 0%, transparent 44%),
+    linear-gradient(145deg, #061322 0%, #0b1c31 55%, #0f2540 100%);
+}
+
+.qala-liquid-canvas.preset-baiterek {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(253, 224, 71, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 75% 85%, rgba(129, 140, 248, 0.48) 0%, transparent 48%),
+    linear-gradient(135deg, #e0e7ff 0%, #fef3c7 52%, #dbeafe 100%);
+}
+.dark .qala-liquid-canvas.preset-baiterek {
+  background:
+    radial-gradient(circle at 18% 16%, rgba(245, 158, 11, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 84% 18%, rgba(59, 130, 246, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 50% 86%, rgba(168, 85, 247, 0.16) 0%, transparent 48%),
+    linear-gradient(145deg, #090b16 0%, #11162b 52%, #19152b 100%);
+}
+
+.qala-liquid-canvas.preset-steppe {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(253, 186, 116, 0.7) 0%, transparent 46%),
+    radial-gradient(circle at 86% 20%, rgba(167, 243, 208, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 65% 86%, rgba(252, 211, 77, 0.48) 0%, transparent 48%),
+    linear-gradient(135deg, #fef3c7 0%, #ecfdf5 52%, #ffedd5 100%);
+}
+.dark .qala-liquid-canvas.preset-steppe {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(249, 115, 22, 0.18) 0%, transparent 46%),
+    radial-gradient(circle at 84% 20%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+    linear-gradient(145deg, #120f0b 0%, #0f1a16 52%, #181410 100%);
+}
+
+/* Primary Liquid Glass Panel — жылы шыны */
+.liquid-glass {
+  background: linear-gradient(145deg, rgba(255, 252, 246, 0.66) 0%, rgba(255, 250, 242, 0.46) 100%);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 12px 40px -8px rgba(120, 72, 20, 0.14),
+    0 2px 6px -1px rgba(120, 72, 20, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.dark .liquid-glass {
+  background: linear-gradient(145deg, rgba(42, 30, 18, 0.72) 0%, rgba(26, 18, 10, 0.62) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 16px 40px -10px rgba(0, 0, 0, 0.55),
+    0 2px 8px -1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Nested / Interactive Glass Surface */
+.liquid-glass-subtle {
+  background: linear-gradient(145deg, rgba(255, 252, 246, 0.66) 0%, rgba(255, 250, 242, 0.4) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 4px 16px -4px rgba(30, 41, 59, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.liquid-glass-subtle:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+}
+
+.dark .liquid-glass-subtle {
+  background: linear-gradient(145deg, rgba(59, 42, 25, 0.62) 0%, rgba(36, 25, 14, 0.52) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 6px 18px -4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.dark .liquid-glass-subtle:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(42, 56, 80, 0.78) 0%,
+    rgba(23, 33, 54, 0.66) 100%
+  );
+}
+
+/* Harmonized dark glass readability for existing sub-modules */
+.dark .liquid-glass .text-slate-900,
+.dark .liquid-glass-subtle .text-slate-900 {
+  color: #f1f5f9;
+}
+
+.dark .liquid-glass .text-slate-800,
+.dark .liquid-glass-subtle .text-slate-800 {
+  color: #e2e8f0;
+}
+
+.dark .liquid-glass .text-slate-700,
+.dark .liquid-glass-subtle .text-slate-700 {
+  color: #cbd5e1;
+}
+
+.dark .liquid-glass .text-slate-600,
+.dark .liquid-glass-subtle .text-slate-600 {
+  color: #94a3b8;
+}
+
+.dark .liquid-glass .text-slate-500,
+.dark .liquid-glass-subtle .text-slate-500 {
+  color: #94a3b8;
+}
+
+.dark .liquid-glass input:not([type="range"]):not([type="checkbox"]),
+.dark .liquid-glass select,
+.dark .liquid-glass textarea {
+  background-color: rgba(15, 23, 42, 0.75);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.dark .liquid-glass input::placeholder,
+.dark .liquid-glass textarea::placeholder {
+  color: #94a3b8;
+}
+
+.dark .liquid-glass .bg-white\/70,
+.dark .liquid-glass .bg-white\/75,
+.dark .liquid-glass .bg-white\/80,
+.dark .liquid-glass .bg-white\/65,
+.dark .liquid-glass .bg-white\/60,
+.dark .liquid-glass .bg-white\/55,
+.dark .liquid-glass .bg-white\/50 {
+  background-color: rgba(30, 41, 59, 0.62);
+}
+
+.dark .liquid-glass .bg-white\/85,
+.dark .liquid-glass .bg-white\/90 {
+  background-color: rgba(51, 65, 85, 0.78);
+}
+
+/* Leaflet map container overrides for crisp Liquid Glass integration */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #e5ecf4 !important;
+}
+
+.dark .leaflet-container {
+  background: #0f172a !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(12px);
+  border-radius: 8px 0 0 0;
+  font-size: 10px !important;
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.82) !important;
+  color: #cbd5e1 !important;
+}
+
+.qala-price-pin {
+  background: rgba(15, 76, 58, 0.92);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+  white-space: nowrap;
+}
+
+.qala-price-pin.active {
+  background: #334155;
+  transform: scale(1.1);
+}
+
+.qala-parking-pin {
+  background: #2563eb;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 11px;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+}
+
+.qala-stop-pin {
+  background: #dc2626;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 9999px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.35);
+}
+
+.qala-camera-pin {
+  background: #7c3aed;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  border-radius: 7px;
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.38);
+  white-space: nowrap;
+}
+
+/* Custom minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.16);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(248, 250, 252, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Қошқар мүйіз өрнегі — «Дала» стилінің белгісі (декор) */
+.steppe-ornament {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120' viewBox='0 0 260 120' fill='none' stroke='%23c2410c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 100c0-40 30-60 50-40s-10 40-20 20M110 100c0-40 30-60 50-40s-10 40-20 20M210 100c0-40 30-60 50-40'/%3E%3Cpath d='M10 110h240'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* ───────────── Мобильді оңтайландыру ─────────────
+   1) Фон «fixed» қабатқа көшті: background-attachment: fixed iOS-та жұмыс істемейді,
+      Android-та әр айналдыруда бүкіл бетті қайта салады.
+   2) Телефонда шыны бұлыңғырлығы азаяды (GPU жүктемесі ~3 есе аз),
+      ішкі «subtle» панельдерде blur өшіріледі — сыртқы шыны жеткілікті.
+   3) Төменгі dock iPhone-ның «home indicator» аймағын ескереді. */
+.qala-liquid-canvas {
+  position: relative;
+  isolation: isolate;
+  background-attachment: scroll;
+}
+.qala-liquid-canvas::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: inherit;
+  background-attachment: scroll;
+  pointer-events: none;
+}
+.qala-liquid-canvas {
+  background-color: #f7eee2;
+}
+
+@media (max-width: 767px) {
+  .liquid-glass {
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    background: linear-gradient(145deg, rgba(255, 252, 246, 0.84) 0%, rgba(255, 250, 242, 0.72) 100%);
+  }
+  .dark .liquid-glass {
+    background: linear-gradient(145deg, rgba(42, 30, 18, 0.86) 0%, rgba(26, 18, 10, 0.8) 100%);
+  }
+  .liquid-glass .liquid-glass-subtle,
+  .liquid-glass-subtle {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  /* Ішкі шыны панельдер (мысалы, картаның үстіндегі) — blur-сыз, бірақ тығызырақ фон */
+  .liquid-glass .liquid-glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 252, 246, 0.92);
+  }
+  .dark .liquid-glass .liquid-glass {
+    background: rgba(36, 25, 14, 0.92);
+  }
+  .liquid-glass-subtle {
+    background: rgba(255, 252, 246, 0.72);
+  }
+  .dark .liquid-glass-subtle {
+    background: rgba(59, 42, 25, 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.qala-dock {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+@media (max-width: 639px) {
+  .qala-safe-top {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+}
+
+/* Экраннан тыс ауыр блоктарды браузер кейінге қалдырып салады */
+.qala-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+button, a, [role="button"] {
+  touch-action: manipulation;
+}
+
+/* Қабаттар парағы — телефонда мөлдір емес фон */
+.layers-sheet { background: rgba(251, 246, 239, 0.97) !important; }
+.dark .layers-sheet { background: rgba(28, 22, 16, 0.97) !important; }
+@media (min-width: 640px) { .layers-sheet { background: rgba(251, 246, 239, 0.9) !important; } .dark .layers-sheet { background: rgba(28, 22, 16, 0.9) !important; } }
+
+/* «Тағы» панелі: доктан жоғары қарай жайлап шығады */
+.qala-more-panel {
+  animation: qala-more-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes qala-more-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qala-more-panel {
+    animation: none;
+  }
+}
+
+/* ===== Android TV (10-фут интерфейс) ===== */
+/* main.tsx TV экранын анықтап, <html data-tv="1"> қояды. */
+html[data-tv="1"] {
+  font-size: 19px; /* rem-негізді мәтін мен аралықтарды ~1.2x үлкейтеді (алыстан оқуға) */
+}
+/* Шеттен қию (overscan) — TV экраны шеттерді кеседі, қауіпсіз маржа қосамыз */
+html[data-tv="1"] body {
+  padding: 2.2vh 2.2vw;
+  box-sizing: border-box;
+}
+/* D-pad (пульт) фокусы — әр басқарылатын элементте айқын шеңбер.
+   Tailwind-тің focus:outline-none-ін басып озамыз, сондықтан !important. */
+html[data-tv="1"] a:focus,
+html[data-tv="1"] button:focus,
+html[data-tv="1"] input:focus,
+html[data-tv="1"] select:focus,
+html[data-tv="1"] textarea:focus,
+html[data-tv="1"] [role="button"]:focus,
+html[data-tv="1"] [tabindex]:focus {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(255, 122, 24, 0.75) !important;
+  border-radius: 16px !important;
+  position: relative;
+  z-index: 5;
+  scroll-margin: 96px; /* фокус элемент көрінетін аймаққа айналдырылсын */
+}
+/* Төменгі док TV-де сәл жоғарырақ әрі ірілеу (overscan-нан шықпас үшін) */
+html[data-tv="1"] .qala-dock {
+  bottom: 3.5vh !important;
+  height: 4.6rem;
+}
+/* Фокус элементі экранда тегіс көрінуі үшін */
+html[data-tv="1"] * {
+  scroll-behavior: smooth;
+}
+
+/* ===== Бірыңғай батырма түсі (QALA брэнд — графит) ===== */
+button[class*="bg-rose-400 "],
+button[class$="bg-rose-400"],
+a[class*="bg-rose-400 "][class*="rounded"],
+a[class$="bg-rose-400"][class*="rounded"],
+button[class*="bg-rose-500 "],
+button[class$="bg-rose-500"],
+a[class*="bg-rose-500 "][class*="rounded"],
+a[class$="bg-rose-500"][class*="rounded"],
+button[class*="bg-rose-600 "],
+button[class$="bg-rose-600"],
+a[class*="bg-rose-600 "][class*="rounded"],
+a[class$="bg-rose-600"][class*="rounded"],
+button[class*="bg-rose-700 "],
+button[class$="bg-rose-700"],
+a[class*="bg-rose-700 "][class*="rounded"],
+a[class$="bg-rose-700"][class*="rounded"],
+button[class*="bg-red-400 "],
+button[class$="bg-red-400"],
+a[class*="bg-red-400 "][class*="rounded"],
+a[class$="bg-red-400"][class*="rounded"],
+button[class*="bg-red-500 "],
+button[class$="bg-red-500"],
+a[class*="bg-red-500 "][class*="rounded"],
+a[class$="bg-red-500"][class*="rounded"],
+button[class*="bg-red-600 "],
+button[class$="bg-red-600"],
+a[class*="bg-red-600 "][class*="rounded"],
+a[class$="bg-red-600"][class*="rounded"],
+button[class*="bg-red-700 "],
+button[class$="bg-red-700"],
+a[class*="bg-red-700 "][class*="rounded"],
+a[class$="bg-red-700"][class*="rounded"],
+button[class*="bg-emerald-400 "],
+button[class$="bg-emerald-400"],
+a[class*="bg-emerald-400 "][class*="rounded"],
+a[class$="bg-emerald-400"][class*="rounded"],
+button[class*="bg-emerald-500 "],
+button[class$="bg-emerald-500"],
+a[class*="bg-emerald-500 "][class*="rounded"],
+a[class$="bg-emerald-500"][class*="rounded"],
+button[class*="bg-emerald-600 "],
+button[class$="bg-emerald-600"],
+a[class*="bg-emerald-600 "][class*="rounded"],
+a[class$="bg-emerald-600"][class*="rounded"],
+button[class*="bg-emerald-700 "],
+button[class$="bg-emerald-700"],
+a[class*="bg-emerald-700 "][class*="rounded"],
+a[class$="bg-emerald-700"][class*="rounded"],
+button[class*="bg-green-400 "],
+button[class$="bg-green-400"],
+a[class*="bg-green-400 "][class*="rounded"],
+a[class$="bg-green-400"][class*="rounded"],
+button[class*="bg-green-500 "],
+button[class$="bg-green-500"],
+a[class*="bg-green-500 "][class*="rounded"],
+a[class$="bg-green-500"][class*="rounded"],
+button[class*="bg-green-600 "],
+button[class$="bg-green-600"],
+a[class*="bg-green-600 "][class*="rounded"],
+a[class$="bg-green-600"][class*="rounded"],
+button[class*="bg-green-700 "],
+button[class$="bg-green-700"],
+a[class*="bg-green-700 "][class*="rounded"],
+a[class$="bg-green-700"][class*="rounded"],
+button[class*="bg-sky-400 "],
+button[class$="bg-sky-400"],
+a[class*="bg-sky-400 "][class*="rounded"],
+a[class$="bg-sky-400"][class*="rounded"],
+button[class*="bg-sky-500 "],
+button[class$="bg-sky-500"],
+a[class*="bg-sky-500 "][class*="rounded"],
+a[class$="bg-sky-500"][class*="rounded"],
+button[class*="bg-sky-600 "],
+button[class$="bg-sky-600"],
+a[class*="bg-sky-600 "][class*="rounded"],
+a[class$="bg-sky-600"][class*="rounded"],
+button[class*="bg-sky-700 "],
+button[class$="bg-sky-700"],
+a[class*="bg-sky-700 "][class*="rounded"],
+a[class$="bg-sky-700"][class*="rounded"],
+button[class*="bg-blue-400 "],
+button[class$="bg-blue-400"],
+a[class*="bg-blue-400 "][class*="rounded"],
+a[class$="bg-blue-400"][class*="rounded"],
+button[class*="bg-blue-500 "],
+button[class$="bg-blue-500"],
+a[class*="bg-blue-500 "][class*="rounded"],
+a[class$="bg-blue-500"][class*="rounded"],
+button[class*="bg-blue-600 "],
+button[class$="bg-blue-600"],
+a[class*="bg-blue-600 "][class*="rounded"],
+a[class$="bg-blue-600"][class*="rounded"],
+button[class*="bg-blue-700 "],
+button[class$="bg-blue-700"],
+a[class*="bg-blue-700 "][class*="rounded"],
+a[class$="bg-blue-700"][class*="rounded"],
+button[class*="bg-indigo-400 "],
+button[class$="bg-indigo-400"],
+a[class*="bg-indigo-400 "][class*="rounded"],
+a[class$="bg-indigo-400"][class*="rounded"],
+button[class*="bg-indigo-500 "],
+button[class$="bg-indigo-500"],
+a[class*="bg-indigo-500 "][class*="rounded"],
+a[class$="bg-indigo-500"][class*="rounded"],
+button[class*="bg-indigo-600 "],
+button[class$="bg-indigo-600"],
+a[class*="bg-indigo-600 "][class*="rounded"],
+a[class$="bg-indigo-600"][class*="rounded"],
+button[class*="bg-indigo-700 "],
+button[class$="bg-indigo-700"],
+a[class*="bg-indigo-700 "][class*="rounded"],
+a[class$="bg-indigo-700"][class*="rounded"],
+button[class*="bg-violet-400 "],
+button[class$="bg-violet-400"],
+a[class*="bg-violet-400 "][class*="rounded"],
+a[class$="bg-violet-400"][class*="rounded"],
+button[class*="bg-violet-500 "],
+button[class$="bg-violet-500"],
+a[class*="bg-violet-500 "][class*="rounded"],
+a[class$="bg-violet-500"][class*="rounded"],
+button[class*="bg-violet-600 "],
+button[class$="bg-violet-600"],
+a[class*="bg-violet-600 "][class*="rounded"],
+a[class$="bg-violet-600"][class*="rounded"],
+button[class*="bg-violet-700 "],
+button[class$="bg-violet-700"],
+a[class*="bg-violet-700 "][class*="rounded"],
+a[class$="bg-violet-700"][class*="rounded"],
+button[class*="bg-purple-400 "],
+button[class$="bg-purple-400"],
+a[class*="bg-purple-400 "][class*="rounded"],
+a[class$="bg-purple-400"][class*="rounded"],
+button[class*="bg-purple-500 "],
+button[class$="bg-purple-500"],
+a[class*="bg-purple-500 "][class*="rounded"],
+a[class$="bg-purple-500"][class*="rounded"],
+button[class*="bg-purple-600 "],
+button[class$="bg-purple-600"],
+a[class*="bg-purple-600 "][class*="rounded"],
+a[class$="bg-purple-600"][class*="rounded"],
+button[class*="bg-purple-700 "],
+button[class$="bg-purple-700"],
+a[class*="bg-purple-700 "][class*="rounded"],
+a[class$="bg-purple-700"][class*="rounded"],
+button[class*="bg-amber-400 "],
+button[class$="bg-amber-400"],
+a[class*="bg-amber-400 "][class*="rounded"],
+a[class$="bg-amber-400"][class*="rounded"],
+button[class*="bg-amber-500 "],
+button[class$="bg-amber-500"],
+a[class*="bg-amber-500 "][class*="rounded"],
+a[class$="bg-amber-500"][class*="rounded"],
+button[class*="bg-amber-600 "],
+button[class$="bg-amber-600"],
+a[class*="bg-amber-600 "][class*="rounded"],
+a[class$="bg-amber-600"][class*="rounded"],
+button[class*="bg-amber-700 "],
+button[class$="bg-amber-700"],
+a[class*="bg-amber-700 "][class*="rounded"],
+a[class$="bg-amber-700"][class*="rounded"],
+button[class*="bg-yellow-400 "],
+button[class$="bg-yellow-400"],
+a[class*="bg-yellow-400 "][class*="rounded"],
+a[class$="bg-yellow-400"][class*="rounded"],
+button[class*="bg-yellow-500 "],
+button[class$="bg-yellow-500"],
+a[class*="bg-yellow-500 "][class*="rounded"],
+a[class$="bg-yellow-500"][class*="rounded"],
+button[class*="bg-yellow-600 "],
+button[class$="bg-yellow-600"],
+a[class*="bg-yellow-600 "][class*="rounded"],
+a[class$="bg-yellow-600"][class*="rounded"],
+button[class*="bg-yellow-700 "],
+button[class$="bg-yellow-700"],
+a[class*="bg-yellow-700 "][class*="rounded"],
+a[class$="bg-yellow-700"][class*="rounded"],
+button[class*="bg-teal-400 "],
+button[class$="bg-teal-400"],
+a[class*="bg-teal-400 "][class*="rounded"],
+a[class$="bg-teal-400"][class*="rounded"],
+button[class*="bg-teal-500 "],
+button[class$="bg-teal-500"],
+a[class*="bg-teal-500 "][class*="rounded"],
+a[class$="bg-teal-500"][class*="rounded"],
+button[class*="bg-teal-600 "],
+button[class$="bg-teal-600"],
+a[class*="bg-teal-600 "][class*="rounded"],
+a[class$="bg-teal-600"][class*="rounded"],
+button[class*="bg-teal-700 "],
+button[class$="bg-teal-700"],
+a[class*="bg-teal-700 "][class*="rounded"],
+a[class$="bg-teal-700"][class*="rounded"],
+button[class*="bg-cyan-400 "],
+button[class$="bg-cyan-400"],
+a[class*="bg-cyan-400 "][class*="rounded"],
+a[class$="bg-cyan-400"][class*="rounded"],
+button[class*="bg-cyan-500 "],
+button[class$="bg-cyan-500"],
+a[class*="bg-cyan-500 "][class*="rounded"],
+a[class$="bg-cyan-500"][class*="rounded"],
+button[class*="bg-cyan-600 "],
+button[class$="bg-cyan-600"],
+a[class*="bg-cyan-600 "][class*="rounded"],
+a[class$="bg-cyan-600"][class*="rounded"],
+button[class*="bg-cyan-700 "],
+button[class$="bg-cyan-700"],
+a[class*="bg-cyan-700 "][class*="rounded"],
+a[class$="bg-cyan-700"][class*="rounded"],
+button[class*="bg-pink-400 "],
+button[class$="bg-pink-400"],
+a[class*="bg-pink-400 "][class*="rounded"],
+a[class$="bg-pink-400"][class*="rounded"],
+button[class*="bg-pink-500 "],
+button[class$="bg-pink-500"],
+a[class*="bg-pink-500 "][class*="rounded"],
+a[class$="bg-pink-500"][class*="rounded"],
+button[class*="bg-pink-600 "],
+button[class$="bg-pink-600"],
+a[class*="bg-pink-600 "][class*="rounded"],
+a[class$="bg-pink-600"][class*="rounded"],
+button[class*="bg-pink-700 "],
+button[class$="bg-pink-700"],
+a[class*="bg-pink-700 "][class*="rounded"],
+a[class$="bg-pink-700"][class*="rounded"],
+button[class*="bg-fuchsia-400 "],
+button[class$="bg-fuchsia-400"],
+a[class*="bg-fuchsia-400 "][class*="rounded"],
+a[class$="bg-fuchsia-400"][class*="rounded"],
+button[class*="bg-fuchsia-500 "],
+button[class$="bg-fuchsia-500"],
+a[class*="bg-fuchsia-500 "][class*="rounded"],
+a[class$="bg-fuchsia-500"][class*="rounded"],
+button[class*="bg-fuchsia-600 "],
+button[class$="bg-fuchsia-600"],
+a[class*="bg-fuchsia-600 "][class*="rounded"],
+a[class$="bg-fuchsia-600"][class*="rounded"],
+button[class*="bg-fuchsia-700 "],
+button[class$="bg-fuchsia-700"],
+a[class*="bg-fuchsia-700 "][class*="rounded"],
+a[class$="bg-fuchsia-700"][class*="rounded"],
+button[class*="bg-lime-400 "],
+button[class$="bg-lime-400"],
+a[class*="bg-lime-400 "][class*="rounded"],
+a[class$="bg-lime-400"][class*="rounded"],
+button[class*="bg-lime-500 "],
+button[class$="bg-lime-500"],
+a[class*="bg-lime-500 "][class*="rounded"],
+a[class$="bg-lime-500"][class*="rounded"],
+button[class*="bg-lime-600 "],
+button[class$="bg-lime-600"],
+a[class*="bg-lime-600 "][class*="rounded"],
+a[class$="bg-lime-600"][class*="rounded"],
+button[class*="bg-lime-700 "],
+button[class$="bg-lime-700"],
+a[class*="bg-lime-700 "][class*="rounded"],
+a[class$="bg-lime-700"][class*="rounded"],
+button[class*="bg-orange-400 "],
+button[class$="bg-orange-400"],
+a[class*="bg-orange-400 "][class*="rounded"],
+a[class$="bg-orange-400"][class*="rounded"],
+button[class*="bg-orange-500 "],
+button[class$="bg-orange-500"],
+a[class*="bg-orange-500 "][class*="rounded"],
+a[class$="bg-orange-500"][class*="rounded"],
+button[class*="bg-orange-600 "],
+button[class$="bg-orange-600"],
+a[class*="bg-orange-600 "][class*="rounded"],
+a[class$="bg-orange-600"][class*="rounded"],
+button[class*="bg-orange-700 "],
+button[class$="bg-orange-700"],
+a[class*="bg-orange-700 "][class*="rounded"],
+a[class$="bg-orange-700"][class*="rounded"],
+button[class*="bg-gradient-to-"],
+a[class*="bg-gradient-to-"][class*="rounded"] {
+  background-color: #334155 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+button[class*="bg-rose-400 "]:hover,
+button[class$="bg-rose-400"]:hover,
+a[class*="bg-rose-400 "][class*="rounded"]:hover,
+a[class$="bg-rose-400"][class*="rounded"]:hover,
+button[class*="bg-rose-500 "]:hover,
+button[class$="bg-rose-500"]:hover,
+a[class*="bg-rose-500 "][class*="rounded"]:hover,
+a[class$="bg-rose-500"][class*="rounded"]:hover,
+button[class*="bg-rose-600 "]:hover,
+button[class$="bg-rose-600"]:hover,
+a[class*="bg-rose-600 "][class*="rounded"]:hover,
+a[class$="bg-rose-600"][class*="rounded"]:hover,
+button[class*="bg-rose-700 "]:hover,
+button[class$="bg-rose-700"]:hover,
+a[class*="bg-rose-700 "][class*="rounded"]:hover,
+a[class$="bg-rose-700"][class*="rounded"]:hover,
+button[class*="bg-red-400 "]:hover,
+button[class$="bg-red-400"]:hover,
+a[class*="bg-red-400 "][class*="rounded"]:hover,
+a[class$="bg-red-400"][class*="rounded"]:hover,
+button[class*="bg-red-500 "]:hover,
+button[class$="bg-red-500"]:hover,
+a[class*="bg-red-500 "][class*="rounded"]:hover,
+a[class$="bg-red-500"][class*="rounded"]:hover,
+button[class*="bg-red-600 "]:hover,
+button[class$="bg-red-600"]:hover,
+a[class*="bg-red-600 "][class*="rounded"]:hover,
+a[class$="bg-red-600"][class*="rounded"]:hover,
+button[class*="bg-red-700 "]:hover,
+button[class$="bg-red-700"]:hover,
+a[class*="bg-red-700 "][class*="rounded"]:hover,
+a[class$="bg-red-700"][class*="rounded"]:hover,
+button[class*="bg-emerald-400 "]:hover,
+button[class$="bg-emerald-400"]:hover,
+a[class*="bg-emerald-400 "][class*="rounded"]:hover,
+a[class$="bg-emerald-400"][class*="rounded"]:hover,
+button[class*="bg-emerald-500 "]:hover,
+button[class$="bg-emerald-500"]:hover,
+a[class*="bg-emerald-500 "][class*="rounded"]:hover,
+a[class$="bg-emerald-500"][class*="rounded"]:hover,
+button[class*="bg-emerald-600 "]:hover,
+button[class$="bg-emerald-600"]:hover,
+a[class*="bg-emerald-600 "][class*="rounded"]:hover,
+a[class$="bg-emerald-600"][class*="rounded"]:hover,
+button[class*="bg-emerald-700 "]:hover,
+button[class$="bg-emerald-700"]:hover,
+a[class*="bg-emerald-700 "][class*="rounded"]:hover,
+a[class$="bg-emerald-700"][class*="rounded"]:hover,
+button[class*="bg-green-400 "]:hover,
+button[class$="bg-green-400"]:hover,
+a[class*="bg-green-400 "][class*="rounded"]:hover,
+a[class$="bg-green-400"][class*="rounded"]:hover,
+button[class*="bg-green-500 "]:hover,
+button[class$="bg-green-500"]:hover,
+a[class*="bg-green-500 "][class*="rounded"]:hover,
+a[class$="bg-green-500"][class*="rounded"]:hover,
+button[class*="bg-green-600 "]:hover,
+button[class$="bg-green-600"]:hover,
+a[class*="bg-green-600 "][class*="rounded"]:hover,
+a[class$="bg-green-600"][class*="rounded"]:hover,
+button[class*="bg-green-700 "]:hover,
+button[class$="bg-green-700"]:hover,
+a[class*="bg-green-700 "][class*="rounded"]:hover,
+a[class$="bg-green-700"][class*="rounded"]:hover,
+button[class*="bg-sky-400 "]:hover,
+button[class$="bg-sky-400"]:hover,
+a[class*="bg-sky-400 "][class*="rounded"]:hover,
+a[class$="bg-sky-400"][class*="rounded"]:hover,
+button[class*="bg-sky-500 "]:hover,
+button[class$="bg-sky-500"]:hover,
+a[class*="bg-sky-500 "][class*="rounded"]:hover,
+a[class$="bg-sky-500"][class*="rounded"]:hover,
+button[class*="bg-sky-600 "]:hover,
+button[class$="bg-sky-600"]:hover,
+a[class*="bg-sky-600 "][class*="rounded"]:hover,
+a[class$="bg-sky-600"][class*="rounded"]:hover,
+button[class*="bg-sky-700 "]:hover,
+button[class$="bg-sky-700"]:hover,
+a[class*="bg-sky-700 "][class*="rounded"]:hover,
+a[class$="bg-sky-700"][class*="rounded"]:hover,
+button[class*="bg-blue-400 "]:hover,
+button[class$="bg-blue-400"]:hover,
+a[class*="bg-blue-400 "][class*="rounded"]:hover,
+a[class$="bg-blue-400"][class*="rounded"]:hover,
+button[class*="bg-blue-500 "]:hover,
+button[class$="bg-blue-500"]:hover,
+a[class*="bg-blue-500 "][class*="rounded"]:hover,
+a[class$="bg-blue-500"][class*="rounded"]:hover,
+button[class*="bg-blue-600 "]:hover,
+button[class$="bg-blue-600"]:hover,
+a[class*="bg-blue-600 "][class*="rounded"]:hover,
+a[class$="bg-blue-600"][class*="rounded"]:hover,
+button[class*="bg-blue-700 "]:hover,
+button[class$="bg-blue-700"]:hover,
+a[class*="bg-blue-700 "][class*="rounded"]:hover,
+a[class$="bg-blue-700"][class*="rounded"]:hover,
+button[class*="bg-indigo-400 "]:hover,
+button[class$="bg-indigo-400"]:hover,
+a[class*="bg-indigo-400 "][class*="rounded"]:hover,
+a[class$="bg-indigo-400"][class*="rounded"]:hover,
+button[class*="bg-indigo-500 "]:hover,
+button[class$="bg-indigo-500"]:hover,
+a[class*="bg-indigo-500 "][class*="rounded"]:hover,
+a[class$="bg-indigo-500"][class*="rounded"]:hover,
+button[class*="bg-indigo-600 "]:hover,
+button[class$="bg-indigo-600"]:hover,
+a[class*="bg-indigo-600 "][class*="rounded"]:hover,
+a[class$="bg-indigo-600"][class*="rounded"]:hover,
+button[class*="bg-indigo-700 "]:hover,
+button[class$="bg-indigo-700"]:hover,
+a[class*="bg-indigo-700 "][class*="rounded"]:hover,
+a[class$="bg-indigo-700"][class*="rounded"]:hover,
+button[class*="bg-violet-400 "]:hover,
+button[class$="bg-violet-400"]:hover,
+a[class*="bg-violet-400 "][class*="rounded"]:hover,
+a[class$="bg-violet-400"][class*="rounded"]:hover,
+button[class*="bg-violet-500 "]:hover,
+button[class$="bg-violet-500"]:hover,
+a[class*="bg-violet-500 "][class*="rounded"]:hover,
+a[class$="bg-violet-500"][class*="rounded"]:hover,
+button[class*="bg-violet-600 "]:hover,
+button[class$="bg-violet-600"]:hover,
+a[class*="bg-violet-600 "][class*="rounded"]:hover,
+a[class$="bg-violet-600"][class*="rounded"]:hover,
+button[class*="bg-violet-700 "]:hover,
+button[class$="bg-violet-700"]:hover,
+a[class*="bg-violet-700 "][class*="rounded"]:hover,
+a[class$="bg-violet-700"][class*="rounded"]:hover,
+button[class*="bg-purple-400 "]:hover,
+button[class$="bg-purple-400"]:hover,
+a[class*="bg-purple-400 "][class*="rounded"]:hover,
+a[class$="bg-purple-400"][class*="rounded"]:hover,
+button[class*="bg-purple-500 "]:hover,
+button[class$="bg-purple-500"]:hover,
+a[class*="bg-purple-500 "][class*="rounded"]:hover,
+a[class$="bg-purple-500"][class*="rounded"]:hover,
+button[class*="bg-purple-600 "]:hover,
+button[class$="bg-purple-600"]:hover,
+a[class*="bg-purple-600 "][class*="rounded"]:hover,
+a[class$="bg-purple-600"][class*="rounded"]:hover,
+button[class*="bg-purple-700 "]:hover,
+button[class$="bg-purple-700"]:hover,
+a[class*="bg-purple-700 "][class*="rounded"]:hover,
+a[class$="bg-purple-700"][class*="rounded"]:hover,
+button[class*="bg-amber-400 "]:hover,
+button[class$="bg-amber-400"]:hover,
+a[class*="bg-amber-400 "][class*="rounded"]:hover,
+a[class$="bg-amber-400"][class*="rounded"]:hover,
+button[class*="bg-amber-500 "]:hover,
+button[class$="bg-amber-500"]:hover,
+a[class*="bg-amber-500 "][class*="rounded"]:hover,
+a[class$="bg-amber-500"][class*="rounded"]:hover,
+button[class*="bg-amber-600 "]:hover,
+button[class$="bg-amber-600"]:hover,
+a[class*="bg-amber-600 "][class*="rounded"]:hover,
+a[class$="bg-amber-600"][class*="rounded"]:hover,
+button[class*="bg-amber-700 "]:hover,
+button[class$="bg-amber-700"]:hover,
+a[class*="bg-amber-700 "][class*="rounded"]:hover,
+a[class$="bg-amber-700"][class*="rounded"]:hover,
+button[class*="bg-yellow-400 "]:hover,
+button[class$="bg-yellow-400"]:hover,
+a[class*="bg-yellow-400 "][class*="rounded"]:hover,
+a[class$="bg-yellow-400"][class*="rounded"]:hover,
+button[class*="bg-yellow-500 "]:hover,
+button[class$="bg-yellow-500"]:hover,
+a[class*="bg-yellow-500 "][class*="rounded"]:hover,
+a[class$="bg-yellow-500"][class*="rounded"]:hover,
+button[class*="bg-yellow-600 "]:hover,
+button[class$="bg-yellow-600"]:hover,
+a[class*="bg-yellow-600 "][class*="rounded"]:hover,
+a[class$="bg-yellow-600"][class*="rounded"]:hover,
+button[class*="bg-yellow-700 "]:hover,
+button[class$="bg-yellow-700"]:hover,
+a[class*="bg-yellow-700 "][class*="rounded"]:hover,
+a[class$="bg-yellow-700"][class*="rounded"]:hover,
+button[class*="bg-teal-400 "]:hover,
+button[class$="bg-teal-400"]:hover,
+a[class*="bg-teal-400 "][class*="rounded"]:hover,
+a[class$="bg-teal-400"][class*="rounded"]:hover,
+button[class*="bg-teal-500 "]:hover,
+button[class$="bg-teal-500"]:hover,
+a[class*="bg-teal-500 "][class*="rounded"]:hover,
+a[class$="bg-teal-500"][class*="rounded"]:hover,
+button[class*="bg-teal-600 "]:hover,
+button[class$="bg-teal-600"]:hover,
+a[class*="bg-teal-600 "][class*="rounded"]:hover,
+a[class$="bg-teal-600"][class*="rounded"]:hover,
+button[class*="bg-teal-700 "]:hover,
+button[class$="bg-teal-700"]:hover,
+a[class*="bg-teal-700 "][class*="rounded"]:hover,
+a[class$="bg-teal-700"][class*="rounded"]:hover,
+button[class*="bg-cyan-400 "]:hover,
+button[class$="bg-cyan-400"]:hover,
+a[class*="bg-cyan-400 "][class*="rounded"]:hover,
+a[class$="bg-cyan-400"][class*="rounded"]:hover,
+button[class*="bg-cyan-500 "]:hover,
+button[class$="bg-cyan-500"]:hover,
+a[class*="bg-cyan-500 "][class*="rounded"]:hover,
+a[class$="bg-cyan-500"][class*="rounded"]:hover,
+button[class*="bg-cyan-600 "]:hover,
+button[class$="bg-cyan-600"]:hover,
+a[class*="bg-cyan-600 "][class*="rounded"]:hover,
+a[class$="bg-cyan-600"][class*="rounded"]:hover,
+button[class*="bg-cyan-700 "]:hover,
+button[class$="bg-cyan-700"]:hover,
+a[class*="bg-cyan-700 "][class*="rounded"]:hover,
+a[class$="bg-cyan-700"][class*="rounded"]:hover,
+button[class*="bg-pink-400 "]:hover,
+button[class$="bg-pink-400"]:hover,
+a[class*="bg-pink-400 "][class*="rounded"]:hover,
+a[class$="bg-pink-400"][class*="rounded"]:hover,
+button[class*="bg-pink-500 "]:hover,
+button[class$="bg-pink-500"]:hover,
+a[class*="bg-pink-500 "][class*="rounded"]:hover,
+a[class$="bg-pink-500"][class*="rounded"]:hover,
+button[class*="bg-pink-600 "]:hover,
+button[class$="bg-pink-600"]:hover,
+a[class*="bg-pink-600 "][class*="rounded"]:hover,
+a[class$="bg-pink-600"][class*="rounded"]:hover,
+button[class*="bg-pink-700 "]:hover,
+button[class$="bg-pink-700"]:hover,
+a[class*="bg-pink-700 "][class*="rounded"]:hover,
+a[class$="bg-pink-700"][class*="rounded"]:hover,
+button[class*="bg-fuchsia-400 "]:hover,
+button[class$="bg-fuchsia-400"]:hover,
+a[class*="bg-fuchsia-400 "][class*="rounded"]:hover,
+a[class$="bg-fuchsia-400"][class*="rounded"]:hover,
+button[class*="bg-fuchsia-500 "]:hover,
+button[class$="bg-fuchsia-500"]:hover,
+a[class*="bg-fuchsia-500 "][class*="rounded"]:hover,
+a[class$="bg-fuchsia-500"][class*="rounded"]:hover,
+button[class*="bg-fuchsia-600 "]:hover,
+button[class$="bg-fuchsia-600"]:hover,
+a[class*="bg-fuchsia-600 "][class*="rounded"]:hover,
+a[class$="bg-fuchsia-600"][class*="rounded"]:hover,
+button[class*="bg-fuchsia-700 "]:hover,
+button[class$="bg-fuchsia-700"]:hover,
+a[class*="bg-fuchsia-700 "][class*="rounded"]:hover,
+a[class$="bg-fuchsia-700"][class*="rounded"]:hover,
+button[class*="bg-lime-400 "]:hover,
+button[class$="bg-lime-400"]:hover,
+a[class*="bg-lime-400 "][class*="rounded"]:hover,
+a[class$="bg-lime-400"][class*="rounded"]:hover,
+button[class*="bg-lime-500 "]:hover,
+button[class$="bg-lime-500"]:hover,
+a[class*="bg-lime-500 "][class*="rounded"]:hover,
+a[class$="bg-lime-500"][class*="rounded"]:hover,
+button[class*="bg-lime-600 "]:hover,
+button[class$="bg-lime-600"]:hover,
+a[class*="bg-lime-600 "][class*="rounded"]:hover,
+a[class$="bg-lime-600"][class*="rounded"]:hover,
+button[class*="bg-lime-700 "]:hover,
+button[class$="bg-lime-700"]:hover,
+a[class*="bg-lime-700 "][class*="rounded"]:hover,
+a[class$="bg-lime-700"][class*="rounded"]:hover,
+button[class*="bg-orange-400 "]:hover,
+button[class$="bg-orange-400"]:hover,
+a[class*="bg-orange-400 "][class*="rounded"]:hover,
+a[class$="bg-orange-400"][class*="rounded"]:hover,
+button[class*="bg-orange-500 "]:hover,
+button[class$="bg-orange-500"]:hover,
+a[class*="bg-orange-500 "][class*="rounded"]:hover,
+a[class$="bg-orange-500"][class*="rounded"]:hover,
+button[class*="bg-orange-600 "]:hover,
+button[class$="bg-orange-600"]:hover,
+a[class*="bg-orange-600 "][class*="rounded"]:hover,
+a[class$="bg-orange-600"][class*="rounded"]:hover,
+button[class*="bg-orange-700 "]:hover,
+button[class$="bg-orange-700"]:hover,
+a[class*="bg-orange-700 "][class*="rounded"]:hover,
+a[class$="bg-orange-700"][class*="rounded"]:hover,
+button[class*="bg-gradient-to-"]:hover,
+a[class*="bg-gradient-to-"][class*="rounded"]:hover {
+  background-color: #1e293b !important;
+}
+/* Ерекше (arbitrary) түсті батырмалар: Telegram көгі, кино сарысы т.б. */
+:is(button, a[class*="rounded"])[class*="bg-[#229ED9]"],
+:is(button, a[class*="rounded"])[class*="bg-[#1b8cc2]"],
+:is(button, a[class*="rounded"])[class*="bg-[#E5A93C]"],
+:is(button, a[class*="rounded"])[class*="bg-[#F0B84D]"] {
+  background-color: #334155 !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+:is(button, a[class*="rounded"])[class*="bg-[#229ED9]"]:hover,
+:is(button, a[class*="rounded"])[class*="bg-[#1b8cc2]"]:hover,
+:is(button, a[class*="rounded"])[class*="bg-[#E5A93C]"]:hover,
+:is(button, a[class*="rounded"])[class*="bg-[#F0B84D]"]:hover {
+  background-color: #1e293b !important;
+}

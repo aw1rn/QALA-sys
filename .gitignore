@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+# Жергілікті дерекқор (пайдаланушы деректері)
+data/qala.db
+data/qala.db-*
+# Жиналған exe
+release-exe/

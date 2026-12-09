@@ -1,0 +1,54 @@
+{
+  "name": "qala",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "api": "python python_app/server.py",
+    "build": "vite build",
+    "start": "node scripts/setup.mjs --run",
+    "test": "python -m unittest discover -s python_app/tests -v",
+    "lint": "tsc --noEmit",
+    "preview": "vite preview",
+    "build:exe": "node scripts/setup.mjs && python desktop/build_exe.py",
+    "clean": "rm -rf dist",
+    "postinstall": "node scripts/setup.mjs --after-install"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/leaflet": "^1.9.22",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pdfmake": "^0.3.5",
+    "@vitejs/plugin-react": "^6.1.1",
+    "hls.js": "^1.7.4",
+    "jszip": "^3.10.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "pdfmake": "^0.3.15",
+    "qrcode-generator": "^1.4.4",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.27.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "private": true,
+  "description": "QALA — городской супер-сервис Астаны (React + Python)",
+  "engines": {
+    "node": ">=20"
+  }
+}
