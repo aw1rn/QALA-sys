@@ -2,7 +2,7 @@ export type SysLang = 'kk' | 'ru';
 
 const kk = {
   appTitle: 'Qala Жүйе',
-  appSubtitle: 'Астанада аудан мен баспана таңдауға көмекші',
+  appSubtitle: 'Астананың қалалық супер-сервисі: автобус, карта, Qala Pay',
   // auth
   login: 'Кіру',
   register: 'Тіркелу',
@@ -257,7 +257,7 @@ type Dict = typeof kk;
 
 const ru: Dict = {
   appTitle: 'Qala Система',
-  appSubtitle: 'Помощник в выборе района и жилья в Астане',
+  appSubtitle: 'Городской супер-сервис Астаны: автобусы, карта, Qala Pay',
   login: 'Войти',
   register: 'Регистрация',
   logout: 'Выйти',

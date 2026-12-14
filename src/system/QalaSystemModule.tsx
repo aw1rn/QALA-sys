@@ -63,7 +63,10 @@ export function QalaSystemModule({
   onClose,
   onOpenSection,
   initialTab = 'home',
+  profileOnly = false,
 }: {
+  /** Тұрғындарға тек профиль (аудан мен өтініштер QALA-дан алынды) */
+  profileOnly?: boolean;
   user: SysUser;
   setUser: (u: SysUser) => void;
   lang: SysLang;
@@ -73,7 +76,12 @@ export function QalaSystemModule({
   initialTab?: SysTab;
 }) {
   const t = DICTS[lang];
-  const startTab: SysTab = user.role === 'executor' && (initialTab === 'home' || initialTab === 'requests') ? 'work' : initialTab;
+  const citizenProfileOnly = profileOnly && user.role !== 'admin' && user.role !== 'executor';
+  const startTab: SysTab = citizenProfileOnly
+    ? 'profile'
+    : user.role === 'executor' && (initialTab === 'home' || initialTab === 'requests')
+    ? 'work'
+    : initialTab;
   const [tab, setTab] = useState<SysTab>(startTab);
   useEffect(() => setTab(startTab), [startTab]);
   const [trail, setTrail] = useState<SysTab[]>([]);
@@ -111,6 +119,10 @@ export function QalaSystemModule({
     []
   );
   const back = () => {
+    if (citizenProfileOnly) {
+      onClose();
+      return;
+    }
     setTrail((tr) => {
       const prev = tr[tr.length - 1];
       if (prev) setTab(prev);
@@ -169,7 +181,9 @@ export function QalaSystemModule({
     { id: 'reports', label: t.reports, icon: FileDown },
     { id: 'admin', label: t.admin, icon: ShieldCheck, admin: true },
   ];
-  const visibleNav = nav.filter((n) => (!n.admin || user.role === 'admin') && (!n.executor || isExecutor) && (!n.citizen || !isExecutor));
+  const visibleNav = citizenProfileOnly
+    ? nav.filter((n) => n.id === 'profile')
+    : nav.filter((n) => (!n.admin || user.role === 'admin') && (!n.executor || isExecutor) && (!n.citizen || !isExecutor));
   const current = nav.find((n) => n.id === tab)!;
 
   return (
@@ -180,7 +194,7 @@ export function QalaSystemModule({
           <button
             type="button"
             onClick={back}
-            disabled={tab === 'home' && !trail.length}
+            disabled={!citizenProfileOnly && tab === 'home' && !trail.length}
             aria-label={t.back}
             title={t.back}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[18px] text-slate-700 hover:bg-white/60 disabled:opacity-35 dark:text-slate-300 dark:hover:bg-white/10"
@@ -220,7 +234,7 @@ export function QalaSystemModule({
           </button>
           <button
             type="button"
-            onClick={tab === 'home' ? onClose : () => go('home')}
+            onClick={tab === 'home' || citizenProfileOnly ? onClose : () => go('home')}
             aria-label={t.close}
             title={tab === 'home' ? t.closeSystem : t.close}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[18px] text-slate-500 hover:bg-white/60 dark:hover:bg-white/10"

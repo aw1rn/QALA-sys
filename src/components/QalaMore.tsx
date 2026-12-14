@@ -5,8 +5,10 @@
  * Түстер ұстамды, liquid glass стилі.
  */
 import {
+  Activity,
   Building2,
   Bus,
+  ExternalLink,
   ChevronRight,
   CloudSun,
   Coins,
@@ -28,6 +30,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { QalaSection } from '../types/qala';
+import { QINO_URL, SPORT_URL } from '../data/externalApps';
 
 export type MoreLang = 'kk' | 'ru' | 'en';
 type Tr = Record<MoreLang, string>;
@@ -37,6 +40,8 @@ type StatKey = 'appeals' | 'weather' | 'pay' | 'movies' | 'events' | 'radio' | '
 export interface MoreTarget {
   section: QalaSection;
   sysTab?: 'appeals_map';
+  /** бөлек сайт — жаңа қойындыда ашылады */
+  href?: string;
 }
 
 interface ServiceDef {
@@ -60,33 +65,30 @@ const GROUPS: Array<{ id: GroupId; title: Tr; icon: typeof LayoutGrid }> = [
 ];
 
 export const MORE_SERVICES: ServiceDef[] = [
-  { key: 'system', target: { section: 'system' }, group: 'city', icon: Landmark, stat: 'appeals', keywords: 'өтініш обращение appeal eotinish',
-    title: { kk: 'Qala Жүйе', ru: 'Qala Жүйе', en: 'Qala Жүйе' },
-    desc: { kk: 'Өтініштер, аудандар, статистика', ru: 'Обращения, районы, статистика', en: 'Appeals, districts, statistics' } },
-  { key: 'appeals_map', target: { section: 'system', sysTab: 'appeals_map' }, group: 'city', icon: MapPin, keywords: 'карта өтініш map',
-    title: { kk: 'Өтініштер картасы', ru: 'Карта обращений', en: 'Appeals map' },
-    desc: { kk: 'Астана бойынша барлық өтініш', ru: 'Все обращения Астаны на карте', en: 'All Astana appeals on a map' } },
+  { key: 'dashboard', target: { section: 'dashboard' }, group: 'city', icon: LayoutGrid, stat: 'news', keywords: 'басты главная home сводка жаңалық новости',
+    title: { kk: 'Қала бүгін', ru: 'Город сегодня', en: 'City today' },
+    desc: { kk: 'Ауа райы, автобустар, жаңалықтар', ru: 'Погода, автобусы, новости', en: 'Weather, buses, news' } },
+  { key: 'bus', target: { section: 'bus' }, group: 'city', icon: Bus, keywords: 'автобус аялдама остановка avtobys маршрут',
+    title: { kk: 'Qala Avtobys', ru: 'Qala Avtobys', en: 'Qala Avtobys' },
+    desc: { kk: 'Жақын аялдамалар, қалай жетуге болады', ru: 'Остановки рядом, как доехать', en: 'Nearby stops, trip planner' } },
   { key: 'map', target: { section: 'map' }, group: 'city', icon: Compass, keywords: 'маршрут парковка route',
     title: { kk: 'Карта', ru: 'Карта', en: 'Map' },
     desc: { kk: 'Нысандар, тұрақтар, маршрут', ru: 'Объекты, парковки, маршрут', en: 'Places, parking, routes' } },
-  { key: 'bus', target: { section: 'bus' }, group: 'city', icon: Bus, keywords: 'автобус аялдама остановка',
-    title: { kk: 'Автобустар', ru: 'Автобусы', en: 'Buses' },
-    desc: { kk: 'Бағыттар мен аялдамалар', ru: 'Маршруты и остановки', en: 'Routes and stops' } },
   { key: 'traffic', target: { section: 'traffic' }, group: 'city', icon: CloudSun, stat: 'weather', keywords: 'пробки кептеліс погода weather сергек',
     title: { kk: 'Кептеліс · ауа райы', ru: 'Пробки · погода', en: 'Traffic · weather' },
     desc: { kk: 'Сергек, 7 күндік болжам', ru: 'Сергек, прогноз на 7 дней', en: 'Sergek cameras, 7-day forecast' } },
-  { key: 'uy', target: { section: 'uy' }, group: 'city', icon: Building2, keywords: 'пәтер квартира жильё home',
-    title: { kk: 'Баспана', ru: 'Жильё', en: 'Housing' },
-    desc: { kk: 'Пәтерлер картада, салыстыру', ru: 'Квартиры на карте, сравнение', en: 'Flats on the map, comparison' } },
   { key: 'wallet', target: { section: 'wallet' }, group: 'money', icon: Wallet, stat: 'pay', keywords: 'pay әмиян кошелёк төлем перевод',
     title: { kk: 'Qala Pay', ru: 'Qala Pay', en: 'Qala Pay' },
     desc: { kk: 'Толтыру, аударым, тарих', ru: 'Пополнение, переводы, история', en: 'Top-ups, transfers, history' } },
   { key: 'info', target: { section: 'info' }, group: 'money', icon: Coins, keywords: 'валюта курс egov доллар',
     title: { kk: 'Валюта · eGov', ru: 'Валюты · eGov', en: 'Currency · eGov' },
     desc: { kk: 'Бағам және жадынамалар', ru: 'Курсы и памятки', en: 'Rates and how-to guides' } },
-  { key: 'qino', target: { section: 'qino' }, group: 'leisure', icon: Film, stat: 'movies', keywords: 'кино фильм трейлер movie',
-    title: { kk: 'Qino', ru: 'Qino', en: 'Qino' },
-    desc: { kk: 'kino.kz афишасы, трейлерлер', ru: 'Афиша kino.kz, трейлеры', en: 'kino.kz listings, trailers' } },
+  { key: 'qino', target: { section: 'qino', href: QINO_URL }, group: 'leisure', icon: Film, stat: 'movies', keywords: 'кино фильм трейлер movie qalaqino',
+    title: { kk: 'Qala Qino ↗', ru: 'Qala Qino ↗', en: 'Qala Qino ↗' },
+    desc: { kk: 'Бөлек сайт: кино афишасы', ru: 'Отдельный сайт: афиша кино', en: 'Separate site: cinema listings' } },
+  { key: 'qalasport', target: { section: 'sport', href: SPORT_URL }, group: 'leisure', icon: Activity, keywords: 'спорт sport qalasport',
+    title: { kk: 'QalaSport ↗', ru: 'QalaSport ↗', en: 'QalaSport ↗' },
+    desc: { kk: 'Бөлек сайт: спорт', ru: 'Отдельный сайт: спорт', en: 'Separate site: sport' } },
   { key: 'sport', target: { section: 'sport' }, group: 'leisure', icon: Ticket, stat: 'events', keywords: 'афиша концерт театр спорт event',
     title: { kk: 'Афиша · Спорт', ru: 'Афиша · Спорт', en: 'Events · Sport' },
     desc: { kk: 'Концерт, театр, көрме, жүгіру', ru: 'Концерты, театр, выставки, пробежки', en: 'Concerts, theatre, exhibitions, runs' } },
@@ -99,9 +101,6 @@ export const MORE_SERVICES: ServiceDef[] = [
   { key: 'ai', target: { section: 'ai' }, group: 'helper', icon: Sparkles, keywords: 'ии ai көмекші помощник',
     title: { kk: 'Qala AI', ru: 'Qala AI', en: 'Qala AI' },
     desc: { kk: 'Сұрақ қойыңыз — дауыспен де', ru: 'Задайте вопрос, можно голосом', en: 'Ask anything, by voice too' } },
-  { key: 'dashboard', target: { section: 'dashboard' }, group: 'helper', icon: LayoutGrid, stat: 'news', keywords: 'сводка жаңалық новости',
-    title: { kk: 'Күн қорытындысы', ru: 'Сводка дня', en: 'Daily summary' },
-    desc: { kk: 'Виджеттер, жаңалықтар, жоспарлар', ru: 'Виджеты, новости, планы', en: 'Widgets, news, plans' } },
   { key: 'offline', target: { section: 'offline' }, group: 'settings', icon: HardDrive, keywords: 'офлайн кэш cache',
     title: { kk: 'Офлайн режим', ru: 'Офлайн-режим', en: 'Offline mode' },
     desc: { kk: 'Карта мен деректер кэші', ru: 'Кэш карты и данных', en: 'Map and data cache' } },
@@ -184,9 +183,6 @@ export function useMoreStats(active: boolean, lang: MoreLang): MoreStats {
       statsCache = { at: Date.now(), lang, data: { ...acc } };
       if (alive) setStats({ ...acc });
     };
-    void getJson<{ requests: Array<{ status: string; admin_comment?: string }>; summary: { review: number; in_progress: number } }>('/api/sys/requests').then(
-      (r) => r && put({ appeals: r.summary.review + r.summary.in_progress, appealsAnswered: r.requests.filter((x) => x.status === 'resolved' || x.status === 'rejected').length }),
-    );
     void getJson<{ temperature: number; apparentTemperature: number; description: string }>('/api/weather').then(
       (w) => w && typeof w.temperature === 'number' && put({ temp: Math.round(w.temperature), feels: Math.round(w.apparentTemperature), weatherText: w.description }),
     );
@@ -366,7 +362,11 @@ export function MoreSheet({
                           <span className="block truncate text-[11.5px] text-slate-500 dark:text-slate-400">{s.desc[lang]}</span>
                         </span>
                         <LiveMeta text={meta} />
-                        <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+                        {s.target.href ? (
+                          <ExternalLink className="h-4 w-4 shrink-0 text-slate-400" />
+                        ) : (
+                          <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+                        )}
                       </button>
                     );
                   })}
@@ -423,15 +423,15 @@ export function MorePanel({
   };
   const groups = GROUPS.filter((g) => group === 'all' || g.id === group);
   const tiles: Array<{ key: string; icon: typeof LayoutGrid; value: string; note: string; target: MoreTarget }> = [
-    { key: 'a', icon: Landmark, target: { section: 'system' }, value: stats.appeals != null ? String(stats.appeals) : '—', note: `${T.myAppeals[lang]} · ${T.open[lang]}` },
     {
       key: 'w', icon: CloudSun, target: { section: 'traffic' },
       value: stats.temp != null ? `${stats.temp > 0 ? '+' : ''}${stats.temp}°` : '—',
       note: stats.feels != null ? `${T.feels[lang]} ${stats.feels}°` : T.weather[lang],
     },
-    { key: 'm', icon: Film, target: { section: 'qino' }, value: stats.movies != null ? String(stats.movies) : '—', note: `${T.films[lang]} · ${T.cinema[lang].toLowerCase()}` },
+    { key: 'n', icon: LayoutGrid, target: { section: 'dashboard' }, value: stats.news != null ? String(stats.news) : '—', note: `${T.news[lang]} · Астана` },
+    { key: 'm', icon: Film, target: { section: 'qino', href: QINO_URL }, value: stats.movies != null ? String(stats.movies) : '—', note: `${T.films[lang]} · ${T.cinema[lang].toLowerCase()}` },
     { key: 'e', icon: Ticket, target: { section: 'sport' }, value: stats.events != null ? String(stats.events) : '—', note: `${T.events[lang]} · Астана` },
-  ].filter((tile) => !NO_FUN || !FUN_KEYS.has((tile.target as { section?: string }).section ?? ''));
+  ].filter((tile) => !NO_FUN || !FUN_KEYS.has(tile.target.section)) as Array<{ key: string; icon: typeof LayoutGrid; value: string; note: string; target: MoreTarget }>;
 
   return (
     <div className="fixed inset-0 z-[990]" translate="no">

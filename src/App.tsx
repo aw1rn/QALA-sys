@@ -73,6 +73,9 @@ const QalaQinoModule = named(() => import('./components/QalaQinoModule'), 'QalaQ
 const QalaTrafficModule = named(() => import('./components/QalaTrafficModule'), 'QalaTrafficModule');
 const QalaTvModule = named(() => import('./components/QalaTvModule'), 'QalaTvModule');
 const QalaUyModule = named(() => import('./components/QalaUyModule'), 'QalaUyModule');
+import { QINO_URL, SPORT_URL, openExternal } from './data/externalApps';
+const QalaHome = named(() => import('./components/QalaHome'), 'QalaHome');
+const QalaAvtobysModule = named(() => import('./components/QalaAvtobys'), 'QalaAvtobysModule');
 import {
   ASTANA_CENTER,
   ASTANA_PLACES,
@@ -228,7 +231,6 @@ function AuthGate() {
         setLang={setLang}
         theme={theme}
         toggleTheme={() => setTheme((x) => (x === 'dark' ? 'light' : 'dark'))}
-        onOpenQuiz={() => navigate('/quiz')}
         onAuthed={(u) => {
           setUser(u);
           setLangState(readLang());
@@ -260,7 +262,7 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
   const MEDIA_MODE = import.meta.env.VITE_QALA_MEDIA === '1';
   // Негізгі QALA-дан (десктоп/EXE) ойын-сауықты (Qino/TV) жасыру — олар бөлек «QALA Көңіл»-де
   const NO_FUN = import.meta.env.VITE_QALA_NO_FUN === '1';
-  const [section, setSection] = useState<QalaSection>(() => (payReturn ? 'wallet' : MEDIA_MODE ? 'qino' : 'system'));
+  const [section, setSection] = useState<QalaSection>(() => (payReturn ? 'wallet' : MEDIA_MODE ? 'qino' : 'dashboard'));
   const clearPayReturn = useCallback(() => {
     setPayReturn(null);
     window.history.replaceState(null, '', window.location.pathname);
@@ -307,6 +309,10 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
   }, []);
   const openMore = useCallback(() => setServiceSheetOpen((v) => !v), []);
   const goMore = useCallback((t: MoreTarget) => {
+    if (t.href) {
+      openExternal(t.href);
+      return;
+    }
     if (t.section === 'system') setSystemTab(t.sysTab ?? 'home');
     setSection(t.section);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -625,7 +631,7 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
   const t = useMemo(() => {
     if (uiLang === 'kk') {
       return {
-        searchPlaceholder: 'Іздеу: өтініш, кептеліс, үй, ТВ…',
+        searchPlaceholder: 'Іздеу: автобус, аялдама, кептеліс, ТВ…',
         servicesTitle: 'Қызметтер',
         askAi: 'Qala AI сұрау',
         homeTaxi: 'Үйге маршрут',
@@ -642,7 +648,7 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
     }
     if (uiLang === 'en') {
       return {
-        searchPlaceholder: 'Search: appeals, traffic, home, TV…',
+        searchPlaceholder: 'Search: bus, stop, traffic, TV…',
         servicesTitle: 'Services',
         askAi: 'Ask Qala AI',
         homeTaxi: 'Route Home',
@@ -658,7 +664,7 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
       };
     }
     return {
-      searchPlaceholder: 'Поиск: обращения, пробки, жильё, ТВ…',
+      searchPlaceholder: 'Поиск: автобус, остановка, пробки, ТВ…',
       servicesTitle: 'Сервисы',
       askAi: 'Спросить Qala AI',
       homeTaxi: 'Маршрут домой',
@@ -694,18 +700,11 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
         setSection('map');
         return;
       }
-      if (
-        q.includes('обращ') ||
-        q.includes('өтініш') ||
-        q.includes('жалоб') ||
-        q.includes('otinish') ||
-        q.includes('отиниш')
-      ) {
-        setSystemTab('requests');
-        setSection('system');
+      if (q.includes('автобус') || q.includes('bus') || q.includes('останов') || q.includes('аялдама') || q.includes('доехать')) {
+        setSection('bus');
       } else if (q.includes('маршрут') || q.includes('route')) {
         setSection('map');
-      } else if (q.includes('автобус') || q.includes('bus') || q.includes('останов')) {
+      } else if (q.includes('avtobys')) {
         setSection('bus');
       } else if (
         q.includes('парков') ||
@@ -733,12 +732,10 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
         setSection('info');
       } else if (q.includes('админ') || q.includes('m3u') || q.includes('pin')) {
         setSection('admin');
-      } else if (q.includes('квартир') || q.includes('аренд') || q.includes('дом') || q.includes('үй')) {
-        setSection('uy');
       } else if (q.includes('тв') || q.includes('канал') || q.includes('tv')) {
         setSection('tv');
-      } else if (q.includes('кино') || q.includes('фильм') || q.includes('афиш')) {
-        setSection('qino');
+      } else if (q.includes('кино') || q.includes('фильм') || q.includes('qino')) {
+        openExternal(QINO_URL);
       } else if (
         q.includes('музык') ||
         q.includes('радио') ||
@@ -839,10 +836,9 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
     icon: typeof Home;
     tint: string;
   }> = [
-    { id: 'system', label: 'Обращения', icon: Landmark, tint: 'text-sky-700' },
+    { id: 'bus', label: 'Avtobys', icon: Bus, tint: 'text-teal-700' },
     { id: 'traffic', label: 'Пробки', icon: CloudSun, tint: 'text-rose-600' },
     { id: 'info', label: 'eGov · FX', icon: Coins, tint: 'text-emerald-600' },
-    { id: 'uy', label: 'Жильё', icon: Building2, tint: 'text-emerald-700' },
     { id: 'music', label: 'Музыка', icon: Music, tint: 'text-sky-600' },
     { id: 'sport', label: 'Спорт', icon: Activity, tint: 'text-emerald-600' },
   ];
@@ -854,11 +850,9 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
     icon: typeof Home;
   }> = useMemo(
     () => [
-      { id: 'system', label: uiLang === 'kk' ? 'Qala Жүйе · Өтініштер' : 'Qala Жүйе · Обращения', icon: Landmark },
-      { id: 'uy', label: uiLang === 'kk' ? 'Баспана' : 'Жильё', icon: Building2 },
+      { id: 'dashboard', label: uiLang === 'kk' ? 'Қала бүгін' : uiLang === 'en' ? 'City today' : 'Город сегодня', icon: Home },
+      { id: 'bus', label: 'Qala Avtobys', icon: Bus },
       { id: 'map', label: t.mapTab, icon: Compass },
-      { id: 'dashboard', label: t.homeLabel, icon: LayoutGrid },
-      { id: 'bus', label: uiLang === 'en' ? 'Buses' : uiLang === 'kk' ? 'Автобустар' : 'Автобусы', icon: Bus },
       { id: 'traffic', label: uiLang === 'en' ? 'Traffic · 7d' : uiLang === 'kk' ? 'Кептеліс · 7к' : 'Пробки · 7д', icon: CloudSun },
       { id: 'info', label: uiLang === 'kk' ? 'Валюта · eGov' : 'Валюты · eGov', icon: Coins },
       ...(isAdmin ? [{ id: 'admin' as QalaSection, label: NO_FUN ? (uiLang === 'kk' ? 'Әкімші' : 'Админ') : (uiLang === 'kk' ? 'ТВ әкімшісі' : 'ТВ-админка'), icon: ShieldCheck }] : []),
@@ -899,24 +893,18 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
         run: () => void handleLocateMe(),
       },
       {
-        id: 'cmd-appeal',
-        title: 'Подать обращение (Qala Жүйе)',
-        subtitle: 'Обращения жителей · аналог eOtinish',
-        badge: 'Өтініш',
-        run: () => {
-          setSystemTab('requests');
-          setSection('system');
-        },
+        id: 'cmd-qino',
+        title: 'Qala Qino ↗',
+        subtitle: 'Афиша кино · отдельный сайт',
+        badge: 'Сайт',
+        run: () => openExternal(QINO_URL),
       },
       {
-        id: 'cmd-appeals-map',
-        title: 'Карта обращений',
-        subtitle: 'Все обращения жителей на карте Астаны',
-        badge: 'Өтініш',
-        run: () => {
-          setSystemTab('appeals_map');
-          setSection('system');
-        },
+        id: 'cmd-sport',
+        title: 'QalaSport ↗',
+        subtitle: 'Спорт · отдельный сайт',
+        badge: 'Сайт',
+        run: () => openExternal(SPORT_URL),
       },
       {
         id: 'cmd-pdd',
@@ -951,13 +939,6 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
           setSelectedTvChannel(ch);
           setSection('tv');
         },
-      })),
-      ...BUS_ROUTES.slice(0, 8).map((br) => ({
-        id: `bus-${br.number}`,
-        title: `Автобус №${br.number}`,
-        subtitle: br.route,
-        badge: 'Автобус',
-        run: () => setSection('bus'),
       })),
     ];
 
@@ -1253,560 +1234,6 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
             )}
           </header>
 
-          {/* MAIN DASHBOARD */}
-          {section === 'dashboard' && (
-            <div className="space-y-4 sm:space-y-5">
-              {/* MOBILE COMPACT DASHBOARD (One-handed thumb-zone friendly) */}
-              <div className={isMobilePreview ? 'block space-y-4' : 'block md:hidden space-y-4'}>
-                <div className="liquid-glass rounded-3xl p-4 space-y-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h1 className="font-display text-xl font-extrabold text-slate-900 dark:text-slate-100">
-                      <span className="capitalize">{formattedDate}</span>
-                    </h1>
-                    <button
-                      type="button"
-                      onClick={() => setSection('traffic')}
-                      className="rounded-xl bg-white/70 px-2.5 py-1 font-mono text-xs font-bold text-slate-800 tabular-nums dark:bg-slate-800/80 dark:text-slate-100"
-                    >
-                      {tempLabel(weather.temperature)}°C · 7д
-                    </button>
-                  </div>
-
-                  {/* Mobile Morning Briefing Strip */}
-                  <div className="rounded-2xl bg-white/65 p-3 space-y-2 text-xs dark:bg-slate-800/65">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
-                        {frostAdvisoryLabel}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={handleLocateMe}
-                        className="flex items-center gap-1 text-[10px] font-bold text-sky-600 dark:text-sky-400 shrink-0"
-                      >
-                        <LocateFixed className="h-3 w-3" />
-                        GPS
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Mobile Quick Voice Search Bar */}
-                  <form onSubmit={handleGlobalSearchSubmit} className="relative flex items-center">
-                    <Search className="pointer-events-none absolute left-3 h-4 w-4 text-slate-500" />
-                    <input
-                      type="search"
-                      value={globalSearch}
-                      onChange={(e) => setGlobalSearch(e.target.value)}
-                      placeholder="Найти обращение, сервис, место…"
-                      className="min-h-[44px] w-full rounded-xl border border-white/80 bg-white/75 pr-11 pl-9 text-xs font-medium text-slate-900 focus:outline-none dark:border-white/15 dark:bg-slate-900/75 dark:text-slate-100"
-                    />
-                    <button
-                      type="button"
-                      onClick={toggleSearchVoice}
-                      aria-label="Голосовой ввод"
-                      className={`absolute right-1.5 flex h-9 w-9 items-center justify-center rounded-lg ${
-                        searchListening
-                          ? 'bg-rose-500 text-white animate-pulse'
-                          : 'text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
-                      <Mic className="h-4 w-4" />
-                    </button>
-                  </form>
-
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSystemTab('requests');
-                        setSection('system');
-                      }}
-                      className="liquid-glass-subtle min-h-[78px] rounded-2xl p-3.5 text-left"
-                    >
-                      <Landmark className="h-6 w-6 text-sky-700" />
-                      <div className="mt-2 font-display text-sm font-bold text-slate-900 dark:text-slate-100">
-                        Обращения
-                      </div>
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                        Подать и отследить
-                      </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSystemTab('appeals_map');
-                        setSection('system');
-                      }}
-                      className="liquid-glass-subtle min-h-[78px] rounded-2xl p-3.5 text-left"
-                    >
-                      <MapPinned className="h-6 w-6 text-rose-600" />
-                      <div className="mt-2 font-display text-sm font-bold text-slate-900 dark:text-slate-100">
-                        Карта обращений
-                      </div>
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                        Проблемы города
-                      </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setSection('traffic')}
-                      className="liquid-glass-subtle min-h-[78px] rounded-2xl p-3.5 text-left"
-                    >
-                      <CloudSun className="h-6 w-6 text-rose-600" />
-                      <div className="mt-2 font-display text-sm font-bold text-slate-900 dark:text-slate-100">
-                        Пробки · 7д
-                      </div>
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                        Сергек и погода
-                      </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setSection('info')}
-                      className="liquid-glass-subtle min-h-[78px] rounded-2xl p-3.5 text-left"
-                    >
-                      <Coins className="h-6 w-6 text-emerald-600" />
-                      <div className="mt-2 font-display text-sm font-bold text-slate-900 dark:text-slate-100">
-                        Валюты · eGov
-                      </div>
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                        Курсы и памятки
-                      </div>
-                    </button>
-                  </div>
-
-                  <div className="flex gap-3 overflow-x-auto py-1">
-                    {serviceTiles.map((tile) => {
-                      const Icon = tile.icon;
-                      return (
-                        <button
-                          key={tile.label}
-                          type="button"
-                          onClick={() => setSection(tile.id)}
-                          className="flex flex-col items-center gap-1.5 shrink-0 min-w-[60px]"
-                        >
-                          <span className="liquid-glass-subtle flex h-12 w-12 items-center justify-center rounded-2xl">
-                            <Icon className={`h-5 w-5 ${tile.tint}`} />
-                          </span>
-                          <span className="text-[11px] font-medium text-slate-800 whitespace-nowrap dark:text-slate-200">
-                            {tile.label}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="grid grid-cols-5 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSection('ai')}
-                      className="col-span-3 flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3 text-sm font-bold text-white shadow-md hover:bg-indigo-700"
-                    >
-                      <Sparkles className="h-4 w-4" />
-                      Qala AI (Голос)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={openMore}
-                      className="col-span-2 flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl bg-slate-900 py-3 text-xs font-bold text-white dark:bg-white dark:text-slate-950"
-                    >
-                      <LayoutList className="h-4 w-4" />
-                      {t.allServices}
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setSection('info')}
-                      className="liquid-glass-subtle min-h-[54px] rounded-2xl p-3 text-left"
-                    >
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                        Планы и напоминания
-                      </div>
-                      <div className="mt-0.5 font-display text-sm font-bold text-slate-900 tabular-nums dark:text-slate-100">
-                        {activePlansCount > 0 ? `${activePlansCount} активных` : 'Открыть eGov'}
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSection('wallet')}
-                      className="liquid-glass-subtle min-h-[54px] rounded-2xl p-3 text-left"
-                    >
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                        Расходы за месяц
-                      </div>
-                      <div className="mt-0.5 font-mono text-sm font-bold text-slate-900 tabular-nums dark:text-slate-100">
-                        {walletTotal.toLocaleString('ru-RU')} ₸
-                      </div>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* DESKTOP FULL BENTO WORKSPACE */}
-              {!isMobilePreview && (
-                <div className="hidden md:block space-y-5">
-                  {/* DESKTOP MORNING BRIEFING & 1-TAP COMMUTE STRIP */}
-                  <div className="liquid-glass relative flex flex-wrap items-center justify-between gap-3 rounded-3xl px-5 py-3.5">
-                    <div className="flex flex-wrap items-center gap-3 text-xs">
-                      <span className="rounded-xl bg-sky-500/15 px-3 py-1.5 font-bold text-sky-700 dark:text-sky-300">
-                        {frostAdvisoryLabel}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={handleLocateMe}
-                        className="flex items-center gap-1.5 text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
-                      >
-                        <LocateFixed
-                          className={`h-3.5 w-3.5 text-sky-600 dark:text-sky-400 ${
-                            isGeoDetecting ? 'animate-spin' : ''
-                          }`}
-                        />
-                        <span className="font-semibold">
-                          {t.myLoc} ({currentLocation.source.toUpperCase()}):
-                        </span>
-                        <span className="truncate max-w-[260px]">{currentLocation.address}</span>
-                      </button>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      <div className="relative">
-                        <button
-                          type="button"
-                          onClick={() => setShowWidgetCustomizer((v) => !v)}
-                          className="flex items-center gap-1.5 rounded-xl bg-white/80 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-white dark:bg-slate-800 dark:text-slate-200"
-                        >
-                          <SlidersHorizontal className="h-3.5 w-3.5" />
-                          {t.widgets}
-                        </button>
-                        {showWidgetCustomizer && (
-                          <div className="liquid-glass absolute top-11 right-0 z-50 w-64 rounded-2xl p-3.5 shadow-2xl space-y-2 text-xs">
-                            <div className="flex items-center justify-between font-display font-bold text-slate-900 dark:text-slate-100">
-                              <span>Виджеты рабочего стола</span>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setDashWidgets({
-                                    map: true,
-                                    weather_taxi_food: true,
-                                    services: true,
-                                    summary: true,
-                                    market_delivery_tv: true,
-                                  })
-                                }
-                                className="text-[11px] font-semibold text-sky-600 hover:underline dark:text-sky-400"
-                              >
-                                Все
-                              </button>
-                            </div>
-                            {(
-                              [
-                                { key: 'map', label: 'Живая карта Астаны' },
-                                { key: 'weather_taxi_food', label: 'Погода и обращения' },
-                                { key: 'services', label: 'Сетка 12 сервисов' },
-                                { key: 'summary', label: 'Сводка: Валюты, Wallet, Үй' },
-                                { key: 'market_delivery_tv', label: 'Delivery и Qala TV' },
-                              ] as const
-                            ).map((w) => (
-                              <label
-                                key={w.key}
-                                className="flex items-center justify-between rounded-xl bg-white/70 px-2.5 py-2 cursor-pointer dark:bg-slate-800/70"
-                              >
-                                <span className="font-medium text-slate-800 dark:text-slate-200">
-                                  {w.label}
-                                </span>
-                                <input
-                                  type="checkbox"
-                                  checked={dashWidgets[w.key]}
-                                  onChange={(e) =>
-                                    setDashWidgets((prev) => ({
-                                      ...prev,
-                                      [w.key]: e.target.checked,
-                                    }))
-                                  }
-                                  className="h-4 w-4 accent-sky-600"
-                                />
-                              </label>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* ROW 1: Main 3-Column Bento */}
-                  {(dashWidgets.map || dashWidgets.weather_taxi_food || dashWidgets.services) && (
-                    <div className="grid grid-cols-12 gap-5">
-                      {/* Col 1 (5 cols): Qala Карта Live Widget */}
-                      {dashWidgets.map && (
-                        <div className="liquid-glass col-span-12 lg:col-span-5 flex flex-col justify-between rounded-3xl p-5">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 font-display text-lg font-extrabold text-slate-900 dark:text-slate-100">
-                          <MapPin className="h-5 w-5 text-slate-800 dark:text-sky-400" />
-                          <span>Qala Карта</span>
-                          <span className="rounded-lg bg-emerald-600/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-300">
-                            QalaKarta · 3D
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setSection('map')}
-                          className="rounded-xl bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-slate-900 hover:bg-white shadow-sm dark:bg-slate-800 dark:text-slate-100"
-                        >
-                          Открыть карту
-                        </button>
-                      </div>
-
-                      <div className="my-4 h-[260px] overflow-hidden rounded-2xl border border-white/80 shadow-inner dark:border-white/10">
-                        <Suspense fallback={<div className="h-full w-full animate-pulse bg-slate-200/50 dark:bg-white/5" />}>
-                          <AstanaMap
-                            center={ASTANA_CENTER}
-                            zoom={12}
-                            places={ASTANA_PLACES.slice(0, 6)}
-                            interactive={false}
-                          />
-                        </Suspense>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSection('map')}
-                          className="liquid-glass-subtle flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200"
-                        >
-                          <Navigation className="h-3.5 w-3.5 text-blue-600" />
-                          Карта
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setSection('bus')}
-                          className="liquid-glass-subtle flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200"
-                        >
-                          <Bus className="h-3.5 w-3.5 text-sky-600" />
-                          Автобусы
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setSection('traffic')}
-                          className="liquid-glass-subtle flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200"
-                        >
-                          <CloudSun className="h-3.5 w-3.5 text-rose-600" />
-                          Пробки
-                        </button>
-                      </div>
-                    </div>
-                      )}
-
-                    {/* Col 2 (3 cols): Weather 7d + Обращения */}
-                    {dashWidgets.weather_taxi_food && (
-                    <div className="col-span-6 lg:col-span-3 flex flex-col justify-between gap-4">
-                      <button
-                        type="button"
-                        onClick={() => setSection('traffic')}
-                        className="liquid-glass flex-1 rounded-3xl p-5 flex flex-col justify-center text-left transition-transform hover:-translate-y-0.5"
-                      >
-                        <div className="flex items-center gap-3.5">
-                          <CloudSnow className="h-10 w-10 text-sky-700 dark:text-sky-400 shrink-0" strokeWidth={1.6} />
-                          <div>
-                            <div className="font-display text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums dark:text-slate-100">
-                              {tempLabel(weather.temperature)}°
-                            </div>
-                            <div className="text-xs font-medium text-slate-700 dark:text-slate-300">
-                              {weather.description} · Прогноз 7д
-                            </div>
-                          </div>
-                        </div>
-                        <div className="mt-3 text-xs text-slate-600 tabular-nums dark:text-slate-400">
-                          ощущается {tempLabel(weather.apparentTemperature)}° · ветер {weather.windSpeed ?? '—'} м/с
-                        </div>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSystemTab('requests');
-                          setSection('system');
-                        }}
-                        className="liquid-glass flex items-center gap-3.5 rounded-3xl p-5 text-left transition-transform hover:-translate-y-0.5"
-                      >
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-500/20 text-sky-700 dark:text-sky-300">
-                          <Landmark className="h-6 w-6" />
-                        </div>
-                        <div>
-                          <div className="font-display text-lg font-extrabold text-slate-900 dark:text-slate-100">
-                            Подать обращение
-                          </div>
-                          <div className="text-xs text-slate-700 dark:text-slate-300">
-                            Жалоба, заявление, предложение
-                          </div>
-                        </div>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSystemTab('appeals_map');
-                          setSection('system');
-                        }}
-                        className="liquid-glass flex items-center gap-3.5 rounded-3xl p-5 text-left transition-transform hover:-translate-y-0.5"
-                      >
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-600">
-                          <MapPinned className="h-6 w-6" />
-                        </div>
-                        <div>
-                          <div className="font-display text-lg font-extrabold text-slate-900 dark:text-slate-100">
-                            Карта обращений
-                          </div>
-                          <div className="text-xs text-slate-700 dark:text-slate-300">
-                            Что беспокоит жителей
-                          </div>
-                        </div>
-                      </button>
-                    </div>
-                    )}
-
-                    {/* Col 3 (4 cols): Сервисы 3x4 Grid */}
-                    {dashWidgets.services && (
-                    <div className="liquid-glass col-span-6 lg:col-span-4 rounded-3xl p-5 flex flex-col justify-between">
-                      <div className="flex items-center justify-between mb-3">
-                        <h2 className="font-display text-lg font-extrabold text-slate-900 dark:text-slate-100">
-                          {t.servicesTitle}
-                        </h2>
-                        <button
-                          type="button"
-                          onClick={() => setSection('ai')}
-                          className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
-                        >
-                          <Sparkles className="h-3.5 w-3.5" />
-                          {t.askAi}
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2.5">
-                        {serviceTiles.map((tile) => {
-                          const Icon = tile.icon;
-                          return (
-                            <button
-                              key={tile.label}
-                              type="button"
-                              onClick={() => setSection(tile.id)}
-                              className="liquid-glass-subtle flex flex-col items-center justify-center gap-1.5 rounded-2xl py-3 px-2 transition-transform hover:-translate-y-0.5"
-                            >
-                              <Icon className={`h-5 w-5 ${tile.tint}`} />
-                              <span className="text-xs font-semibold text-slate-800 whitespace-nowrap dark:text-slate-200">
-                                {tile.label}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                    )}
-                  </div>
-                  )}
-
-                  {/* ROW 2: Bottom 3 Summary Tiles */}
-                  {dashWidgets.summary && (
-                  <div className="grid grid-cols-3 gap-5">
-                    <button
-                      type="button"
-                      onClick={() => setSection('info')}
-                      className="liquid-glass flex items-center gap-4 rounded-3xl p-5 text-left transition-transform hover:-translate-y-0.5"
-                    >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-700 dark:text-sky-400">
-                        <Coins className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <div className="font-display text-lg font-extrabold text-slate-900 dark:text-slate-100">
-                          Валюты, eGov и планы
-                        </div>
-                        <div className="text-xs text-slate-600 dark:text-slate-400">
-                          Курсы KZT, памятки и {activePlansCount} планов
-                        </div>
-                      </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setSection('wallet')}
-                      className="liquid-glass flex items-center gap-4 rounded-3xl p-5 text-left transition-transform hover:-translate-y-0.5"
-                    >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-700 dark:text-amber-400">
-                        <Wallet className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <div className="font-mono text-xl font-extrabold text-slate-900 tabular-nums dark:text-slate-100">
-                          {walletTotal.toLocaleString('ru-RU')} ₸
-                        </div>
-                        <div className="text-xs text-slate-600 dark:text-slate-400">
-                          Расходы за месяц
-                        </div>
-                      </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setSection('uy')}
-                      className="liquid-glass flex items-center gap-4 rounded-3xl p-5 text-left transition-transform hover:-translate-y-0.5"
-                    >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-600/15 text-emerald-800 dark:text-emerald-400">
-                        <Building2 className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <div className="font-display text-lg font-extrabold text-slate-900 tabular-nums dark:text-slate-100">
-                          {apartments.length} квартир на карте
-                        </div>
-                        <div className="text-xs text-slate-600 dark:text-slate-400">
-                          Qala Үй · Астана
-                        </div>
-                      </div>
-                    </button>
-                  </div>
-                  )}
-
-                  {/* ROW 3: Live Desktop Dashboard Widgets (Qala TV) */}
-                  {dashWidgets.market_delivery_tv && (
-                  <div className="grid grid-cols-12 gap-5">
-                    <div className="liquid-glass col-span-12 lg:col-span-3 rounded-3xl p-5 flex flex-col justify-between space-y-3">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-display text-lg font-extrabold text-slate-900 dark:text-slate-100">
-                          Qala <span className="text-rose-600">TV</span>
-                        </h3>
-                        <button
-                          type="button"
-                          onClick={() => setSection('tv')}
-                          className="rounded-xl bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-600"
-                        >
-                          Эфир
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        {KAZAKHSTAN_TV_CHANNELS.slice(0, 6).map((ch) => (
-                          <button
-                            key={ch.id}
-                            type="button"
-                            onClick={() => {
-                              setSelectedTvChannel(ch);
-                              setSection('tv');
-                            }}
-                            className="liquid-glass-subtle truncate rounded-xl px-2.5 py-2 text-left text-xs font-semibold text-slate-800 hover:bg-white dark:text-slate-200"
-                          >
-                            {ch.name}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-
           {/* ACTIVE SUB-MODULES */}
           <Suspense
             fallback={
@@ -1815,10 +1242,36 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
               </div>
             }
           >
-          {(section === 'map' || section === 'bus') && (
+          {section === 'dashboard' && (
+            <QalaHome
+              lang={uiLang === 'kk' ? 'kk' : uiLang === 'en' ? 'en' : 'ru'}
+              currentLocation={currentLocation}
+              hideFun={NO_FUN}
+              onOpen={(s) => {
+                setSection(s);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          )}
+
+          {section === 'bus' && (
+            <QalaAvtobysModule
+              lang={uiLang === 'kk' ? 'kk' : uiLang === 'en' ? 'en' : 'ru'}
+              currentLocation={currentLocation}
+              isDetectingLocation={isGeoDetecting}
+              onRefreshLocation={refreshLocation}
+              onOpenOnMap={(name, address, lat, lng) => {
+                setMapDestination({ name, address, lat, lng });
+                setMapRouteCoords([]);
+                setSection('map');
+              }}
+            />
+          )}
+
+          {section === 'map' && (
             <QalaMapModule
               key={section}
-              initialMode={section === 'bus' ? 'bus' : 'map'}
+              initialMode="map"
               initialDestination={mapDestination}
               initialRouteCoords={mapRouteCoords}
               apartments={apartments}
@@ -1843,6 +1296,7 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
               onClose={() => setSection('dashboard')}
               onOpenSection={(s) => setSection(s)}
               initialTab={systemTab}
+              profileOnly
             />
             </div>
           )}
@@ -2121,14 +1575,14 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
               ] as const)
             : NO_FUN
             ? ([
-                { id: 'system', label: uiLang === 'kk' ? 'Аудан' : 'Район', icon: Landmark },
-                { id: 'uy', label: uiLang === 'kk' ? 'Баспана' : 'Жильё', icon: Building2 },
+                { id: 'dashboard', label: uiLang === 'kk' ? 'Басты' : uiLang === 'en' ? 'Home' : 'Главная', icon: Home },
+                { id: 'bus', label: uiLang === 'kk' ? 'Автобус' : uiLang === 'en' ? 'Bus' : 'Автобусы', icon: Bus },
                 { id: 'map', label: t.mapTab, icon: Compass },
                 { id: 'wallet', label: 'Qala Pay', icon: Wallet },
               ] as const)
             : ([
-                { id: 'system', label: uiLang === 'kk' ? 'Аудан' : 'Район', icon: Landmark },
-                { id: 'uy', label: uiLang === 'kk' ? 'Баспана' : 'Жильё', icon: Building2 },
+                { id: 'dashboard', label: uiLang === 'kk' ? 'Басты' : uiLang === 'en' ? 'Home' : 'Главная', icon: Home },
+                { id: 'bus', label: uiLang === 'kk' ? 'Автобус' : uiLang === 'en' ? 'Bus' : 'Автобусы', icon: Bus },
                 { id: 'map', label: t.mapTab, icon: Compass },
               ] as const)
         ).map((tab) => {
@@ -2207,7 +1661,7 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
                 autoFocus
                 value={commandQuery}
                 onChange={(e) => setCommandQuery(e.target.value)}
-                placeholder="Быстрый переход: обращение, маршрут домой, ЖКХ, ТВ канал, место…"
+                placeholder="Быстрый переход: остановка, маршрут, ЖКХ, ТВ канал, место…"
                 className="flex-1 bg-transparent text-sm font-medium text-slate-900 placeholder-slate-500 focus:outline-none dark:text-slate-100"
               />
               <button
