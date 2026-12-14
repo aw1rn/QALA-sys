@@ -47,7 +47,7 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           // Qala Pay төлем беті мен API — SPA емес, сервер өзі береді
-          navigateFallbackDenylist: [/^\/pay\//, /^\/api\//],
+          navigateFallbackDenylist: [/^\/pay\//, /^\/api\//, /^\/app(\/|$)/],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           runtimeCaching: [
             {
