@@ -1,0 +1,36 @@
+# QALA на Render прямо из этого репозитория (aw1rn/qala-sys).
+# Render → New → Blueprint → выбрать aw1rn/qala-sys → Apply.
+# Render сам собирает интерфейс (dist/) при каждом пуше в main и запускает Python-сервер.
+# Старый сервис qala-python (репозиторий aw1rn/QALA, prebuilt-dist) этот файл не трогает.
+services:
+  - type: web
+    name: qala-sys
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: true
+    # postinstall (scripts/setup.mjs) проверяет Python и создаёт .env; npm run build собирает dist/
+    buildCommand: npm ci && npm run build
+    startCommand: python3 python_app/server.py
+    healthCheckPath: /api/sys/meta
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: QALA_ENV
+        value: "production"
+      - key: QALA_ADMIN_EMAIL
+        sync: false
+      - key: QALA_ADMIN_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TOMTOM_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
