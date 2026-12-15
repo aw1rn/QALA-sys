@@ -1,6 +1,7 @@
 /**
  * «Тағы» — барлық QALA сервистері.
- *  - MoreSheet: телефон (B нұсқасы) — сипаттамасы мен тірі сандары бар тізім, төменнен шығады.
+ *  - MoreSheet: телефон (A нұсқасы) — ортадағы Q батырмасынан шығатын белгішелер торы.
+ *  - MoreSidebar: компьютер (D нұсқасы) — сол жақтағы жиналатын шыны панель.
  *  - MorePanel: компьютер — доктағы «Тағы» батырмасынан төменнен шығатын панель, бет ауыспайды.
  * Түстер ұстамды, liquid glass стилі.
  */
@@ -9,7 +10,6 @@ import {
   Building2,
   Bus,
   ExternalLink,
-  ChevronRight,
   CloudSun,
   Coins,
   Compass,
@@ -18,6 +18,8 @@ import {
   Landmark,
   LayoutGrid,
   MapPin,
+  PanelLeftClose,
+  PanelLeftOpen,
   Radio,
   Search,
   Settings,
@@ -258,17 +260,17 @@ function GlassIcon({ icon: Icon, size = 'md' }: { icon: typeof LayoutGrid; size?
   );
 }
 
-function LiveMeta({ text }: { text: string }) {
-  if (!text) return null;
-  return (
-    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-800/80 dark:text-teal-200/80">
-      <span className="h-1.5 w-1.5 rounded-full bg-teal-700/60 dark:bg-teal-300/70" />
-      {text}
-    </span>
-  );
-}
+/* ---------- топ түстері (Дала) ---------- */
+const GROUP_TINT: Record<GroupId, { fg: string; bg: string }> = {
+  city: { fg: '#0f766e', bg: 'rgba(20,145,138,0.14)' },
+  money: { fg: '#a16207', bg: 'rgba(234,179,8,0.18)' },
+  leisure: { fg: '#c2410c', bg: 'rgba(249,115,22,0.15)' },
+  helper: { fg: '#115e59', bg: 'rgba(45,212,191,0.18)' },
+  settings: { fg: '#6b5440', bg: 'rgba(134,112,90,0.16)' },
+};
+const cleanTitle = (s: string) => s.replace(/\s*↗\s*$/, '');
 
-/* ================= Телефон: B нұсқасы ================= */
+/* ================= Телефон: A нұсқасы — ортадағы Q батырмасынан шығатын белгішелер торы ================= */
 export function MoreSheet({
   open,
   activeSection,
@@ -287,7 +289,6 @@ export function MoreSheet({
   lang: MoreLang;
 }) {
   const [query, setQuery] = useState('');
-  const stats = useMoreStats(open, lang);
   const items = useVisibleServices(isAdmin, query, lang);
 
   useEffect(() => {
@@ -302,15 +303,12 @@ export function MoreSheet({
   return (
     <div className="fixed inset-0 z-[1100] flex items-end justify-center bg-slate-950/30 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true" aria-label={T.all[lang]} translate="no">
       <div
-        className="flex max-h-[86vh] w-full max-w-[480px] flex-col gap-3 rounded-t-[28px] border border-white/70 bg-[#f5f2ec]/85 p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_-12px_40px_rgba(40,32,20,0.18)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#1b1a18]/90"
+        className="qala-sheet-up flex max-h-[84vh] w-full max-w-[480px] flex-col gap-3 rounded-t-[30px] border border-white/70 bg-[#f6f1e8]/88 p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_-12px_40px_rgba(40,32,20,0.2)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#1b1a18]/92"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mx-auto h-1.5 w-11 rounded-full bg-slate-400/50" />
         <div className="flex items-center justify-between gap-2">
-          <div>
-            <h3 className="font-display text-lg font-extrabold text-slate-900 dark:text-slate-100">{T.more[lang]}</h3>
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{T.sub[lang]}</p>
-          </div>
+          <h3 className="font-display text-xl font-extrabold text-slate-900 dark:text-slate-100">{T.all[lang]}</h3>
           <button
             type="button"
             onClick={onClose}
@@ -329,21 +327,22 @@ export function MoreSheet({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={T.search[lang]}
-            className="w-full rounded-2xl border border-white/70 bg-white/60 py-2.5 pr-3 pl-10 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-700/30 dark:border-white/10 dark:bg-white/10 dark:text-slate-100"
+            className="w-full rounded-2xl border border-white/70 bg-white/65 py-2.5 pr-3 pl-10 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-700/30 dark:border-white/10 dark:bg-white/10 dark:text-slate-100"
           />
         </label>
 
-        <div className="-mx-1 flex-1 space-y-3 overflow-y-auto px-1 pb-1">
+        <div className="-mx-1 flex-1 space-y-4 overflow-y-auto px-1 pb-1">
           {GROUPS.map((g) => {
             const list = items.filter((s) => s.group === g.id);
             if (!list.length) return null;
+            const tint = GROUP_TINT[g.id];
             return (
-              <section key={g.id} className="space-y-1.5">
+              <section key={g.id} className="space-y-2">
                 <h4 className="px-1 text-[10.5px] font-extrabold tracking-[0.08em] text-slate-500 uppercase dark:text-slate-400">{g.title[lang]}</h4>
-                <div className="overflow-hidden rounded-[18px] border border-white/80 bg-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:border-white/10 dark:bg-white/5">
-                  {list.map((s, i) => {
-                    const meta = statLabel(s.stat, stats, lang);
+                <div className="grid grid-cols-4 gap-x-2 gap-y-3">
+                  {list.map((s) => {
                     const act = isActive(s, activeSection, sysTab);
+                    const Icon = s.icon;
                     return (
                       <button
                         key={s.key}
@@ -352,21 +351,21 @@ export function MoreSheet({
                           onSelect(s.target);
                           onClose();
                         }}
-                        className={`flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-white/50 dark:hover:bg-white/10 ${
-                          i ? 'border-t border-slate-900/5 dark:border-white/5' : ''
-                        } ${act ? 'bg-white/60 dark:bg-white/10' : ''}`}
+                        title={s.desc[lang]}
+                        className="group flex min-w-0 flex-col items-center gap-1.5 rounded-2xl px-0.5 py-1 text-center"
                       >
-                        <GlassIcon icon={s.icon} size="sm" />
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[13.5px] font-bold text-slate-900 dark:text-slate-100">{s.title[lang]}</span>
-                          <span className="block truncate text-[11.5px] text-slate-500 dark:text-slate-400">{s.desc[lang]}</span>
+                        <span
+                          className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-[17px] border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_2px_8px_rgba(60,52,40,0.08)] transition-transform group-active:scale-95 dark:border-white/10 ${
+                            act ? 'ring-2 ring-teal-700/60 ring-offset-2 ring-offset-transparent' : ''
+                          }`}
+                          style={{ background: tint.bg, color: tint.fg }}
+                        >
+                          <Icon className="h-6 w-6" strokeWidth={1.8} />
+                          {s.target.href && (
+                            <ExternalLink className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-white p-[3px] text-slate-500 shadow dark:bg-slate-800" />
+                          )}
                         </span>
-                        <LiveMeta text={meta} />
-                        {s.target.href ? (
-                          <ExternalLink className="h-4 w-4 shrink-0 text-slate-400" />
-                        ) : (
-                          <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
-                        )}
+                        <span className="line-clamp-2 w-full text-[11.5px] leading-tight font-semibold text-slate-800 dark:text-slate-200">{cleanTitle(s.title[lang])}</span>
                       </button>
                     );
                   })}
@@ -378,6 +377,152 @@ export function MoreSheet({
         </div>
       </div>
     </div>
+  );
+}
+
+/* ================= Компьютер: D нұсқасы — сол жақтағы жиналатын шыны панель ================= */
+export function MoreSidebar({
+  activeSection,
+  sysTab,
+  onSelect,
+  isAdmin = false,
+  lang,
+  collapsed,
+  onToggle,
+  onSearch,
+  userName,
+  userInitial,
+  onProfile,
+}: {
+  activeSection: QalaSection;
+  sysTab?: string;
+  onSelect: (t: MoreTarget) => void;
+  isAdmin?: boolean;
+  lang: MoreLang;
+  collapsed: boolean;
+  onToggle: () => void;
+  onSearch: () => void;
+  userName: string;
+  userInitial: string;
+  onProfile: () => void;
+}) {
+  const items = useVisibleServices(isAdmin, '', lang);
+  const ST = {
+    search: { kk: 'Іздеу', ru: 'Поиск', en: 'Search' },
+    collapse: { kk: 'Жию', ru: 'Свернуть', en: 'Collapse' },
+    expand: { kk: 'Ашу', ru: 'Развернуть', en: 'Expand' },
+  } satisfies Record<string, Tr>;
+
+  return (
+    <aside
+      aria-label={T.all[lang]}
+      translate="no"
+      className={`qala-sidebar fixed top-3 bottom-3 left-3 z-[45] flex flex-col overflow-hidden rounded-[28px] border border-white/75 bg-[#fbf7f0]/72 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_20px_50px_rgba(40,32,20,0.14)] backdrop-blur-2xl backdrop-saturate-150 transition-[width] duration-300 ease-out dark:border-white/10 dark:bg-[#1b1a18]/80 ${
+        collapsed ? 'w-[76px]' : 'w-[264px]'
+      }`}
+    >
+      <div className={`flex items-center gap-2.5 px-4 pt-4 pb-3 ${collapsed ? 'justify-center px-0' : ''}`}>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-b from-[#14918a] to-[#0f766e] font-display text-lg font-extrabold text-white shadow-[0_6px_16px_rgba(15,118,110,0.35)]">
+          Q
+        </span>
+        {!collapsed && (
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-[17px] leading-none font-extrabold tracking-tight text-slate-900 dark:text-slate-100">QALA</span>
+            <span className="mt-1 block truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">{T.sub[lang]}</span>
+          </span>
+        )}
+      </div>
+
+      <div className={`px-3 pb-2 ${collapsed ? 'px-2' : ''}`}>
+        <button
+          type="button"
+          onClick={onSearch}
+          title={ST.search[lang]}
+          className={`flex h-10 w-full items-center gap-2.5 rounded-2xl border border-white/80 bg-white/60 text-[13px] font-semibold text-slate-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition hover:bg-white/85 dark:border-white/10 dark:bg-white/10 dark:text-slate-400 ${
+            collapsed ? 'justify-center' : 'px-3'
+          }`}
+        >
+          <Search className="h-4 w-4 shrink-0" />
+          {!collapsed && (
+            <>
+              <span className="flex-1 text-left">{ST.search[lang]}</span>
+              <kbd className="rounded-md border border-slate-900/10 bg-white/70 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:border-white/10 dark:bg-white/10">Ctrl K</kbd>
+            </>
+          )}
+        </button>
+      </div>
+
+      <nav className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 pb-3 [scrollbar-width:thin]">
+        {GROUPS.map((g) => {
+          const list = items.filter((s) => s.group === g.id);
+          if (!list.length) return null;
+          const tint = GROUP_TINT[g.id];
+          return (
+            <section key={g.id}>
+              {collapsed ? (
+                <div className="mx-auto my-2 h-px w-8 bg-slate-900/10 dark:bg-white/10" />
+              ) : (
+                <h4 className="mb-1 px-2.5 text-[10.5px] font-extrabold tracking-[0.08em] text-slate-500 uppercase dark:text-slate-400">{g.title[lang]}</h4>
+              )}
+              <div className="space-y-0.5">
+                {list.map((s) => {
+                  const act = isActive(s, activeSection, sysTab);
+                  const Icon = s.icon;
+                  return (
+                    <button
+                      key={s.key}
+                      type="button"
+                      onClick={() => onSelect(s.target)}
+                      title={collapsed ? cleanTitle(s.title[lang]) : s.desc[lang]}
+                      aria-current={act ? 'page' : undefined}
+                      className={`flex h-11 w-full items-center gap-2.5 rounded-[14px] text-left transition ${collapsed ? 'justify-center' : 'px-2'} ${
+                        act
+                          ? 'bg-[#2a1d10] text-[#fbf3e6] shadow-[0_6px_16px_rgba(42,29,16,0.25)] dark:bg-orange-500 dark:text-slate-950'
+                          : 'text-slate-800 hover:bg-white/70 dark:text-slate-200 dark:hover:bg-white/10'
+                      }`}
+                    >
+                      <span
+                        className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[10px]"
+                        style={act ? { background: 'rgba(255,255,255,0.14)' } : { background: tint.bg, color: tint.fg }}
+                      >
+                        <Icon className="h-[17px] w-[17px]" strokeWidth={1.9} />
+                      </span>
+                      {!collapsed && (
+                        <>
+                          <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold">{cleanTitle(s.title[lang])}</span>
+                          {s.target.href && <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-50" />}
+                        </>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </nav>
+
+      <div className={`flex items-center gap-2 border-t border-slate-900/5 p-3 dark:border-white/10 ${collapsed ? 'flex-col' : ''}`}>
+        <button
+          type="button"
+          onClick={onProfile}
+          title={userName}
+          className={`flex min-w-0 items-center gap-2.5 rounded-2xl p-1 text-left transition hover:bg-white/70 dark:hover:bg-white/10 ${collapsed ? '' : 'flex-1'}`}
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#334155] font-display text-sm font-extrabold text-white">{userInitial}</span>
+          {!collapsed && <span className="min-w-0 truncate text-[13px] font-bold text-slate-900 dark:text-slate-100">{userName}</span>}
+        </button>
+        <button
+          type="button"
+          onClick={onToggle}
+          title={collapsed ? ST.expand[lang] : ST.collapse[lang]}
+          aria-label={collapsed ? ST.expand[lang] : ST.collapse[lang]}
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/80 bg-white/60 text-slate-700 transition hover:bg-white dark:border-white/10 dark:bg-white/10 dark:text-slate-200"
+        >
+          {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+        </button>
+      </div>
+    </aside>
   );
 }
 

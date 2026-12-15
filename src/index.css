@@ -476,8 +476,31 @@ button, a, [role="button"] {
     transform: none;
   }
 }
+/* Телефон (A нұсқасы): сервистер торы төменнен шығады */
+.qala-sheet-up {
+  animation: qala-sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes qala-sheet-up {
+  from {
+    opacity: 0.6;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Компьютер (D нұсқасы): сол жақ панель */
+.qala-sidebar nav::-webkit-scrollbar {
+  width: 6px;
+}
+.qala-sidebar nav::-webkit-scrollbar-thumb {
+  background: rgba(42, 29, 16, 0.15);
+  border-radius: 999px;
+}
 @media (prefers-reduced-motion: reduce) {
-  .qala-more-panel {
+  .qala-more-panel,
+  .qala-sheet-up {
     animation: none;
   }
 }

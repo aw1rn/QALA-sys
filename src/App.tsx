@@ -15,9 +15,10 @@ import {
   HardDrive,
   Home,
   Landmark,
+  LogIn,
   LogOut,
   LayoutGrid,
-  LayoutList,
+  ArrowLeft,
   LocateFixed,
   MapPin,
   MapPinned,
@@ -48,7 +49,7 @@ import type { SysTab } from './system/context';
 import { getUiLang, setUiLang as setGlobalUiLang, useUiLang } from './i18n';
 import { ToastProvider, useToast } from './system/ui';
 import { FloatingMiniPlayer } from './components/FloatingMiniPlayer';
-import { MorePanel, MoreSheet } from './components/QalaMore';
+import { MorePanel, MoreSheet, MoreSidebar } from './components/QalaMore';
 import type { MoreTarget } from './components/QalaMore';
 
 // Бөлімдер «жалқау» жүктеледі: бастапқы бандл кішірейеді, модуль ашылғанда ғана жүктеледі
@@ -183,26 +184,43 @@ function AuthGate() {
     }
   };
 
+  // Кіру беті жоқ: сайт бірден ашылады. Сеанс болмаса — қонақ ретінде автоматты түрде кіреміз,
+  // ал нақты аккаунтқа «Кіру» батырмасы арқылы кіруге болады.
+  const [showLogin, setShowLogin] = useState(false);
+  const guestPending = useRef<Promise<void> | null>(null);
+  const startGuest = useCallback(() => {
+    if (guestPending.current) return guestPending.current;
+    guestPending.current = api<{ user: SysUser }>('/api/sys/auth/guest', { method: 'POST', auth: false })
+      .then((r) => setUser(r.user))
+      .catch(() => setUser(null))
+      .finally(() => {
+        guestPending.current = null;
+      });
+    return guestPending.current;
+  }, []);
+
   const logout = useCallback(async () => {
     await api('/api/sys/auth/logout', { method: 'POST' }).catch(() => undefined);
     tokenStore.clear();
     setUser(null);
-  }, []);
+    setChecking(true);
+    await startGuest();
+    setChecking(false);
+  }, [startGuest]);
 
   useEffect(() => {
     setUnauthorizedHandler(() => {
       tokenStore.clear();
-      setUser(null);
-      toast('warning', readLang() === 'kk' ? 'Сеанс аяқталды, қайта кіріңіз' : 'Сеанс истёк, войдите снова');
+      void startGuest();
     });
     tokenStore.clear();
     // Сеанс HttpOnly cookie-де: сервер өзі тексереді
     api<{ user: SysUser }>('/api/sys/auth/me', { auth: false })
       .then((r) => setUser(r.user))
-      .catch(() => setUser(null))
+      .catch(() => startGuest())
       .finally(() => setChecking(false));
     return () => setUnauthorizedHandler(null);
-  }, [toast]);
+  }, [toast, startGuest]);
 
   if (onQuizPage)
     return (
@@ -222,9 +240,19 @@ function AuthGate() {
       </Suspense>
     );
   if (checking) return <div className="qala-liquid-canvas min-h-screen" />;
-  if (!user)
+  if (!user || showLogin)
     return (
       <div data-i18n-native style={{ display: 'contents' }}>
+      {user && showLogin && (
+        <button
+          type="button"
+          onClick={() => setShowLogin(false)}
+          className="liquid-glass fixed top-3 left-3 z-[1200] flex h-10 items-center gap-1.5 rounded-2xl px-3.5 text-sm font-bold text-slate-800 dark:text-slate-100"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {lang === 'kk' ? 'Артқа' : 'Назад'}
+        </button>
+      )}
       <AuthScreen
         lang={lang}
         uiLang={uiLangGlobal}
@@ -233,6 +261,7 @@ function AuthGate() {
         toggleTheme={() => setTheme((x) => (x === 'dark' ? 'light' : 'dark'))}
         onAuthed={(u) => {
           setUser(u);
+          setShowLogin(false);
           setLangState(readLang());
         }}
       />
@@ -244,10 +273,23 @@ function AuthGate() {
         <ForcePasswordChange lang={lang} user={user} onDone={setUser} onLogout={logout} />
       </div>
     );
-  return <QalaApp sysUser={user} setSysUser={setUser} onLogout={logout} />;
+  return <QalaApp sysUser={user} setSysUser={setUser} onLogout={logout} onLogin={() => setShowLogin(true)} />;
 }
 
-function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUser: (u: SysUser) => void; onLogout: () => void }) {
+const isGuestUser = (u: SysUser) => u.email.endsWith('@guest.qala.kz');
+
+function QalaApp({
+  sysUser,
+  setSysUser,
+  onLogout,
+  onLogin,
+}: {
+  sysUser: SysUser;
+  setSysUser: (u: SysUser) => void;
+  onLogout: () => void;
+  onLogin: () => void;
+}) {
+  const isGuest = isGuestUser(sysUser);
   const isOnline = useOnlineStatus();
   const {
     location: currentLocation,
@@ -308,6 +350,24 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
     return () => mq.removeEventListener('change', on);
   }, []);
   const openMore = useCallback(() => setServiceSheetOpen((v) => !v), []);
+  // Компьютер (D нұсқасы): сол жақтағы панель, жиналған күйі есте сақталады
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return window.localStorage.getItem('qala_sidebar_collapsed') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleSidebar = useCallback(() => {
+    setSidebarCollapsed((v) => {
+      try {
+        window.localStorage.setItem('qala_sidebar_collapsed', v ? '0' : '1');
+      } catch {
+        // ignore
+      }
+      return !v;
+    });
+  }, []);
   const goMore = useCallback((t: MoreTarget) => {
     if (t.href) {
       openExternal(t.href);
@@ -953,12 +1013,32 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
       .slice(0, 14);
   }, [commandQuery, currentLocation.address, desktopRailItems, handleLocateMe, launchQuickRoute, profile.address]);
 
+  const showSidebar = isWideScreen && !isMobilePreview && !isTvFullscreen;
+
   return (
     <div
-      className={`qala-liquid-canvas min-h-screen transition-colors duration-300 ${
+      className={`qala-liquid-canvas min-h-screen transition-[padding,background-color,color] duration-300 ${
         glassPreset !== 'crystal' ? `preset-${glassPreset}` : ''
-      }`}
+      } ${showSidebar ? (sidebarCollapsed ? 'pl-[88px]' : 'pl-[276px]') : ''}`}
     >
+      {showSidebar && (
+        <MoreSidebar
+          activeSection={section}
+          sysTab={systemTab}
+          onSelect={goMore}
+          isAdmin={isAdmin}
+          lang={uiLang}
+          collapsed={sidebarCollapsed}
+          onToggle={toggleSidebar}
+          onSearch={() => setCommandOpen(true)}
+          userName={sysUser.fullName}
+          userInitial={profile.avatarInitial}
+          onProfile={() => {
+            setSystemTab('profile');
+            setSection('system');
+          }}
+        />
+      )}
       {/* OUTER SHELL: Desktop uses Left Liquid Glass Rail + Full 1520px Canvas */}
       <div
         className={`qala-safe-top mx-auto flex gap-4 px-3 py-3 sm:px-5 sm:py-5 ${
@@ -982,7 +1062,7 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
                 <button
                   type="button"
                   onClick={() => setSection('dashboard')}
-                  className="flex items-center gap-2 shrink-0"
+                  className={`flex items-center gap-2 shrink-0 ${showSidebar ? 'hidden' : ''}`}
                 >
                   <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#334155] font-display text-base font-extrabold text-white">
                     Q
@@ -1135,17 +1215,30 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
                   )}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (window.confirm(uiLang === 'kk' ? 'Жүйеден шығасыз ба?' : 'Выйти из системы?')) onLogout();
-                  }}
-                  title={uiLang === 'kk' ? 'Шығу' : 'Выйти'}
-                  aria-label={uiLang === 'kk' ? 'Шығу' : 'Выйти'}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/65 text-rose-600 hover:bg-white transition-colors dark:bg-slate-800/80 dark:text-rose-400"
-                >
-                  <LogOut className="h-4 w-4" />
-                </button>
+                {isGuest ? (
+                  <button
+                    type="button"
+                    onClick={onLogin}
+                    title={uiLang === 'kk' ? 'Аккаунтқа кіру' : uiLang === 'en' ? 'Sign in' : 'Войти в аккаунт'}
+                    aria-label={uiLang === 'kk' ? 'Кіру' : uiLang === 'en' ? 'Sign in' : 'Войти'}
+                    className="flex h-9 items-center gap-1.5 rounded-xl bg-white/65 px-2.5 text-[12px] font-bold text-teal-800 hover:bg-white transition-colors dark:bg-slate-800/80 dark:text-teal-300"
+                  >
+                    <LogIn className="h-4 w-4" />
+                    <span className="hidden sm:inline">{uiLang === 'kk' ? 'Кіру' : uiLang === 'en' ? 'Sign in' : 'Войти'}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (window.confirm(uiLang === 'kk' ? 'Жүйеден шығасыз ба?' : 'Выйти из системы?')) onLogout();
+                    }}
+                    title={uiLang === 'kk' ? 'Шығу' : 'Выйти'}
+                    aria-label={uiLang === 'kk' ? 'Шығу' : 'Выйти'}
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/65 text-rose-600 hover:bg-white transition-colors dark:bg-slate-800/80 dark:text-rose-400"
+                  >
+                    <LogOut className="h-4 w-4" />
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -1558,75 +1651,80 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
         />
       )}
 
-      {/* MOBILE BOTTOM LIQUID GLASS TAB BAR (Compact 56px + >=44px Thumb Targets) */}
-      <nav
-        aria-label="Мобильная навигация"
-        className={`qala-dock liquid-glass fixed inset-x-3 bottom-2 z-[1000] grid h-14 ${MEDIA_MODE ? 'grid-cols-3' : 'grid-cols-5'} items-center rounded-2xl px-1 !bg-[#fffaf2]/90 backdrop-blur-xl shadow-lg dark:!bg-slate-900/90 ${
-          isTvFullscreen
-            ? 'hidden'
-            : isMobilePreview
-            ? 'mx-auto max-w-[406px]'
-            : 'md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:bottom-5 md:flex md:h-auto md:gap-1.5 md:rounded-[26px] md:p-2'
-        }`}
-      >
-        {(
-          MEDIA_MODE
-            ? ([
-              ] as const)
-            : NO_FUN
-            ? ([
-                { id: 'dashboard', label: uiLang === 'kk' ? 'Басты' : uiLang === 'en' ? 'Home' : 'Главная', icon: Home },
-                { id: 'bus', label: uiLang === 'kk' ? 'Автобус' : uiLang === 'en' ? 'Bus' : 'Автобусы', icon: Bus },
-                { id: 'map', label: t.mapTab, icon: Compass },
-                { id: 'wallet', label: 'Qala Pay', icon: Wallet },
-              ] as const)
-            : ([
-                { id: 'dashboard', label: uiLang === 'kk' ? 'Басты' : uiLang === 'en' ? 'Home' : 'Главная', icon: Home },
-                { id: 'bus', label: uiLang === 'kk' ? 'Автобус' : uiLang === 'en' ? 'Bus' : 'Автобусы', icon: Bus },
-                { id: 'map', label: t.mapTab, icon: Compass },
-              ] as const)
-        ).map((tab) => {
-          const Icon = tab.icon;
-          const active = section === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setSection(tab.id)}
-              className={`flex min-h-[44px] flex-col items-center justify-center rounded-xl transition-colors md:flex-row md:gap-2 md:rounded-[20px] md:px-4 md:py-3 ${
-                active
-                  ? 'bg-slate-900 text-white dark:bg-orange-500 dark:text-slate-950'
-                  : 'text-slate-700 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-white/10'
-              }`}
-            >
-              <Icon className="h-4 w-4 md:h-[18px] md:w-[18px]" />
-              <span className="mt-0.5 text-[10px] font-semibold tracking-tight whitespace-nowrap md:mt-0 md:text-sm">
-                {tab.label}
-              </span>
-            </button>
-          );
-        })}
-
-        <button
-          type="button"
-          data-more-nav
-          onClick={openMore}
-          className={`flex min-h-[44px] flex-col items-center justify-center rounded-xl transition-colors md:flex-row md:gap-2 md:rounded-[20px] md:px-4 md:py-3 ${
-            serviceSheetOpen
-              ? 'bg-slate-900 text-white dark:bg-orange-500 dark:text-slate-950'
-              : 'text-slate-500 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-white/10'
+      {/* ТЕЛЕФОН (A нұсқасы): шыны док, ортада «Q» — барлық сервистер торын ашады. Компьютерде оның орнына сол жақтағы панель */}
+      {!showSidebar && !isTvFullscreen && (
+        <nav
+          aria-label="Мобильная навигация"
+          className={`qala-dock fixed inset-x-3 bottom-2 z-[1000] mx-auto grid h-[62px] max-w-[440px] grid-cols-5 items-center rounded-[24px] border border-white/75 bg-[#fffaf2]/88 px-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_32px_rgba(40,32,20,0.18)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-slate-900/88 ${
+            isMobilePreview ? 'max-w-[406px]' : ''
           }`}
         >
-          <LayoutList className="h-4 w-4 md:h-[18px] md:w-[18px]" />
-          <span className="mt-0.5 text-[10px] font-semibold tracking-tight whitespace-nowrap md:mt-0 md:text-sm">
-            {t.allServices}
-          </span>
-        </button>
-      </nav>
+          {(() => {
+            const L = (kk: string, ru: string, en: string) => (uiLang === 'kk' ? kk : uiLang === 'en' ? en : ru);
+            const left = MEDIA_MODE
+              ? []
+              : [
+                  { id: 'dashboard' as QalaSection, label: L('Басты', 'Главная', 'Home'), icon: Home },
+                  { id: 'bus' as QalaSection, label: L('Автобус', 'Автобусы', 'Bus'), icon: Bus },
+                ];
+            const right = MEDIA_MODE
+              ? []
+              : [
+                  { id: 'map' as QalaSection, label: t.mapTab, icon: Compass },
+                  { id: 'wallet' as QalaSection, label: 'Qala Pay', icon: Wallet },
+                ];
+            const tab = (tb: { id: QalaSection; label: string; icon: typeof Home }) => {
+              const Icon = tb.icon;
+              const active = section === tb.id && !serviceSheetOpen;
+              return (
+                <button
+                  key={tb.id}
+                  type="button"
+                  onClick={() => {
+                    setServiceSheetOpen(false);
+                    setSection(tb.id);
+                  }}
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl transition-colors ${
+                    active ? 'text-teal-800 dark:text-teal-300' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <span className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${active ? 'bg-teal-600/15 dark:bg-teal-400/15' : ''}`}>
+                    <Icon className="h-[19px] w-[19px]" strokeWidth={active ? 2.2 : 1.9} />
+                  </span>
+                  <span className={`text-[10px] tracking-tight whitespace-nowrap ${active ? 'font-extrabold' : 'font-semibold'}`}>{tb.label}</span>
+                </button>
+              );
+            };
+            return (
+              <>
+                {left.length ? left.map(tab) : <span />}
+                {!left.length && <span />}
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    data-more-nav
+                    onClick={openMore}
+                    aria-label={t.allServices}
+                    aria-expanded={serviceSheetOpen}
+                    className={`-mt-8 flex h-[60px] w-[60px] items-center justify-center rounded-[22px] bg-gradient-to-b from-[#14918a] to-[#0f766e] text-white shadow-[0_10px_24px_rgba(15,118,110,0.42),inset_0_1px_0_rgba(255,255,255,0.35)] ring-[5px] ring-[#f6f1e8] transition-transform active:scale-95 dark:ring-slate-950 ${
+                      serviceSheetOpen ? 'rotate-45' : ''
+                    }`}
+                  >
+                    {serviceSheetOpen ? <X className="h-6 w-6 -rotate-45" strokeWidth={2.2} /> : <LayoutGrid className="h-6 w-6" strokeWidth={2} />}
+                  </button>
+                </div>
+                {right.length ? right.map(tab) : <span />}
+                {!right.length && <span />}
+              </>
+            );
+          })()}
+        </nav>
+      )}
 
       {/* «Тағы»: компьютерде — доктан шығатын панель (бетті ауыстырмайды), телефонда — B нұсқасы */}
       <MorePanel
-        open={serviceSheetOpen && isWideScreen && !isMobilePreview}
+        open={serviceSheetOpen && showSidebar}
         activeSection={section}
         sysTab={systemTab}
         onSelect={goMore}
@@ -1635,7 +1733,7 @@ function QalaApp({ sysUser, setSysUser, onLogout }: { sysUser: SysUser; setSysUs
         lang={uiLang}
       />
       <MoreSheet
-        open={serviceSheetOpen && (!isWideScreen || isMobilePreview)}
+        open={serviceSheetOpen && !showSidebar}
         activeSection={section}
         sysTab={systemTab}
         onSelect={goMore}
