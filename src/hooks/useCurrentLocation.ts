@@ -3,6 +3,16 @@ import { ASTANA_CENTER } from '../data/astanaData';
 import type { CurrentGeoState } from '../types/qala';
 
 const MANUAL_GEO_KEY = 'qala_manual_geo_v1';
+// QALA — Астана сервисі: қаладан 60 км-ден алыс болса (басқа қала, шетел IP-і),
+// аялдамалар мен маршруттар бос болмас үшін Астана орталығын көрсетеміз.
+const ASTANA_RADIUS_KM = 60;
+const kmFromAstana = (lat: number, lng: number) => {
+  const r = (d: number) => (d * Math.PI) / 180;
+  const dLat = r(lat - ASTANA_CENTER[0]);
+  const dLng = r(lng - ASTANA_CENTER[1]);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(r(lat)) * Math.cos(r(ASTANA_CENTER[0])) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+};
 
 export function useCurrentLocation() {
   const [location, setLocation] = useState<CurrentGeoState>(() => {
@@ -78,6 +88,17 @@ export function useCurrentLocation() {
       source: CurrentGeoState['source'],
       options?: { accuracyM?: number; label?: string; tracking?: boolean; error?: string | null }
     ) => {
+      if (source !== 'manual' && kmFromAstana(lat, lng) > ASTANA_RADIUS_KM) {
+        lat = ASTANA_CENTER[0];
+        lng = ASTANA_CENTER[1];
+        source = 'default';
+        options = {
+          ...options,
+          accuracyM: undefined,
+          label: 'Нұржол желек жолы · Байтерек',
+          error: 'Вы не в Астане — показан центр города',
+        };
+      }
       const geo = await reverseGeocode(lat, lng);
       const next: CurrentGeoState = {
         lat,
