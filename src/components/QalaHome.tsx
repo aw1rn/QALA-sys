@@ -183,9 +183,15 @@ export function QalaHome({
                 {weather ? temp(weather.temperature) : '—'}
               </span>
               <span className="block text-xs text-slate-500 dark:text-slate-400">
-                {weather
-                  ? `${weather.description}, ${TR.feels[lang]} ${temp(weather.apparentTemperature)}${weather.windSpeed != null ? ` · ${TR.wind[lang]} ${weather.windSpeed} ${TR.ms[lang]}` : ''}`
-                  : TR.loading[lang]}
+                {weather ? (
+                  <>
+                    {/* сипаттама бөлек түйін — сөздік оны жеке аударады («Пасмурно» → «Бұлтты») */}
+                    <span>{weather.description}</span>
+                    {`, ${TR.feels[lang]} ${temp(weather.apparentTemperature)}${weather.windSpeed != null ? ` · ${TR.wind[lang]} ${weather.windSpeed} ${TR.ms[lang]}` : ''}`}
+                  </>
+                ) : (
+                  TR.loading[lang]
+                )}
               </span>
             </span>
           </button>
