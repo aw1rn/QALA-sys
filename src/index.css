@@ -1124,3 +1124,13 @@ a[class*="bg-gradient-to-"][class*="rounded"]:hover {
 @media (prefers-reduced-motion: reduce) {
   .qm-bars i, .qm-wave-orb { animation: none; }
 }
+/* ===== Карта в стиле Дала: тёплый оттенок днём, тёмная карта ночью (OSM тайлдары) ===== */
+.leaflet-container .leaflet-tile-pane {
+  filter: sepia(0.16) saturate(0.88) brightness(1.02);
+}
+.dark .leaflet-container .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) sepia(0.28) saturate(0.7) brightness(0.92) contrast(0.95);
+}
+.dark .leaflet-container {
+  background: #1a140e;
+}

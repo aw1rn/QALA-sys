@@ -107,6 +107,12 @@ const TR = {
   setWork: { kk: 'Жұмыс ретінде сақтау', ru: 'Сделать работой', en: 'Set as work' },
   isHome: { kk: 'Бұл — үйіңіз', ru: 'Это ваш дом', en: 'Your home' },
   isWork: { kk: 'Бұл — жұмысыңыз', ru: 'Это ваша работа', en: 'Your work' },
+  live: { kk: 'Келу уақыты · 2ГИС', ru: 'Время прибытия · 2ГИС', en: 'Arrivals · 2GIS' },
+  liveNote: {
+    kk: 'Астанада автобустардың нақты уақыты ашық дерек ретінде жоқ, сондықтан 2ГИС-те ашамыз',
+    ru: 'Живого открытого источника времени прибытия в Астане нет, поэтому открываем 2ГИС',
+    en: 'Astana has no open live arrival data, so this opens 2GIS',
+  },
   tapMap: { kk: 'Немесе картадағы нүктені басыңыз', ru: 'Или нажмите точку на карте', en: 'Or tap a point on the map' },
   homeShort: { kk: 'Үйге', ru: 'Домой', en: 'Home' },
   workShort: { kk: 'Жұмысқа', ru: 'На работу', en: 'To work' },
@@ -405,6 +411,15 @@ export function QalaAvtobysModule({
       <button type="button" className={chip} onClick={() => goTo({ name: stopName(s, lang), address: 'Астана', lat: s.lat, lng: s.lng })}>
         <ArrowRight className="h-3.5 w-3.5" /> {TR.goHere[lang]}
       </button>
+      <a
+        className={chip}
+        href={`https://2gis.kz/astana/geo/${s.lng.toFixed(6)}%2C${s.lat.toFixed(6)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={TR.liveNote[lang]}
+      >
+        <Clock className="h-3.5 w-3.5" /> {TR.live[lang]}
+      </a>
       <button type="button" className={chip} aria-pressed={isFavStop(s.id)} onClick={() => toggleStop(s)}>
         <Star className={`h-3.5 w-3.5 ${isFavStop(s.id) ? 'fill-[#a16207] text-[#a16207]' : ''}`} /> {isFavStop(s.id) ? TR.faved[lang] : TR.fav[lang]}
       </button>
