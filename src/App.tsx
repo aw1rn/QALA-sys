@@ -371,6 +371,14 @@ function QalaApp({
   // Жоғарғы іздеудегі сұрақ → Qala AI
   const [aiPrompt, setAiPrompt] = useState<{ text: string; seq: number } | null>(null);
   // «Менің қалам»: басты беттен «Үйге» басқанда Qala Avtobys-қа берілетін мақсат
+  const sectionAnimRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = sectionAnimRef.current;
+    if (!el) return;
+    el.classList.remove('qala-section-in');
+    void el.offsetWidth; // анимацияны қайта бастау
+    el.classList.add('qala-section-in');
+  }, [section]);
   const [busDest, setBusDest] = useState<{ place: { name: string; address: string; lat: number; lng: number } | null; seq: number } | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     try {
@@ -1381,7 +1389,8 @@ function QalaApp({
             )}
           </header>
 
-          {/* ACTIVE SUB-MODULES */}
+          {/* ACTIVE SUB-MODULES — бөлім ауысқанда жайлап шығады (қайта монтаждамай) */}
+          <div ref={sectionAnimRef} className="qala-section-in">
           <Suspense
             fallback={
               <div className="liquid-glass flex h-40 items-center justify-center rounded-3xl text-sm text-slate-500 dark:text-slate-400">
@@ -1687,6 +1696,7 @@ function QalaApp({
 
 
           </Suspense>
+          </div>
         </div>
       </div>
 
@@ -1757,11 +1767,11 @@ function QalaApp({
                     setSection(tb.id);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl transition-colors ${
+                  className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl transition-[color,transform] duration-150 active:scale-[0.93] ${
                     active ? 'text-teal-800 dark:text-teal-300' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
-                  <span className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${active ? 'bg-teal-600/15 dark:bg-teal-400/15' : ''}`}>
+                  <span className={`flex h-7 w-11 items-center justify-center rounded-full transition-all duration-200 ${active ? 'qala-dock-pill-on bg-teal-600/15 dark:bg-teal-400/15' : 'scale-90'}`}>
                     <Icon className="h-[19px] w-[19px]" strokeWidth={active ? 2.2 : 1.9} />
                   </span>
                   <span className={`text-[10px] tracking-tight whitespace-nowrap ${active ? 'font-extrabold' : 'font-semibold'}`}>{tb.label}</span>
@@ -1779,7 +1789,7 @@ function QalaApp({
                     onClick={openMore}
                     aria-label={t.allServices}
                     aria-expanded={serviceSheetOpen}
-                    className={`-mt-8 flex h-[60px] w-[60px] items-center justify-center rounded-[22px] bg-gradient-to-b from-[#14918a] to-[#0f766e] text-white shadow-[0_10px_24px_rgba(15,118,110,0.42),inset_0_1px_0_rgba(255,255,255,0.35)] ring-[5px] ring-[#f6f1e8] transition-transform active:scale-95 dark:ring-slate-950 ${
+                    className={`-mt-8 flex h-[60px] w-[60px] items-center justify-center rounded-[22px] bg-gradient-to-b from-[#14918a] to-[#0f766e] text-white shadow-[0_10px_24px_rgba(15,118,110,0.42),inset_0_1px_0_rgba(255,255,255,0.35)] ring-[5px] ring-[#f6f1e8] transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] active:scale-95 dark:ring-slate-950 ${
                       serviceSheetOpen ? 'rotate-45' : ''
                     }`}
                   >

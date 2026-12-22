@@ -30,7 +30,8 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { TouchEvent as RTouchEvent } from 'react';
 import type { QalaSection } from '../types/qala';
 import { QINO_URL, SPORT_URL } from '../data/externalApps';
 
@@ -291,6 +292,28 @@ export function MoreSheet({
 }) {
   const [query, setQuery] = useState('');
   const items = useVisibleServices(isAdmin, query, lang);
+  // Жабылғанда бірден жоғалмай, төмен түсіп барып жабылады
+  const [rendered, setRendered] = useState(open);
+  const [leaving, setLeaving] = useState(false);
+  const [dragY, setDragY] = useState(0);
+  const dragStart = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      setLeaving(false);
+      setDragY(0);
+      return;
+    }
+    if (!rendered) return;
+    setLeaving(true);
+    const t = window.setTimeout(() => {
+      setRendered(false);
+      setLeaving(false);
+      setDragY(0);
+    }, 200);
+    return () => window.clearTimeout(t);
+  }, [open, rendered]);
 
   useEffect(() => {
     if (!open) return;
@@ -299,16 +322,35 @@ export function MoreSheet({
     return () => window.removeEventListener('keydown', k);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!rendered) return null;
+
+  // Тұтқадан төмен тартып жабу
+  const drag = {
+    onTouchStart: (e: RTouchEvent) => {
+      dragStart.current = e.touches[0].clientY;
+    },
+    onTouchMove: (e: RTouchEvent) => {
+      if (dragStart.current == null) return;
+      setDragY(Math.max(0, e.touches[0].clientY - dragStart.current));
+    },
+    onTouchEnd: () => {
+      if (dragY > 90) onClose();
+      else setDragY(0);
+      dragStart.current = null;
+    },
+  };
 
   return (
-    <div className="fixed inset-0 z-[1100] flex items-end justify-center bg-slate-950/30 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true" aria-label={T.all[lang]} translate="no">
+    <div className={`fixed inset-0 z-[1100] flex items-end justify-center bg-slate-950/30 backdrop-blur-sm ${leaving ? 'qala-fade-out' : 'qala-fade-in'}`} onClick={onClose} role="dialog" aria-modal="true" aria-label={T.all[lang]} translate="no">
       <div
-        className="qala-sheet-up flex max-h-[84vh] w-full max-w-[480px] flex-col gap-3 rounded-t-[30px] border border-white/70 bg-[#f6f1e8]/88 p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_-12px_40px_rgba(40,32,20,0.2)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#1b1a18]/92"
+        style={dragY ? { transform: `translateY(${dragY}px)`, transition: dragStart.current == null ? 'transform 0.2s' : 'none' } : undefined}
+        className={`${leaving ? 'qala-sheet-down' : 'qala-sheet-up'} flex max-h-[84vh] w-full max-w-[480px] flex-col gap-3 rounded-t-[30px] border border-white/70 bg-[#f6f1e8]/88 p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_-12px_40px_rgba(40,32,20,0.2)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-[#1b1a18]/92`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto h-1.5 w-11 rounded-full bg-slate-400/50" />
-        <div className="flex items-center justify-between gap-2">
+        <div {...drag} className="-mx-4 -mt-4 flex touch-none justify-center px-4 pb-1 pt-4">
+          <div className="h-1.5 w-11 rounded-full bg-slate-400/50" />
+        </div>
+        <div {...drag} className="flex touch-none items-center justify-between gap-2">
           <h3 className="font-display text-xl font-extrabold text-slate-900 dark:text-slate-100">{T.all[lang]}</h3>
           <button
             type="button"
