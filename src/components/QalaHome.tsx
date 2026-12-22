@@ -82,15 +82,26 @@ async function getJson<T>(url: string): Promise<T | null> {
 const card = 'liquid-glass rounded-3xl p-4';
 const h3 = 'flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-slate-100';
 
+// Дала палитрасы — «Барлық сервистер» парағы мен сол жақ панельдегі топ түстерімен бірдей
+const DALA_TINT = {
+  city: { fg: '#0f766e', bg: 'rgba(20,145,138,0.14)' },
+  money: { fg: '#a16207', bg: 'rgba(234,179,8,0.18)' },
+  leisure: { fg: '#c2410c', bg: 'rgba(249,115,22,0.15)' },
+  helper: { fg: '#115e59', bg: 'rgba(45,212,191,0.18)' },
+} as const;
+
 export function QalaHome({
   lang,
   currentLocation,
   hideFun = false,
+  hideServices = false,
   onOpen,
 }: {
   lang: Lang;
   currentLocation: CurrentGeoState;
   hideFun?: boolean;
+  /** компьютерде сол жақ панель барлық сервисті көрсетеді — тор қайталанбасын */
+  hideServices?: boolean;
   onOpen: (s: QalaSection) => void;
 }) {
   const [weather, setWeather] = useState<Weather | null>(null);
@@ -121,18 +132,19 @@ export function QalaHome({
   const today = new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
   const temp = (n: number) => `${n > 0 ? '+' : ''}${Math.round(n)}°`;
 
-  const tiles: Array<{ key: string; label: string; icon: typeof Bus; tint: string; run: () => void; external?: boolean; fun?: boolean }> = [
-    { key: 'bus', label: 'Qala Avtobys', icon: Bus, tint: 'bg-teal-700', run: () => onOpen('bus') },
-    { key: 'map', label: lang === 'kk' ? 'Карта' : lang === 'en' ? 'Map' : 'Карта', icon: Compass, tint: 'bg-sky-600', run: () => onOpen('map') },
-    { key: 'pay', label: 'Qala Pay', icon: Wallet, tint: 'bg-slate-800', run: () => onOpen('wallet') },
-    { key: 'traffic', label: lang === 'kk' ? 'Кептеліс · ауа райы' : lang === 'en' ? 'Traffic · weather' : 'Пробки · погода', icon: CloudSun, tint: 'bg-rose-600', run: () => onOpen('traffic') },
-    { key: 'radio', label: lang === 'kk' ? 'Музыка · радио' : lang === 'en' ? 'Music · radio' : 'Музыка · радио', icon: Radio, tint: 'bg-indigo-600', run: () => onOpen('music'), fun: true },
-    { key: 'tv', label: 'Qala TV', icon: Tv, tint: 'bg-violet-600', run: () => onOpen('tv'), fun: true },
-    { key: 'ai', label: 'Qala AI', icon: Sparkles, tint: 'bg-amber-600', run: () => onOpen('ai') },
-    { key: 'fx', label: lang === 'kk' ? 'Валюта · eGov' : lang === 'en' ? 'Currency · eGov' : 'Валюты · eGov', icon: Coins, tint: 'bg-emerald-600', run: () => onOpen('info') },
-    { key: 'qino', label: 'Qala Qino', icon: Film, tint: 'bg-red-600', run: () => openExternal(QINO_URL), external: true, fun: true },
-    { key: 'sport', label: 'QalaSport', icon: Activity, tint: 'bg-lime-600', run: () => openExternal(SPORT_URL), external: true },
-  ].filter((t) => !hideFun || !t.fun);
+  const allTiles: Array<{ key: string; label: string; icon: typeof Bus; tint: keyof typeof DALA_TINT; run: () => void; external?: boolean; fun?: boolean }> = [
+    { key: 'bus', label: 'Qala Avtobys', icon: Bus, tint: 'city', run: () => onOpen('bus') },
+    { key: 'map', label: lang === 'kk' ? 'Карта' : lang === 'en' ? 'Map' : 'Карта', icon: Compass, tint: 'city', run: () => onOpen('map') },
+    { key: 'pay', label: 'Qala Pay', icon: Wallet, tint: 'money', run: () => onOpen('wallet') },
+    { key: 'traffic', label: lang === 'kk' ? 'Кептеліс · ауа райы' : lang === 'en' ? 'Traffic · weather' : 'Пробки · погода', icon: CloudSun, tint: 'city', run: () => onOpen('traffic') },
+    { key: 'radio', label: lang === 'kk' ? 'Музыка · радио' : lang === 'en' ? 'Music · radio' : 'Музыка · радио', icon: Radio, tint: 'leisure', run: () => onOpen('music'), fun: true },
+    { key: 'tv', label: 'Qala TV', icon: Tv, tint: 'leisure', run: () => onOpen('tv'), fun: true },
+    { key: 'ai', label: 'Qala AI', icon: Sparkles, tint: 'helper', run: () => onOpen('ai') },
+    { key: 'fx', label: lang === 'kk' ? 'Валюта · eGov' : lang === 'en' ? 'Currency · eGov' : 'Валюты · eGov', icon: Coins, tint: 'money', run: () => onOpen('info') },
+    { key: 'qino', label: 'Qala Qino', icon: Film, tint: 'leisure', run: () => openExternal(QINO_URL), external: true, fun: true },
+    { key: 'sport', label: 'QalaSport', icon: Activity, tint: 'leisure', run: () => openExternal(SPORT_URL), external: true },
+  ];
+  const tiles = allTiles.filter((t) => !hideFun || !t.fun);
 
   const trafficLevel = traffic == null ? '' : traffic >= 7 ? 'bg-rose-500' : traffic >= 4 ? 'bg-amber-500' : 'bg-emerald-500';
 
@@ -199,7 +211,7 @@ export function QalaHome({
         <div className="grid gap-4">
           <button type="button" onClick={() => onOpen('info')} className={`${card} text-left`}>
             <h3 className={h3}>
-              <Coins className="h-4 w-4 text-emerald-600" /> {TR.rates[lang]}
+              <Coins className="h-4 w-4 text-[#a16207]" /> {TR.rates[lang]}
             </h3>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {(['USD', 'EUR', 'RUB'] as const).map((c) => (
@@ -214,7 +226,7 @@ export function QalaHome({
           </button>
           <button type="button" onClick={() => onOpen('traffic')} className={`${card} text-left`}>
             <h3 className={h3}>
-              <Car className="h-4 w-4 text-rose-600" /> {TR.traffic[lang]}
+              <Car className="h-4 w-4 text-[#0f766e]" /> {TR.traffic[lang]}
             </h3>
             <div className="mt-2 flex items-center gap-2">
               <span className={`h-3 w-3 rounded-full ${trafficLevel || 'bg-slate-300'}`} />
@@ -228,6 +240,7 @@ export function QalaHome({
       </div>
 
       {/* сервистер */}
+      {!hideServices && (
       <div className={card}>
         <h3 className={`${h3} mb-3`}>{TR.services[lang]}</h3>
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 lg:grid-cols-10">
@@ -240,8 +253,11 @@ export function QalaHome({
                 onClick={t.run}
                 className="group flex flex-col items-center gap-1.5 rounded-2xl p-2 text-center transition hover:bg-white/60 dark:hover:bg-white/10"
               >
-                <span className={`relative flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md ${t.tint}`}>
-                  <Icon className="h-6 w-6" strokeWidth={1.9} />
+                <span
+                  className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_2px_8px_rgba(60,52,40,0.08)] transition-transform group-active:scale-95 dark:border-white/10"
+                  style={{ background: DALA_TINT[t.tint].bg, color: DALA_TINT[t.tint].fg }}
+                >
+                  <Icon className="h-6 w-6" strokeWidth={1.8} />
                   {t.external && (
                     <ExternalLink className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-white p-0.5 text-slate-700 shadow" />
                   )}
@@ -252,6 +268,7 @@ export function QalaHome({
           })}
         </div>
       </div>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-2">
         {/* жаңалықтар */}
@@ -287,7 +304,7 @@ export function QalaHome({
         {/* афиша */}
         <div className={card}>
           <h3 className={`${h3} mb-2`}>
-            <CalendarDays className="h-4 w-4 text-violet-600" /> {TR.events[lang]}
+            <CalendarDays className="h-4 w-4 text-[#c2410c]" /> {TR.events[lang]}
           </h3>
           <div className="space-y-1">
             {!events.length && <p className="text-sm text-slate-500">{TR.loading[lang]}</p>}

@@ -1340,6 +1340,7 @@ function QalaApp({
               lang={uiLang === 'kk' ? 'kk' : uiLang === 'en' ? 'en' : 'ru'}
               currentLocation={currentLocation}
               hideFun={NO_FUN}
+              hideServices={showSidebar}
               onOpen={(s) => {
                 setSection(s);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
