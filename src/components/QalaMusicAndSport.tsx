@@ -212,6 +212,31 @@ const EVENT_KINDS: Array<{ id: string; label: string }> = [
   { id: 'fun', label: 'Развлечения' },
 ];
 
+const WHEN_OPTIONS: Array<{ id: 'all' | 'today' | 'tomorrow' | 'weekend' | 'week'; label: string }> = [
+  { id: 'all', label: 'Любая дата' },
+  { id: 'today', label: 'Сегодня' },
+  { id: 'tomorrow', label: 'Завтра' },
+  { id: 'weekend', label: 'Выходные' },
+  { id: 'week', label: '7 дней' },
+];
+
+/** Афиша сүзгісі: күн бойынша (жергілікті уақыт) */
+function inWhen(iso: string, when: 'all' | 'today' | 'tomorrow' | 'weekend' | 'week') {
+  if (when === 'all') return true;
+  const d = new Date(iso.length <= 10 ? `${iso}T12:00:00` : iso);
+  if (Number.isNaN(d.getTime())) return false;
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const dayIdx = Math.floor((d.getTime() - start.getTime()) / 86400000);
+  if (when === 'today') return dayIdx === 0;
+  if (when === 'tomorrow') return dayIdx === 1;
+  if (when === 'week') return dayIdx >= 0 && dayIdx < 7;
+  // жақын демалыс: сенбі мен жексенбі (бүгін жексенбі болса — бүгін)
+  const wd = start.getDay();
+  const toSat = wd === 0 ? -1 : 6 - wd;
+  return dayIdx >= toSat && dayIdx <= toSat + 1 && d.getDay() % 6 === 0;
+}
+
 function fmtEventDate(iso: string) {
   if (!iso) return 'Дата уточняется';
   const d = new Date(iso.length <= 10 ? `${iso}T00:00:00` : iso);
@@ -243,6 +268,8 @@ function AstanaEvents({
   const [info, setInfo] = useState<{ isLive: boolean; stale: boolean; error?: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [kind, setKind] = useState('all');
+  const [when, setWhen] = useState<'all' | 'today' | 'tomorrow' | 'weekend' | 'week'>('all');
+  const [venue, setVenue] = useState('all');
 
   const load = async (refresh = false) => {
     setLoading(true);
@@ -263,7 +290,8 @@ function AstanaEvents({
   }, []);
 
   const kinds = EVENT_KINDS.filter((k) => k.id === 'all' || events.some((e) => e.kind === k.id));
-  const shown = kind === 'all' ? events : events.filter((e) => e.kind === kind);
+  const venues = Array.from(new Set(events.map((e) => e.venue).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ru'));
+  const shown = events.filter((e) => (kind === 'all' || e.kind === kind) && (venue === 'all' || e.venue === venue) && inWhen(e.date, when));
 
   return (
     <div className="liquid-glass rounded-3xl p-5 sm:p-7 space-y-4">
@@ -307,6 +335,36 @@ function AstanaEvents({
         </div>
       )}
 
+      <div className="flex flex-wrap items-center gap-1.5">
+        {WHEN_OPTIONS.map((w) => (
+          <button
+            key={w.id}
+            type="button"
+            onClick={() => setWhen(w.id)}
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              when === w.id ? 'bg-[#2a1d10] text-[#fbf3e6] dark:bg-orange-500 dark:text-slate-950' : 'bg-white/70 text-slate-700 hover:bg-white dark:bg-white/10 dark:text-slate-200'
+            }`}
+          >
+            {w.label}
+          </button>
+        ))}
+        {venues.length > 1 && (
+          <select
+            value={venue}
+            onChange={(e) => setVenue(e.target.value)}
+            aria-label="Место проведения"
+            className="ml-auto max-w-[220px] truncate rounded-full border border-white/80 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-800 dark:border-white/10 dark:bg-white/10 dark:text-slate-100"
+          >
+            <option value="all">Все места</option>
+            {venues.map((v) => (
+              <option key={v} value={v}>
+                {v}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+
       {info?.stale && (
         <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/50 dark:text-amber-100">
           kino.kz сейчас недоступен — показана последняя сохранённая афиша.
@@ -319,7 +377,7 @@ function AstanaEvents({
         <div className="rounded-2xl bg-white/60 p-5 text-center text-sm text-slate-600 dark:bg-white/5 dark:text-slate-300">
           {info && !info.isLive
             ? `Афиша не загрузилась${info.error ? ` (${info.error})` : ''}. Проверьте интернет и нажмите «Обновить».`
-            : 'В этой категории пока нет событий.'}
+            : 'По этим фильтрам событий нет.'}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

@@ -167,6 +167,15 @@ export function QalaCityInfoModule({
     loadAll();
   }, [loadAll]);
 
+  // НБ РК: соңғы 7 күндегі бағам — апталық график
+  const [rateHistory, setRateHistory] = useState<Array<{ date: string } & Partial<Record<string, number>>>>([]);
+  useEffect(() => {
+    fetch('/api/rates/history?days=7')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { points?: Array<{ date: string } & Partial<Record<string, number>>> } | null) => setRateHistory(d?.points || []))
+      .catch(() => setRateHistory([]));
+  }, []);
+
   const numericAmount = Number.parseFloat(amountInput) || 0;
   const currentRate = ratesData.rates[selectedCurrency] || 1;
   const convertedResult = reverseToKzt
@@ -427,6 +436,8 @@ export function QalaCityInfoModule({
                   </button>
                 ))}
               </div>
+
+              <RateWeekChart code={selectedCurrency} points={rateHistory} />
 
               <div className="rounded-2xl bg-white/70 p-4 space-y-3 dark:bg-slate-800/60">
                 <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -1405,6 +1416,58 @@ export function QalaCityInfoModule({
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+
+/* ---------- Апталық бағам графигі (НБ РК) ---------- */
+function RateWeekChart({ code, points }: { code: string; points: Array<{ date: string } & Partial<Record<string, number>>> }) {
+  const series = points
+    .map((p) => ({ date: p.date, v: p[code] }))
+    .filter((p): p is { date: string; v: number } => typeof p.v === 'number');
+  if (series.length < 2) return null;
+  const vals = series.map((p) => p.v);
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min || 1;
+  const W = 300;
+  const H = 70;
+  const pad = 6;
+  const xy = series.map((p, i) => [pad + (i * (W - pad * 2)) / (series.length - 1), pad + (H - pad * 2) * (1 - (p.v - min) / span)] as const);
+  const line = xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  const area = `${pad},${H - pad} ${line} ${W - pad},${H - pad}`;
+  const first = vals[0];
+  const last = vals[vals.length - 1];
+  const diff = last - first;
+  const pct = (diff / first) * 100;
+  const up = diff > 0;
+  const fmt = (n: number) => (n >= 100 ? n.toFixed(2) : n.toFixed(3));
+  const day = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+  return (
+    <div className="rounded-2xl border border-white/80 bg-white/60 p-3.5 dark:border-white/10 dark:bg-white/5">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-xs font-bold text-slate-700 dark:text-slate-200">{code} / KZT · 7 дней · НБ РК</span>
+        <span className={`text-xs font-extrabold tabular-nums ${up ? 'text-[#c2410c]' : 'text-[#0f766e]'}`}>
+          {up ? '▲' : diff < 0 ? '▼' : '•'} {diff > 0 ? '+' : ''}
+          {fmt(diff)} ₸ ({pct > 0 ? '+' : ''}
+          {pct.toFixed(2)}%)
+        </span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-[70px] w-full" preserveAspectRatio="none" role="img" aria-label={`${code} за неделю`}>
+        <polygon points={area} fill={up ? 'rgba(249,115,22,0.12)' : 'rgba(20,145,138,0.14)'} />
+        <polyline points={line} fill="none" stroke={up ? '#c2410c' : '#0f766e'} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        {xy.map(([x, y], i) => (
+          <circle key={series[i].date} cx={x} cy={y} r={i === xy.length - 1 ? 3 : 1.8} fill={up ? '#c2410c' : '#0f766e'} />
+        ))}
+      </svg>
+      <div className="mt-1 flex justify-between text-[10.5px] font-semibold text-slate-500 tabular-nums dark:text-slate-400">
+        <span>{day(series[0].date)} · {fmt(first)}</span>
+        <span>
+          мин {fmt(min)} · макс {fmt(max)}
+        </span>
+        <span>{day(series[series.length - 1].date)} · {fmt(last)}</span>
+      </div>
     </div>
   );
 }

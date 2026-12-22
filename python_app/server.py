@@ -61,6 +61,7 @@ import qala_system
 import qala_wily
 import qala_music
 import qala_avtobys
+import nbk_rates
 from qala_system import HttpError, QalaSystem, SystemDB
 
 ROOT_DIR = Path(os.environ.get("QALA_ROOT_DIR") or Path(__file__).resolve().parent.parent)
@@ -1475,6 +1476,14 @@ class QalaPythonHandler(BaseHTTPRequestHandler):
         if path == "/api/weather/weekly":
             w = live_feeds.get_weather(DATA_DIR)
             self._send_json(200, {"days": w.get("days") or [], "isLive": w.get("isLive"), "stale": w.get("stale"), "updatedAt": w.get("updatedAt")})
+            return
+
+        if path == "/api/rates/history":
+            try:
+                days = int((qs.get("days") or ["7"])[0])
+            except ValueError:
+                days = 7
+            self._send_json(200, nbk_rates.history(days))
             return
 
         if path == "/api/rates":
