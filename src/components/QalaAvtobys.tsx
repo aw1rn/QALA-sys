@@ -6,18 +6,22 @@
 import L from 'leaflet';
 import {
   ArrowRight,
+  Briefcase,
   Bus,
   Clock,
   ExternalLink,
   Footprints,
+  Home,
   LocateFixed,
   MapPin,
   Navigation,
   Search,
+  Star,
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CurrentGeoState } from '../types/qala';
+import { useMyPlaces } from '../data/myPlaces';
 
 type Lang = 'kk' | 'ru' | 'en';
 type Tab = 'near' | 'plan' | 'stops';
@@ -97,6 +101,17 @@ const TR = {
   pickTo: { kk: 'Қайда бару керегін таңдаңыз', ru: 'Выберите, куда ехать', en: 'Choose a destination' },
   loading: { kk: 'Жүктелуде…', ru: 'Загрузка…', en: 'Loading…' },
   osm: { kk: 'Деректер: OpenStreetMap', ru: 'Данные: OpenStreetMap', en: 'Data: OpenStreetMap' },
+  fav: { kk: 'Таңдаулыға', ru: 'В избранное', en: 'Save stop' },
+  faved: { kk: 'Таңдаулыда', ru: 'В избранном', en: 'Saved' },
+  setHome: { kk: 'Үй ретінде сақтау', ru: 'Сделать домом', en: 'Set as home' },
+  setWork: { kk: 'Жұмыс ретінде сақтау', ru: 'Сделать работой', en: 'Set as work' },
+  isHome: { kk: 'Бұл — үйіңіз', ru: 'Это ваш дом', en: 'Your home' },
+  isWork: { kk: 'Бұл — жұмысыңыз', ru: 'Это ваша работа', en: 'Your work' },
+  tapMap: { kk: 'Немесе картадағы нүктені басыңыз', ru: 'Или нажмите точку на карте', en: 'Or tap a point on the map' },
+  homeShort: { kk: 'Үйге', ru: 'Домой', en: 'Home' },
+  workShort: { kk: 'Жұмысқа', ru: 'На работу', en: 'To work' },
+  recent: { kk: 'Соңғы маршруттар', ru: 'Недавние маршруты', en: 'Recent trips' },
+  clear: { kk: 'Тазалау', ru: 'Очистить', en: 'Clear' },
 } satisfies Record<string, Record<Lang, string>>;
 
 const fmtDist = (m: number, lang: Lang) =>
@@ -120,14 +135,19 @@ function AvtobysMap({
   selectedId,
   dest,
   onPick,
+  onMapClick,
 }: {
   me: { lat: number; lng: number };
   stops: AvtobysStop[];
   selectedId: string | null;
   dest: Place | null;
   onPick: (s: AvtobysStop) => void;
+  /** «Қалай жетемін» бетінде картаны басу — сол нүкте мақсат болады */
+  onMapClick?: (lat: number, lng: number) => void;
 }) {
   const boxRef = useRef<HTMLDivElement | null>(null);
+  const clickRef = useRef(onMapClick);
+  clickRef.current = onMapClick;
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
 
@@ -137,6 +157,7 @@ function AvtobysMap({
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 19 }).addTo(map);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     layerRef.current = L.layerGroup().addTo(map);
+    map.on('click', (e: L.LeafletMouseEvent) => clickRef.current?.(e.latlng.lat, e.latlng.lng));
     mapRef.current = map;
     return () => {
       map.remove();
@@ -189,7 +210,13 @@ function AvtobysMap({
     else map.setView([me.lat, me.lng], 15);
   }, [me.lat, me.lng, stops, selectedId, dest, onPick]);
 
-  return <div ref={boxRef} className="h-64 w-full overflow-hidden rounded-3xl sm:h-80" aria-label="Карта остановок" />;
+  return (
+    <div
+      ref={boxRef}
+      className={`h-64 w-full overflow-hidden rounded-3xl sm:h-80 ${onMapClick ? 'cursor-crosshair' : ''}`}
+      aria-label="Карта остановок"
+    />
+  );
 }
 
 /* ---------------- аялдама жолы ---------------- */
@@ -244,13 +271,17 @@ export function QalaAvtobysModule({
   isDetectingLocation,
   onRefreshLocation,
   onOpenOnMap,
+  initialDest,
 }: {
   lang: Lang;
   currentLocation: CurrentGeoState;
   isDetectingLocation?: boolean;
   onRefreshLocation: () => void;
   onOpenOnMap: (name: string, address: string, lat: number, lng: number) => void;
+  /** басты беттен «Үйге» / «Жұмысқа» — бірден маршрут жоспары ашылады */
+  initialDest?: { place: Place | null; seq: number } | null;
 }) {
+  const { places, setPlace, toggleStop, isFavStop, addRecent, clearRecent } = useMyPlaces();
   const [tab, setTab] = useState<Tab>('near');
   const [total, setTotal] = useState<number | null>(null);
   const [nearStops, setNearStops] = useState<AvtobysStop[]>([]);
@@ -331,14 +362,37 @@ export function QalaAvtobysModule({
     };
   }, [dest, me.lat, me.lng]);
 
-  const goTo = useCallback((p: Place) => {
-    setDest(p);
-    setToQuery(p.name);
-    setToSuggest([]);
-    setTab('plan');
-  }, []);
+  const goTo = useCallback(
+    (p: Place) => {
+      setDest(p);
+      setToQuery(p.name);
+      setToSuggest([]);
+      setTab('plan');
+      addRecent(p);
+    },
+    [addRecent],
+  );
+
+  useEffect(() => {
+    if (!initialDest) return;
+    if (initialDest.place) goTo(initialDest.place);
+    else {
+      // «Картадан таңдау»: жоспар беті ашылады, нүктені картадан басады
+      setDest(null);
+      setToQuery('');
+      setTab('plan');
+    }
+  }, [initialDest?.seq]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const pointName = lang === 'kk' ? 'Картадағы нүкте' : lang === 'en' ? 'Point on the map' : 'Точка на карте';
+  const onMapClick = useCallback(
+    (lat: number, lng: number) => goTo({ name: pointName, address: `${lat.toFixed(5)}, ${lng.toFixed(5)}`, lat, lng }),
+    [goTo, pointName],
+  );
 
   const pick = useCallback((s: AvtobysStop) => setSelected((cur) => (cur === s.id ? null : s.id)), []);
+  const samePlace = (a: { lat: number; lng: number } | null, b: { lat: number; lng: number } | null) =>
+    !!a && !!b && Math.abs(a.lat - b.lat) < 1e-5 && Math.abs(a.lng - b.lng) < 1e-5;
 
   const mapStops =
     tab === 'near' ? nearStops : tab === 'stops' ? stopResults : plan ? [...plan.fromStops.slice(0, 1), ...plan.toStops.slice(0, 1)] : nearStops.slice(0, 5);
@@ -350,6 +404,9 @@ export function QalaAvtobysModule({
       </button>
       <button type="button" className={chip} onClick={() => goTo({ name: stopName(s, lang), address: 'Астана', lat: s.lat, lng: s.lng })}>
         <ArrowRight className="h-3.5 w-3.5" /> {TR.goHere[lang]}
+      </button>
+      <button type="button" className={chip} aria-pressed={isFavStop(s.id)} onClick={() => toggleStop(s)}>
+        <Star className={`h-3.5 w-3.5 ${isFavStop(s.id) ? 'fill-[#a16207] text-[#a16207]' : ''}`} /> {isFavStop(s.id) ? TR.faved[lang] : TR.fav[lang]}
       </button>
     </>
   );
@@ -402,7 +459,14 @@ export function QalaAvtobysModule({
 
       <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
         <div className="liquid-glass rounded-3xl p-2 lg:order-2">
-          <AvtobysMap me={me} stops={mapStops} selectedId={selected} dest={tab === 'plan' ? dest : null} onPick={pick} />
+          <AvtobysMap
+            me={me}
+            stops={mapStops}
+            selectedId={selected}
+            dest={tab === 'plan' ? dest : null}
+            onPick={pick}
+            onMapClick={tab === 'plan' ? onMapClick : undefined}
+          />
         </div>
 
         <div className="space-y-2 lg:order-1">
@@ -487,7 +551,69 @@ export function QalaAvtobysModule({
                 )}
               </div>
 
-              {!dest && <p className="px-1 text-sm text-slate-500 dark:text-slate-400">{TR.pickTo[lang]}</p>}
+              {!dest && <p className="px-1 text-sm text-slate-500 dark:text-slate-400">{TR.pickTo[lang]}. {TR.tapMap[lang]}</p>}
+              {!dest && (places.home || places.work || places.recent.length > 0) && (
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap gap-2">
+                    {places.home && (
+                      <button type="button" className={chip} onClick={() => places.home && goTo(places.home)}>
+                        <Home className="h-3.5 w-3.5 text-[#0f766e]" /> {TR.homeShort[lang]}
+                      </button>
+                    )}
+                    {places.work && (
+                      <button type="button" className={chip} onClick={() => places.work && goTo(places.work)}>
+                        <Briefcase className="h-3.5 w-3.5 text-[#a16207]" /> {TR.workShort[lang]}
+                      </button>
+                    )}
+                  </div>
+                  {places.recent.length > 0 && (
+                    <div className="overflow-hidden rounded-2xl border border-white/70 bg-white/60 dark:border-white/10 dark:bg-white/5">
+                      <div className="flex items-center justify-between px-3 pt-2 pb-1">
+                        <span className="text-[10.5px] font-extrabold tracking-[0.08em] text-slate-500 uppercase">{TR.recent[lang]}</span>
+                        <button type="button" onClick={clearRecent} className="text-[11px] font-bold text-slate-400 hover:text-slate-700">
+                          {TR.clear[lang]}
+                        </button>
+                      </div>
+                      {places.recent.map((p, i) => (
+                        <button
+                          key={`${p.lat}-${p.lng}-${i}`}
+                          type="button"
+                          onClick={() => goTo(p)}
+                          className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-white/70 dark:hover:bg-white/10"
+                        >
+                          <Clock className="h-4 w-4 shrink-0 text-slate-400" />
+                          <span className="min-w-0">
+                            <span className="block truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{p.name}</span>
+                            <span className="block truncate text-[11px] text-slate-500">{p.address}</span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+              {dest && (
+                <div className="flex flex-wrap gap-2">
+                  {samePlace(places.home, dest) ? (
+                    <span className={`${chip} cursor-default`}>
+                      <Home className="h-3.5 w-3.5 text-[#0f766e]" /> {TR.isHome[lang]}
+                    </span>
+                  ) : (
+                    <button type="button" className={chip} onClick={() => setPlace('home', dest)}>
+                      <Home className="h-3.5 w-3.5" /> {TR.setHome[lang]}
+                    </button>
+                  )}
+                  {samePlace(places.work, dest) ? (
+                    <span className={`${chip} cursor-default`}>
+                      <Briefcase className="h-3.5 w-3.5 text-[#a16207]" /> {TR.isWork[lang]}
+                    </span>
+                  ) : (
+                    <button type="button" className={chip} onClick={() => setPlace('work', dest)}>
+                      <Briefcase className="h-3.5 w-3.5" /> {TR.setWork[lang]}
+                    </button>
+                  )}
+                </div>
+              )}
               {dest && planLoading && <p className="px-1 text-sm text-slate-500">{TR.loading[lang]}</p>}
 
               {dest && plan && !planLoading && (

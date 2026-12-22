@@ -351,6 +351,8 @@ function QalaApp({
   }, []);
   const openMore = useCallback(() => setServiceSheetOpen((v) => !v), []);
   // Компьютер (D нұсқасы): сол жақтағы панель, жиналған күйі есте сақталады
+  // «Менің қалам»: басты беттен «Үйге» басқанда Qala Avtobys-қа берілетін мақсат
+  const [busDest, setBusDest] = useState<{ place: { name: string; address: string; lat: number; lng: number } | null; seq: number } | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     try {
       return window.localStorage.getItem('qala_sidebar_collapsed') === '1';
@@ -1345,6 +1347,21 @@ function QalaApp({
                 setSection(s);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+              onPlanTo={(p) => {
+                setBusDest({ place: p, seq: Date.now() });
+                setSection('bus');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onPickOnMap={() => {
+                setBusDest({ place: null, seq: Date.now() });
+                setSection('bus');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onShowStop={(st) => {
+                setMapDestination({ name: `Остановка «${st.name}»`, address: 'Астана', lat: st.lat, lng: st.lng });
+                setMapRouteCoords([]);
+                setSection('map');
+              }}
             />
           )}
 
@@ -1354,6 +1371,7 @@ function QalaApp({
               currentLocation={currentLocation}
               isDetectingLocation={isGeoDetecting}
               onRefreshLocation={refreshLocation}
+              initialDest={busDest}
               onOpenOnMap={(name, address, lat, lng) => {
                 setMapDestination({ name, address, lat, lng });
                 setMapRouteCoords([]);

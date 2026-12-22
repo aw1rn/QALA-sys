@@ -24,6 +24,8 @@ import { useEffect, useState } from 'react';
 import type { CurrentGeoState, QalaSection } from '../types/qala';
 import { QINO_URL, SPORT_URL, openExternal } from '../data/externalApps';
 import type { AvtobysStop } from './QalaAvtobys';
+import { MyCityCard } from './QalaMyCity';
+import type { MyPlace, MyStop } from '../data/myPlaces';
 
 type Lang = 'kk' | 'ru' | 'en';
 
@@ -96,6 +98,9 @@ export function QalaHome({
   hideFun = false,
   hideServices = false,
   onOpen,
+  onPlanTo,
+  onShowStop,
+  onPickOnMap,
 }: {
   lang: Lang;
   currentLocation: CurrentGeoState;
@@ -103,6 +108,10 @@ export function QalaHome({
   /** компьютерде сол жақ панель барлық сервисті көрсетеді — тор қайталанбасын */
   hideServices?: boolean;
   onOpen: (s: QalaSection) => void;
+  /** «Менің қалам»: үйге / жұмысқа маршрут */
+  onPlanTo: (p: MyPlace) => void;
+  onShowStop: (s: MyStop) => void;
+  onPickOnMap: () => void;
 }) {
   const [weather, setWeather] = useState<Weather | null>(null);
   const [stops, setStops] = useState<AvtobysStop[] | null>(null);
@@ -171,6 +180,9 @@ export function QalaHome({
           </button>
         </div>
       </div>
+
+      {/* менің қалам: үй, жұмыс, таңдаулы аялдамалар */}
+      <MyCityCard lang={lang} currentLocation={currentLocation} onPlanTo={onPlanTo} onShowStop={onShowStop} onPickOnMap={onPickOnMap} />
 
       <div className="grid gap-4 md:grid-cols-3">
         {/* жақын аялдамалар */}
