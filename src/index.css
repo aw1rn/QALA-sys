@@ -252,11 +252,11 @@
 /* Leaflet map container overrides for crisp Liquid Glass integration */
 .leaflet-container {
   font-family: var(--font-sans) !important;
-  background: #e5ecf4 !important;
+  background: #efe7da !important;
 }
 
 .dark .leaflet-container {
-  background: #0f172a !important;
+  background: #1a140e !important;
 }
 
 .leaflet-control-attribution {
@@ -1130,7 +1130,4 @@ a[class*="bg-gradient-to-"][class*="rounded"]:hover {
 }
 .dark .leaflet-container .leaflet-tile-pane {
   filter: invert(0.92) hue-rotate(180deg) sepia(0.28) saturate(0.7) brightness(0.92) contrast(0.95);
-}
-.dark .leaflet-container {
-  background: #1a140e;
 }

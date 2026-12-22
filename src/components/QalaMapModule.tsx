@@ -316,6 +316,7 @@ export function QalaMapModule({
   const [qkShowPlaces, setQkShowPlaces] = useState(true);
   const [qkIsochrone, setQkIsochrone] = useState(false);
   const [qkStats, setQkStats] = useState<QalaKartaStats | null>(null);
+  const [qkUnavailable, setQkUnavailable] = useState(false);
 
   useEffect(() => {
     try {
@@ -338,8 +339,17 @@ export function QalaMapModule({
       .then((r) => (r.ok ? r.json() : null))
       .then((d: QalaKartaStats | null) => {
         if (d?.isReady) setQkStats(d);
+        else {
+          // Тегін хостингте QalaKarta векторлық базасы өшірулі (жады аз) — бос карта
+          // көрсетпес үшін OSM картасына ауысамыз
+          setQkUnavailable(true);
+          setMapEngine('osm');
+        }
       })
-      .catch(() => undefined);
+      .catch(() => {
+        setQkUnavailable(true);
+        setMapEngine('osm');
+      });
   }, []);
 
   // Phase 2 & 3: GPS Geolocation, Bookmarks, Voice Navigation, Radar Warnings, Live Bus Tracking, Parking Timer, Avtobys, SOS
@@ -1990,7 +2000,9 @@ export function QalaMapModule({
             <button
               type="button"
               onClick={() => setMapEngine('qalakarta')}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition-colors ${
+              disabled={qkUnavailable}
+              title={qkUnavailable ? 'Векторная QalaKarta выключена на этом сервере' : undefined}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                 mapEngine === 'qalakarta'
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'text-slate-700 hover:text-slate-900 dark:text-slate-300'
