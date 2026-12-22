@@ -3451,7 +3451,7 @@ def _extra_routes(handler: "QalaPythonHandler", method: str, path: str, qs: dict
             f"- Расходы за месяц: {wallet_total} ₸\n- Активных планов: {active_plans}\n"
             f"- Доступно квартир в Qala Үй: {apts}"
         )
-        if not qala_system.gemini_configured():
+        def local_answer() -> dict:
             # Кілтсіз режим: QALA-ның нақты деректерінен жауап (ауа райы, бағам, кино, афиша, жаңалық, өтініштер…)
             uid = qala_system._ctx.user_id
 
@@ -3476,15 +3476,20 @@ def _extra_routes(handler: "QalaPythonHandler", method: str, path: str, qs: dict
                 movies=lambda: kino_afisha.get_afisha(datetime.now().strftime("%Y-%m-%d"), DATA_DIR),
                 appeals=my_appeals,
             )
-            handler._send_json(200, {**res, "source": "local"})
+            return res
+
+        if not qala_system.gemini_configured():
+            handler._send_json(200, {**local_answer(), "source": "local"})
             return True
         reply = qala_system.ask_gemini(
             f"{context}\n\nЗапрос пользователя: {prompt}",
-            "Ты — Qala AI, умный городской ассистент супер-приложения QALA в Астане (Казахстан). Отвечай кратко, дружелюбно и по делу на русском языке. "
+            "Ты — Qala AI, умный городской ассистент супер-приложения QALA в Астане (Казахстан). Отвечай кратко, дружелюбно и по делу "
+            "на том же языке, на котором задан вопрос: казахском, русском или английском. "
             "Помогай с маршрутами по Астане, подбором жилья, расчётом бюджета в тенге (₸), выбором досуга и планированием дня.",
         )
         if reply is None:
-            handler._send_json(502, {"error": "Не удалось получить ответ от Gemini API"})
+            # Gemini жауап бермесе — QALA-ның өз деректерінен жауап береміз
+            handler._send_json(200, {**local_answer(), "source": "local"})
         else:
             handler._send_json(200, {"reply": reply})
         return True

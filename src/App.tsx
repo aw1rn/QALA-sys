@@ -278,6 +278,11 @@ function AuthGate() {
 
 const isGuestUser = (u: SysUser) => u.email.endsWith('@guest.qala.kz');
 
+// «Умный поиск»: сұраққа ұқсас жолды Qala AI-ға жібереміз (ru / kk / en)
+const QUESTION_RE =
+  /^(как|где|когда|сколько|что|почему|зачем|какой|какая|какие|куда|откуда|можно|есть ли|подскажи|расскажи|қалай|қайда|қашан|неше|қанша|не\s|неге|қандай|how|where|when|what|why|which|who|is there|can i|tell me)/;
+const looksLikeQuestion = (q: string) => /[?？]\s*$/.test(q) || (q.split(/\s+/).length >= 3 && QUESTION_RE.test(q));
+
 function QalaApp({
   sysUser,
   setSysUser,
@@ -351,6 +356,8 @@ function QalaApp({
   }, []);
   const openMore = useCallback(() => setServiceSheetOpen((v) => !v), []);
   // Компьютер (D нұсқасы): сол жақтағы панель, жиналған күйі есте сақталады
+  // Жоғарғы іздеудегі сұрақ → Qala AI
+  const [aiPrompt, setAiPrompt] = useState<{ text: string; seq: number } | null>(null);
   // «Менің қалам»: басты беттен «Үйге» басқанда Qala Avtobys-қа берілетін мақсат
   const [busDest, setBusDest] = useState<{ place: { name: string; address: string; lat: number; lng: number } | null; seq: number } | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
@@ -760,6 +767,12 @@ function QalaApp({
       const q = rawQuery.trim().toLowerCase();
       if (!q) {
         setSection('map');
+        return;
+      }
+      // Сұрақ түрінде жазылса («как доехать до Хан Шатыр?») — Qala AI жауап береді
+      if (looksLikeQuestion(q)) {
+        setAiPrompt({ text: rawQuery.trim(), seq: Date.now() });
+        setSection('ai');
         return;
       }
       if (q.includes('автобус') || q.includes('bus') || q.includes('останов') || q.includes('аялдама') || q.includes('доехать')) {
@@ -1528,6 +1541,7 @@ function QalaApp({
 
           {section === 'ai' && (
             <QalaAiModule
+              initialPrompt={aiPrompt}
               onNavigateSection={setSection}
               onPlayTvByName={(q) => {
                 const ch = KAZAKHSTAN_TV_CHANNELS.find((c) =>

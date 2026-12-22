@@ -51,7 +51,10 @@ export function QalaAiModule({
   onPlayTvByName,
   onBuildRouteToPlace,
   onLogExpense,
+  initialPrompt,
 }: {
+  /** жоғарғы іздеуден келген сұрақ — Qala AI бірден жауап береді */
+  initialPrompt?: { text: string; seq: number } | null;
   onNavigateSection?: (s: QalaSection) => void;
   onPlayTvByName?: (query: string) => void;
   onBuildRouteToPlace?: (query: string) => void;
@@ -219,6 +222,10 @@ export function QalaAiModule({
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (initialPrompt?.text) void sendPrompt(initialPrompt.text);
+  }, [initialPrompt?.seq]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggleVoiceInput = () => {
     if (isListening && recognitionRef.current) {
