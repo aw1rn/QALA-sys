@@ -43,7 +43,7 @@ T = {
         "radio": "Радио бөлімінде Қазақ радиосы, Шалқар, Love Radio және тағы {n} станция тікелей эфирде.",
         "help": "Мен QALA деректерінен жауап беремін: ауа райы, валюта бағамы, кино, афиша, жаңалықтар, өтініштеріңіз, намаз уақыты, кептеліс. "
                 "Мысалы: «Ертең ауа райы қандай?», «Бүгін қандай фильмдер бар?», «Менің өтініштерім». "
-                "Еркін сұрақтарға жауап беру үшін .env файлына GEMINI_API_KEY қосыңыз.",
+                "Бағытты былай сұраңыз: «Хан Шатырға қалай барамын» — Qala Avtobys ашамын.",
         "status": {"review": "қаралуда", "in_progress": "орындалуда", "resolved": "шешілді", "rejected": "қабылданбады"},
     },
     "ru": {
@@ -61,7 +61,7 @@ T = {
         "radio": "В разделе «Радио» в прямом эфире Қазақ радиосы, Шалқар, Love Radio и ещё {n} станций.",
         "help": "Я отвечаю по данным QALA: погода, курсы валют, кино, афиша, новости, ваши обращения, время намаза, пробки. "
                 "Например: «Какая погода завтра?», «Какие фильмы сегодня?», «Мои обращения». "
-                "Чтобы отвечать на любые вопросы, добавьте GEMINI_API_KEY в файл .env.",
+                "Маршрут спросите так: «как доехать до Хан Шатыра» — открою Qala Avtobys.",
         "status": {"review": "на рассмотрении", "in_progress": "в работе", "resolved": "решено", "rejected": "отклонено"},
     },
     "en": {
@@ -79,7 +79,7 @@ T = {
         "radio": "The Radio section streams Qazaq Radiosy, Shalqar, Love Radio and {n} more stations live.",
         "help": "I answer from QALA data: weather, exchange rates, cinema, events, news, your appeals, prayer times, traffic. "
                 "Try: “What's the weather tomorrow?”, “Which films are on today?”, “My appeals”. "
-                "Add GEMINI_API_KEY to .env to answer any question.",
+                "For a route, ask “how to get to Khan Shatyr” and I will open Qala Avtobys.",
         "status": {"review": "under review", "in_progress": "in progress", "resolved": "resolved", "rejected": "rejected"},
     },
 }

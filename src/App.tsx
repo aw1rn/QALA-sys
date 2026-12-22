@@ -281,6 +281,18 @@ const isGuestUser = (u: SysUser) => u.email.endsWith('@guest.qala.kz');
 // «Умный поиск»: сұраққа ұқсас жолды Qala AI-ға жібереміз (ru / kk / en)
 const QUESTION_RE =
   /^(как|где|когда|сколько|что|почему|зачем|какой|какая|какие|куда|откуда|можно|есть ли|подскажи|расскажи|қалай|қайда|қашан|неше|қанша|не\s|неге|қандай|how|where|when|what|why|which|who|is there|can i|tell me)/;
+const ROUTE_RES = [
+  /(?:как\s+(?:мне\s+)?(?:доехать|добраться|проехать|попасть)|маршрут|дорога)\s+(?:до|в|к|на)\s+(.+?)[?？!.]*$/i,
+  /^(.+?)(?:ға|ге|қа|ке|на|не|а|е)?\s+қалай\s+(?:барамын|бару(?:ға)?|жетемін|жетуге)[?？!.]*$/i,
+  /how\s+(?:do\s+i\s+|to\s+|can\s+i\s+)?(?:get|go|reach)\s+(?:to\s+)?(.+?)[?？!.]*$/i,
+];
+const routeTarget = (q: string) => {
+  for (const re of ROUTE_RES) {
+    const m = q.match(re);
+    if (m && m[1] && m[1].trim().length >= 3) return m[1].trim();
+  }
+  return null;
+};
 const looksLikeQuestion = (q: string) => /[?？]\s*$/.test(q) || (q.split(/\s+/).length >= 3 && QUESTION_RE.test(q));
 
 function QalaApp({
@@ -770,6 +782,33 @@ function QalaApp({
         return;
       }
       // Сұрақ түрінде жазылса («как доехать до Хан Шатыр?») — Qala AI жауап береді
+      // «как доехать до Хан Шатыр» — сразу маршрут в Qala Avtobys
+      const target = routeTarget(rawQuery.trim());
+      if (target) {
+        type GeoHit = { name: string; address: string; lat: number; lng: number };
+        const geo = (term: string) =>
+          fetch(`/api/geo/search?q=${encodeURIComponent(term)}`, { credentials: 'same-origin' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data: { results?: GeoHit[] } | null) => data?.results?.[0] ?? null);
+        // «до Байтерека» → пробуем и без падежного окончания
+        const stem = target.replace(/[аеуыиюя]$/i, '');
+        void geo(target)
+          .then((hit) => hit ?? (stem !== target && stem.length >= 3 ? geo(stem) : null))
+          .then((place) => {
+            if (place) {
+              setBusDest({ place, seq: Date.now() });
+              setSection('bus');
+            } else {
+              setAiPrompt({ text: rawQuery.trim(), seq: Date.now() });
+              setSection('ai');
+            }
+          })
+          .catch(() => {
+            setAiPrompt({ text: rawQuery.trim(), seq: Date.now() });
+            setSection('ai');
+          });
+        return;
+      }
       if (looksLikeQuestion(q)) {
         setAiPrompt({ text: rawQuery.trim(), seq: Date.now() });
         setSection('ai');

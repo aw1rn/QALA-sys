@@ -245,6 +245,7 @@ function useVisibleServices(isAdmin: boolean, query: string, lang: MoreLang) {
 }
 
 const isActive = (s: ServiceDef, active: QalaSection, sysTab?: string) =>
+  !s.target.href &&
   s.target.section === active && (s.target.sysTab ? sysTab === s.target.sysTab : !(active === 'system' && sysTab === 'appeals_map'));
 
 /* стеклянная иконка */
