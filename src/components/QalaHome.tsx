@@ -138,7 +138,18 @@ export function QalaHome({
   }, [currentLocation.lat, currentLocation.lng]);
 
   const locale = lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en-GB' : 'ru-RU';
-  const today = new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+  // Браузерлердің kk-KZ форматтауы тұрақсыз («M12») — қазақша қолмен құрамыз
+  const KK_DAYS = ['жексенбі', 'дүйсенбі', 'сейсенбі', 'сәрсенбі', 'бейсенбі', 'жұма', 'сенбі'];
+  const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+  const now = new Date();
+  const today =
+    lang === 'kk'
+      ? `${now.getDate()} ${KK_MONTHS[now.getMonth()]}, ${KK_DAYS[now.getDay()]}`
+      : now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+  const shortMonth = (iso: string) => {
+    const d = new Date(iso);
+    return lang === 'kk' ? KK_MONTHS[d.getMonth()].slice(0, 3) + '.' : d.toLocaleDateString(locale, { month: 'short' });
+  };
   const temp = (n: number) => `${n > 0 ? '+' : ''}${Math.round(n)}°`;
 
   const allTiles: Array<{ key: string; label: string; icon: typeof Bus; tint: keyof typeof DALA_TINT; run: () => void; external?: boolean; fun?: boolean }> = [
@@ -332,7 +343,7 @@ export function QalaHome({
                   {e.date ? (
                     <>
                       <span className="text-base">{new Date(e.date).getDate()}</span>
-                      <span>{new Date(e.date).toLocaleDateString(locale, { month: 'short' })}</span>
+                      <span>{shortMonth(e.date)}</span>
                     </>
                   ) : (
                     <CalendarDays className="h-4 w-4" />
