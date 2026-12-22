@@ -1869,7 +1869,7 @@ export function QalaMapModule({
       </div>
 
       {/* TOP-RIGHT FLOATING ACTION CONTROLS (SOS + GPS + Pin Me + Layers Drawer + Fullscreen) */}
-      <div className="pointer-events-none absolute top-3.5 right-3.5 z-[500] flex flex-col items-end gap-2">
+      <div className="pointer-events-none absolute top-3.5 right-3.5 z-[500] flex flex-col items-end gap-2 sm:left-[400px]">
         <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
           <button
             type="button"

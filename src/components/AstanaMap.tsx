@@ -133,7 +133,8 @@ export function AstanaMap({
       center,
       zoom,
       preferCanvas: true,
-      zoomControl: interactive,
+      // зум батырмалары оң жақ төменде — сол жақтағы панельді жаппасын
+      zoomControl: false,
       dragging: interactive,
       scrollWheelZoom: interactive,
       doubleClickZoom: interactive,
@@ -145,6 +146,7 @@ export function AstanaMap({
       attribution: '&copy; OpenStreetMap',
       maxZoom: 19,
     }).addTo(map);
+    if (interactive) L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     const canvasRenderer = L.canvas({ padding: 0.4 });
     const group = L.layerGroup().addTo(map);
