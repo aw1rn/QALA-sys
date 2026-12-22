@@ -134,8 +134,17 @@ function readLang(): SysLang {
 
 function AuthGate() {
   const toast = useToast();
-  const [user, setUser] = useState<SysUser | null>(null);
-  const [checking, setChecking] = useState(true);
+  // Тез ашылу: соңғы қонақ сеансы есте болса, сервер оянғанша күтпей бірден көрсетеміз
+  const [user, setUser] = useState<SysUser | null>(readCachedGuest);
+  const [checking, setChecking] = useState(() => readCachedGuest() === null);
+  useEffect(() => {
+    try {
+      if (user && isGuestUser(user)) localStorage.setItem(GUEST_CACHE_KEY, JSON.stringify(user));
+      else if (user) localStorage.removeItem(GUEST_CACHE_KEY);
+    } catch {
+      // ignore
+    }
+  }, [user]);
   const [lang, setLangState] = useState<SysLang>(readLang);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
@@ -239,7 +248,7 @@ function AuthGate() {
       </div>
       </Suspense>
     );
-  if (checking) return <div className="qala-liquid-canvas min-h-screen" />;
+  if (checking) return <WakeSplash />;
   if (!user || showLogin)
     return (
       <div data-i18n-native style={{ display: 'contents' }}>
@@ -276,7 +285,44 @@ function AuthGate() {
   return <QalaApp sysUser={user} setSysUser={setUser} onLogout={logout} onLogin={() => setShowLogin(true)} />;
 }
 
-const isGuestUser = (u: SysUser) => u.email.endsWith('@guest.qala.kz');
+/** Бірінші ашылу: тегін Render сервері ұйықтап тұрса 30 секундқа дейін оянады — бос экран емес, түсінікті белгі */
+function WakeSplash() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setSlow(true), 3500);
+    return () => window.clearTimeout(t);
+  }, []);
+  const kk = getUiLang() === 'kk';
+  const en = getUiLang() === 'en';
+  return (
+    <div className="qala-liquid-canvas flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
+      <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-[22px] bg-gradient-to-b from-[#14918a] to-[#0f766e] font-display text-3xl font-extrabold text-white shadow-[0_10px_24px_rgba(15,118,110,0.35)]">
+        Q
+      </div>
+      <p className="font-display text-lg font-extrabold text-[#2a1d10] dark:text-slate-100">QALA</p>
+      <p className={`max-w-xs text-sm font-semibold text-[#6b5440] transition-opacity duration-500 dark:text-slate-400 ${slow ? 'opacity-100' : 'opacity-0'}`}>
+        {kk
+          ? 'Сервер оянып жатыр — бірінші ашылу 30 секундқа дейін созылуы мүмкін.'
+          : en
+            ? 'The server is waking up — the first start can take up to 30 seconds.'
+            : 'Сервер просыпается — первый запуск может занять до 30 секунд.'}
+      </p>
+    </div>
+  );
+}
+
+function isGuestUser(u: SysUser) {
+  return u.email.endsWith('@guest.qala.kz');
+}
+const GUEST_CACHE_KEY = 'qala_guest_user_v1';
+function readCachedGuest(): SysUser | null {
+  try {
+    const u = JSON.parse(localStorage.getItem(GUEST_CACHE_KEY) || 'null') as SysUser | null;
+    return u && typeof u.email === 'string' && isGuestUser(u) ? u : null;
+  } catch {
+    return null;
+  }
+}
 
 // «Умный поиск»: сұраққа ұқсас жолды Qala AI-ға жібереміз (ru / kk / en)
 const QUESTION_RE =

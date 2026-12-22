@@ -22,6 +22,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CurrentGeoState } from '../types/qala';
 import { useMyPlaces } from '../data/myPlaces';
+import { loadPlan, savePlan, savedAgo } from '../data/planCache';
 
 type Lang = 'kk' | 'ru' | 'en';
 type Tab = 'near' | 'plan' | 'stops';
@@ -118,6 +119,12 @@ const TR = {
   workShort: { kk: 'Жұмысқа', ru: 'На работу', en: 'To work' },
   recent: { kk: 'Соңғы маршруттар', ru: 'Недавние маршруты', en: 'Recent trips' },
   clear: { kk: 'Тазалау', ru: 'Очистить', en: 'Clear' },
+  savedPlan: { kk: 'Желі жоқ — соңғы сақталған маршрут', ru: 'Нет сети — последний сохранённый маршрут', en: 'Offline — last saved route' },
+  noPlanOffline: {
+    kk: 'Маршрут құрылмады. Желіні тексеріңіз — үй мен жұмысқа маршрут бір рет ашылса, желісіз де көрінеді.',
+    ru: 'Маршрут не построен. Проверьте сеть — маршрут домой и на работу, открытый хоть раз, виден и без сети.',
+    en: 'No route. Check the connection — a route home or to work you opened once is shown offline too.',
+  },
 } satisfies Record<string, Record<Lang, string>>;
 
 const fmtDist = (m: number, lang: Lang) =>
@@ -302,6 +309,7 @@ export function QalaAvtobysModule({
   const [dest, setDest] = useState<Place | null>(null);
   const [plan, setPlan] = useState<Plan | null>(null);
   const [planLoading, setPlanLoading] = useState(false);
+  const [planSavedAt, setPlanSavedAt] = useState<number | null>(null);
 
   const me = useMemo(() => ({ lat: currentLocation.lat, lng: currentLocation.lng }), [currentLocation.lat, currentLocation.lng]);
 
@@ -361,7 +369,16 @@ export function QalaAvtobysModule({
     void getJson<Plan>(`/api/avtobys/plan?from=${me.lat},${me.lng}&to=${dest.lat},${dest.lng}`).then((r) => {
       if (!alive) return;
       setPlanLoading(false);
-      setPlan(r);
+      if (r) {
+        savePlan(dest, r);
+        setPlan(r);
+        setPlanSavedAt(null);
+        return;
+      }
+      // Желі жоқ — осы орынға соңғы құрылған маршрут
+      const cached = loadPlan<Plan>(dest);
+      setPlan(cached ? cached.plan : null);
+      setPlanSavedAt(cached ? cached.at : null);
     });
     return () => {
       alive = false;
@@ -631,8 +648,16 @@ export function QalaAvtobysModule({
               )}
               {dest && planLoading && <p className="px-1 text-sm text-slate-500">{TR.loading[lang]}</p>}
 
+              {dest && !plan && !planLoading && (
+                <p className="rounded-2xl bg-amber-500/10 px-3 py-2.5 text-sm font-semibold text-amber-900 dark:text-amber-200">{TR.noPlanOffline[lang]}</p>
+              )}
               {dest && plan && !planLoading && (
                 <div className="space-y-3">
+                  {planSavedAt && (
+                    <p className="rounded-2xl bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-900 dark:text-amber-200">
+                      {TR.savedPlan[lang]} · {savedAgo(planSavedAt, lang)}
+                    </p>
+                  )}
                   {plan.recommend === 'walk' && (
                     <div className="rounded-2xl bg-emerald-50 px-3 py-2.5 text-sm font-bold text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">
                       <Footprints className="mr-1.5 inline h-4 w-4" />

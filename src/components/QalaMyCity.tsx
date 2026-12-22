@@ -6,6 +6,8 @@ import { Briefcase, Bus, Home, LocateFixed, MapPin, MapPinned, Pencil, Plus, Sta
 import { useEffect, useState } from 'react';
 import type { CurrentGeoState } from '../types/qala';
 import { useMyPlaces, type MyPlace, type MyStop, type PlaceKind } from '../data/myPlaces';
+import { loadPlan, savePlan, savedAgo } from '../data/planCache';
+import { useOnline } from '../hooks/useOnline';
 
 type Lang = 'kk' | 'ru' | 'en';
 
@@ -37,6 +39,8 @@ const TR = {
   min: { kk: 'мин', ru: 'мин', en: 'min' },
   walk: { kk: 'жаяу', ru: 'пешком', en: 'on foot' },
   local: { kk: 'Тек осы құрылғыда сақталады', ru: 'Хранится только на этом устройстве', en: 'Saved on this device only' },
+  offline: { kk: 'Желі жоқ — сақталған деректер', ru: 'Нет сети — сохранённые данные', en: 'Offline — saved data' },
+  noNet: { kk: 'желі жоқ', ru: 'без сети', en: 'offline' },
 } satisfies Record<string, Record<Lang, string>>;
 
 async function getJson<T>(url: string): Promise<T | null> {
@@ -60,21 +64,29 @@ const TINT = {
 };
 
 /** «Үйге ~25 мин» — ағымдағы орыннан шамамен уақыт */
-function useEta(from: { lat: number; lng: number }, to: MyPlace | null, lang: Lang) {
+function useEta(from: { lat: number; lng: number }, to: MyPlace | null, lang: Lang, online: boolean) {
   const [eta, setEta] = useState('');
   useEffect(() => {
     setEta('');
     if (!to) return;
     let alive = true;
+    const text = (p: PlanLite) =>
+      p.recommend === 'walk' || !p.estimate ? `~${p.walkOnlyMin} ${TR.min[lang]} ${TR.walk[lang]}` : `~${p.estimate.totalMin} ${TR.min[lang]}`;
     void getJson<PlanLite>(`/api/avtobys/plan?from=${from.lat},${from.lng}&to=${to.lat},${to.lng}`).then((p) => {
-      if (!alive || !p) return;
-      if (p.recommend === 'walk' || !p.estimate) setEta(`~${p.walkOnlyMin} ${TR.min[lang]} ${TR.walk[lang]}`);
-      else setEta(`~${p.estimate.totalMin} ${TR.min[lang]}`);
+      if (!alive) return;
+      if (p) {
+        savePlan(to, p);
+        setEta(text(p));
+        return;
+      }
+      // Желі жоқ — соңғы сақталған уақытты көрсетеміз
+      const cached = loadPlan<PlanLite>(to);
+      if (cached) setEta(`${text(cached.plan)} · ${TR.noNet[lang]}, ${savedAgo(cached.at, lang)}`);
     });
     return () => {
       alive = false;
     };
-  }, [from.lat, from.lng, to?.lat, to?.lng, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [from.lat, from.lng, to?.lat, to?.lng, lang, online]); // eslint-disable-line react-hooks/exhaustive-deps
   return eta;
 }
 
@@ -97,8 +109,9 @@ export function MyCityCard({
   const [query, setQuery] = useState('');
   const [suggest, setSuggest] = useState<MyPlace[]>([]);
   const me = { lat: currentLocation.lat, lng: currentLocation.lng };
-  const etaHome = useEta(me, places.home, lang);
-  const etaWork = useEta(me, places.work, lang);
+  const online = useOnline();
+  const etaHome = useEta(me, places.home, lang, online);
+  const etaWork = useEta(me, places.work, lang, online);
 
   useEffect(() => {
     const q = query.trim();
@@ -170,7 +183,11 @@ export function MyCityCard({
         <h3 className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-slate-100">
           <MapPin className="h-4 w-4 text-[#0f766e]" /> {TR.title[lang]}
         </h3>
-        <span className="text-[11px] font-semibold text-slate-400">{TR.local[lang]}</span>
+        {online ? (
+          <span className="text-[11px] font-semibold text-slate-400">{TR.local[lang]}</span>
+        ) : (
+          <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:text-amber-300">{TR.offline[lang]}</span>
+        )}
       </div>
 
       {editing ? (

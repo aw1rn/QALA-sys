@@ -51,6 +51,27 @@ export default defineConfig(() => {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           runtimeCaching: [
             {
+              // Көрген карта плиткалары желісіз де ашылады (үй, жұмыс, таңдаулы аялдамалар маңы)
+              urlPattern: /^https:\/\/[abc]\.tile\.openstreetmap\.org\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'osm-tiles',
+                expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 30, purgeOnQuotaError: true },
+                cacheableResponse: { statuses: [0, 200] },
+              },
+            },
+            {
+              // Қала деректері: желі баяу не жоқ болса (сервер оянып жатса да) соңғы жауап көрсетіледі
+              urlPattern: /\/api\/(weather|rates(?!\/history)|news|traffic|events\/astana|avtobys\/(near|stops)|cinema\/afisha|radio\/kz)/,
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'qala-city-data',
+                networkTimeoutSeconds: 6,
+                expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 3 },
+                cacheableResponse: { statuses: [200] },
+              },
+            },
+            {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
