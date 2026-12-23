@@ -2,6 +2,7 @@
 # Ставит каждый APK на эмулятор, открывает и снимает экран через 75 секунд (бесплатный сервер может спать).
 set -u
 mkdir -p shots
+adb shell dumpsys package com.google.android.webview | grep -m2 versionName > shots/webview-version.txt || true
 adb shell settings put system screen_off_timeout 1800000 || true
 run() {
   local apk=$1 pkg=$2 name=$3
@@ -9,10 +10,10 @@ run() {
   adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
   sleep 4
   adb exec-out screencap -p > "shots/$name-0s.png"
-  sleep 75
+  sleep 90
   adb exec-out screencap -p > "shots/$name-75s.png"
   adb shell dumpsys activity activities | grep -m3 -E "mResumedActivity|topResumedActivity" > "shots/$name-activity.txt" || true
-  adb logcat -d -s AndroidRuntime:E chromium:E > "shots/$name-errors.txt" || true
+  adb logcat -d -s AndroidRuntime:E chromium:I | grep -E "CONSOLE|FATAL|Uncaught|Error" > "shots/$name-errors.txt" || true
   adb logcat -c || true
   adb shell am force-stop "$pkg"
 }
