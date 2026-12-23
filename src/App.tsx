@@ -367,7 +367,13 @@ function QalaApp({
   const MEDIA_MODE = import.meta.env.VITE_QALA_MEDIA === '1';
   // Негізгі QALA-дан (десктоп/EXE) ойын-сауықты (Qino/TV) жасыру — олар бөлек «QALA Көңіл»-де
   const NO_FUN = import.meta.env.VITE_QALA_NO_FUN === '1';
-  const [section, setSection] = useState<QalaSection>(() => (payReturn ? 'wallet' : MEDIA_MODE ? 'qino' : 'dashboard'));
+  // /?section=music — бөлек Android қосымшасы (QALA Music) бірден Музыка бөлімін ашады
+  const [section, setSection] = useState<QalaSection>(() => {
+    if (payReturn) return 'wallet';
+    const start = new URLSearchParams(window.location.search).get('section');
+    if (start === 'music' || start === 'tv') return start;
+    return MEDIA_MODE ? 'qino' : 'dashboard';
+  });
   const clearPayReturn = useCallback(() => {
     setPayReturn(null);
     window.history.replaceState(null, '', window.location.pathname);
