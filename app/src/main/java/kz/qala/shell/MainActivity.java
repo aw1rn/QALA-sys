@@ -232,6 +232,10 @@ public class MainActivity extends Activity {
 
         @Override
         public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
+            if (!BuildConfig.ASK_LOCATION) {
+                callback.invoke(origin, false, false);
+                return;
+            }
             if (hasLocation()) {
                 callback.invoke(origin, true, false);
                 return;

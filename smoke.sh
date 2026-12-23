@@ -7,6 +7,7 @@ adb shell settings put system screen_off_timeout 1800000 || true
 run() {
   local apk=$1 pkg=$2 name=$3
   adb install -r "out/$apk" > "shots/$name-install.txt" 2>&1
+  adb shell pm grant "$pkg" android.permission.ACCESS_FINE_LOCATION 2>/dev/null || true
   adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
   sleep 4
   adb exec-out screencap -p > "shots/$name-0s.png"
