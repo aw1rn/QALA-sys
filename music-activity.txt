@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{925e150 u0 kz.qala.music/kz.qala.shell.MainActivity t10}
