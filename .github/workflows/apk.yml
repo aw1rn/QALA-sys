@@ -18,14 +18,27 @@ jobs:
           gradle-version: '8.9'
       - name: Build release APKs (unsigned)
         run: gradle --no-daemon assembleRelease
-      - name: Collect
+      - name: Sign
         run: |
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          PW="$(openssl rand -hex 24)"
+          keytool -genkeypair -keystore ci.jks -storetype PKCS12 -alias qala -keyalg RSA -keysize 3072 \
+            -validity 10000 -storepass "$PW" -keypass "$PW" -dname "CN=QALA, O=QALA, L=Astana, C=KZ"
           mkdir -p out
-          for f in app/build/outputs/apk/*/release/*.apk; do cp "$f" out/; done
+          sign() {
+            "$BT/apksigner" sign --ks ci.jks --ks-pass "pass:$PW" --ks-key-alias qala \
+              --out "out/$2" "app/build/outputs/apk/$1/release/app-$1-release-unsigned.apk"
+            "$BT/apksigner" verify --print-certs "out/$2" | head -3
+          }
+          sign sport QALA-Sport.apk
+          sign qino QALA-Qino-TV.apk
+          sign music QALA-Music.apk
+          sign qala QALA.apk
+          rm -f ci.jks
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
-          name: qala-apk-unsigned
+          name: qala-apk
           path: out/*.apk
       - name: Publish to branch apk-out
         run: |
@@ -33,6 +46,6 @@ jobs:
           git init -q -b apk-out
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          echo "Unsigned build of ${GITHUB_SHA}" > README.md
+          echo "Signed build of ${GITHUB_SHA}" > README.md
           git add -A && git commit -qm "APK build ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" apk-out
