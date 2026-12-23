@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="waking">Сервер просыпается, это до 30 секунд…</string>
+    <string name="offline">Нет связи с сервером</string>
+    <string name="retry">Повторить</string>
+</resources>

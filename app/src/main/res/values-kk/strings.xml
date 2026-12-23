@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="waking">Сервер оянып жатыр, 30 секундқа дейін…</string>
+    <string name="offline">Сервермен байланыс жоқ</string>
+    <string name="retry">Қайталау</string>
+</resources>

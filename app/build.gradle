@@ -1,0 +1,64 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'kz.qala.shell'
+    compileSdk 34
+    defaultConfig {
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    buildFeatures { buildConfig true }
+    lint { checkReleaseBuilds false; abortOnError false }
+    flavorDimensions 'app'
+    productFlavors {
+        sport {
+            dimension 'app'
+            applicationId 'kz.qala.sport'
+            buildConfigField 'String', 'START_URL', '"https://qalasport.onrender.com/"'
+            buildConfigField 'boolean', 'KEEP_PLAYING', 'false'
+            buildConfigField 'boolean', 'LIGHT_BARS', 'false'
+            resValue 'string', 'app_name', 'QALA Sport'
+            resValue 'color', 'qala_bg', '#1f1510'
+            resValue 'color', 'qala_text', '#f7ead9'
+        }
+        qino {
+            dimension 'app'
+            applicationId 'kz.qala.qino'
+            buildConfigField 'String', 'START_URL', '"https://qalaqino.onrender.com/"'
+            buildConfigField 'boolean', 'KEEP_PLAYING', 'false'
+            buildConfigField 'boolean', 'LIGHT_BARS', 'false'
+            resValue 'string', 'app_name', 'QALA Qino TV'
+            resValue 'color', 'qala_bg', '#1f1510'
+            resValue 'color', 'qala_text', '#f7ead9'
+        }
+        music {
+            dimension 'app'
+            applicationId 'kz.qala.music'
+            buildConfigField 'String', 'START_URL', '"https://qala-sys.onrender.com/?section=music"'
+            buildConfigField 'boolean', 'KEEP_PLAYING', 'true'
+            buildConfigField 'boolean', 'LIGHT_BARS', 'true'
+            resValue 'string', 'app_name', 'QALA Music'
+            resValue 'color', 'qala_bg', '#dcebfa'
+            resValue 'color', 'qala_text', '#1e293b'
+        }
+        qala {
+            dimension 'app'
+            applicationId 'kz.qala.app'
+            buildConfigField 'String', 'START_URL', '"https://qala-sys.onrender.com/"'
+            buildConfigField 'boolean', 'KEEP_PLAYING', 'false'
+            buildConfigField 'boolean', 'LIGHT_BARS', 'true'
+            resValue 'string', 'app_name', 'QALA'
+            resValue 'color', 'qala_bg', '#dcebfa'
+            resValue 'color', 'qala_text', '#1e293b'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
