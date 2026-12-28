@@ -1,8 +1,9 @@
 """Проверка на эмуляторе: нажимает то же, что человек, и пишет, что получилось, в shots/result.txt."""
-import os, re, subprocess, time
+import os, re, subprocess, sys, time
+PART = sys.argv[1]
 import xml.etree.ElementTree as ET
 os.makedirs('shots', exist_ok=True)
-log = open('shots/result.txt', 'w')
+log = open(f'shots/result-{PART}.txt', 'w')
 P = 'kz.qala.dala'
 def say(ok, what):
     line = ('OK   ' if ok else 'FAIL ') + what
@@ -59,48 +60,64 @@ def ready():
         if find('Найти во всех'): return True
         time.sleep(2)
     return False
-start(); ready(); time.sleep(8); shot('01-tiles')
-say('HomeActivity' in top(), 'открылся: ' + top())
-ts = [text(n) for n in nodes() if text(n) != ' | ']
-say(any(re.search('Hull|матч окончен|минута|идёт сейчас|Сегодня|Завтра|января|декабря', t) for t in ts), 'матч на плитке')
-print(ts); log.write('     тексты: ' + ' / '.join(ts)[:900] + '\n')
-tap('Вид и тема'); shot('02-settings')
-def pick(t, name):
-    tap(f'^{t} '); tap('Закрыть', True); time.sleep(1); shot(name)
-pick('День', '03-tiles-day')
-tap('Вид и тема'); pick('Степь', '04-steppe-day'); say(find('Добавить \\|') is not None, 'вид «Степь» включился')
-ts = [text(n) for n in nodes() if '°' in text(n)]; say(bool(ts), 'погода: ' + ' '.join(ts))
-tap('Вид и тема'); pick('Ночь', '05-steppe-night')
-sh(f'am force-stop {P}'); sh(f'am start -n {P}/.HomeActivity')
-for i in range(5): time.sleep(.6); shot(f'06-restart-{i}')
-ready(); say(find('Добавить \\|') is not None, 'после перезапуска остался вид «Степь»')
-tap('Sport \\|'); say('SiteActivity' in top(), 'из вида «Степь» открылся Sport: ' + top())
-fresh(); ready()
-size = sh('wm size').strip()
-sh('wm size 720x1280; wm density 320'); time.sleep(4); shot('07-small-steppe'); tap('Вид и тема'); pick('Плитки', '07-small-tiles'); sh('wm size reset; wm density reset'); time.sleep(4)
-shot('07-tiles-night'); say(find('Qala Sport') is not None, 'вернулся вид «Плитки»')
+def paint(name, flat):
+    """Сколько секунд от запуска до нарисованного экрана."""
+    sh(f'am force-stop {P}'); time.sleep(2); t0 = time.time(); sh(f"am start -n {P}/.HomeActivity {'--ez flat true' if flat else ''}")
+    while time.time() - t0 < 40:
+        t = time.time() - t0; png = adb('exec-out', 'screencap', '-p')
+        if len(png) > 250000: open(f'shots/50-{name}.png', 'wb').write(png); return round(t, 1)
+        time.sleep(.2)
+    open(f'shots/50-{name}.png', 'wb').write(png); return None
+if PART == 'ui':
+    start(); ready(); time.sleep(8); shot('01-tiles')
+    say('HomeActivity' in top(), 'открылся: ' + top())
+    ts = [text(n) for n in nodes() if text(n) != ' | ']
+    say(any(re.search('Hull|матч окончен|минута|идёт сейчас|Сегодня|Завтра|января|декабря', t) for t in ts), 'матч на плитке')
+    print(ts); log.write('     тексты: ' + ' / '.join(ts)[:900] + '\n')
+    tap('Вид и тема'); shot('02-settings')
+    def pick(t, name):
+        tap(f'^{t} '); tap('Закрыть', True); time.sleep(1); shot(name)
+    pick('День', '03-tiles-day')
+    tap('Вид и тема'); pick('Степь', '04-steppe-day'); say(find('Добавить \\|') is not None, 'вид «Степь» включился')
+    ts = [text(n) for n in nodes() if '°' in text(n)]; say(bool(ts), 'погода: ' + ' '.join(ts))
+    tap('Вид и тема'); pick('Ночь', '05-steppe-night')
+    sh(f'am force-stop {P}'); sh(f'am start -n {P}/.HomeActivity')
+    for i in range(5): time.sleep(.6); shot(f'06-restart-{i}')
+    ready(); say(find('Добавить \\|') is not None, 'после перезапуска остался вид «Степь»')
+    tap('Sport \\|'); say('SiteActivity' in top(), 'из вида «Степь» открылся Sport: ' + top())
+    fresh(); ready()
+    size = sh('wm size').strip()
+    sh('wm size 720x1280; wm density 320'); time.sleep(4); shot('07-small-steppe'); tap('Вид и тема'); pick('Плитки', '07-small-tiles'); sh('wm size reset; wm density reset'); time.sleep(4)
+    shot('07-tiles-night'); say(find('Qala Sport') is not None, 'вернулся вид «Плитки»')
 
-tap('Найти во всех'); sh('input text "avto"'); time.sleep(1); shot('08-search')
-say(find('Qala Avtobys') is not None and find('Матчи \\|') is None, 'поиск отбирает разделы')
-sh('input keyevent 4'); time.sleep(1)
-if find('Закрыть поиск'): sh('input keyevent 4'); time.sleep(1)
-say('HomeActivity' in top() and find('Qala Efir') is not None, 'назад закрывает поиск')
+    tap('Найти во всех'); sh('input text "avto"'); time.sleep(1); shot('08-search')
+    say(find('Qala Avtobys') is not None and find('Матчи \\|') is None, 'поиск отбирает разделы')
+    sh('input keyevent 4'); time.sleep(1)
+    if find('Закрыть поиск'): sh('input keyevent 4'); time.sleep(1)
+    say('HomeActivity' in top() and find('Qala Efir') is not None, 'назад закрывает поиск')
 
-tap('Добавить приложение'); tap('Моё приложение|Название'); sh('input text "Wiki"'); sh('input keyevent 61'); sh('input text "kk.wikipedia.org"'); shot('09-add')
-sh('input keyevent 4'); time.sleep(1); tap('Добавить на экран'); time.sleep(1)
-sh('input swipe 500 1500 500 500 300'); time.sleep(1); shot('10-added'); say(find('Wiki') is not None, 'своё приложение добавилось')
-tap('Wiki'); s = site('11-wiki'); say('SiteActivity' in top() and s is not None, f'своё приложение открылось, {s} с')
+if PART == 'sites':
+    start(); ready()
+    tap('Добавить приложение'); tap('Моё приложение|Название'); sh('input text "Wiki"'); sh('input keyevent 61'); sh('input text "kk.wikipedia.org"'); shot('09-add')
+    sh('input keyevent 4'); time.sleep(1); tap('Добавить на экран'); time.sleep(1)
+    sh('input swipe 500 1500 500 500 300'); time.sleep(1); shot('10-added'); say(find('Wiki') is not None, 'своё приложение добавилось')
+    tap('Wiki'); s = site('11-wiki'); say('SiteActivity' in top() and s is not None, f'своё приложение открылось, {s} с')
 
-def at(name, a, s): say('SiteActivity' in a and s is not None, f'{name}, {s} с, {a}')
-fresh(); ready(); tap('^( \\| )?QALA: город|QALA: город'); a = top(); at('QALA: сайт внутри лаунчера', a, site('21-qala'))
-fresh(); ready(); tap('Найти во всех'); sh('input text "sport"'); time.sleep(1); sh('input keyevent 4'); time.sleep(1); tap('Новости спорта'); a = top(); at('поиск открыл «Новости спорта»', a, site('23-section-news'))
-fresh(); ready(); tap('Найти во всех'); sh('input text "pay"'); time.sleep(1); sh('input keyevent 4'); time.sleep(1); tap('^Qala Pay'); a = top(); at('поиск открыл «Qala Pay»', a, site('24-section-pay'))
+    def at(name, a, s): say('SiteActivity' in a and s is not None, f'{name}, {s} с, {a}')
+    fresh(); ready(); tap('^( \\| )?QALA: город|QALA: город'); a = top(); at('QALA: сайт внутри лаунчера', a, site('21-qala'))
+    fresh(); ready(); tap('Найти во всех'); sh('input text "sport"'); time.sleep(1); sh('input keyevent 4'); time.sleep(1); tap('Новости спорта'); a = top(); at('поиск открыл «Новости спорта»', a, site('23-section-news'))
+    fresh(); ready(); tap('Найти во всех'); sh('input text "pay"'); time.sleep(1); sh('input keyevent 4'); time.sleep(1); tap('^Qala Pay'); a = top(); at('поиск открыл «Qala Pay»', a, site('24-section-pay'))
 
-for apk, k, pkg in [('/tmp/QALA-Sport.apk', 'Qala Sport', 'kz.qala.sport'), ('/tmp/QALA.apk', 'QALA: город', 'kz.qala.app')]:
-    adb('install', '-r', apk, t=180); sh(f'pm grant {pkg} android.permission.ACCESS_FINE_LOCATION'); fresh(); ready(); tap(k); time.sleep(3)
-    say(pkg in top(), f'с установленным APK открывается само приложение: {top()}'); shot('30-' + pkg)
+    for apk, k, pkg in [('/tmp/QALA-Sport.apk', 'Qala Sport', 'kz.qala.sport'), ('/tmp/QALA.apk', 'QALA: город', 'kz.qala.app')]:
+        adb('install', '-r', apk, t=180); sh(f'pm grant {pkg} android.permission.ACCESS_FINE_LOCATION'); fresh(); ready(); tap(k); time.sleep(3)
+        say(pkg in top(), f'с установленным APK открывается само приложение: {top()}'); shot('30-' + pkg)
 
-sh('svc wifi disable; svc data disable'); time.sleep(3); fresh(); say(ready(), 'без сети главный экран открывается'); shot('40-offline')
-sh('input swipe 500 1500 500 500 300'); time.sleep(1); tap('Wiki'); time.sleep(6); shot('41-offline-site'); say(find('Повторить') is not None, 'без сети сайт предлагает «Повторить»')
+    sh('svc wifi disable; svc data disable'); time.sleep(3); fresh(); say(ready(), 'без сети главный экран открывается'); shot('40-offline')
+    sh('input swipe 500 1500 500 500 300'); time.sleep(1); tap('Wiki'); time.sleep(6); shot('41-offline-site'); say(find('(?i)повторить') is not None, 'без сети сайт предлагает «Повторить»')
+if PART == 'paint':
+    start(); ready()
+    for i in range(3): log.write(f"     до картинки, Плитки: стекло {paint('tiles', False)} с, без размытия {paint('tiles-flat', True)} с\n")
+    start(); ready(); tap('Вид и тема'); tap('^Степь '); tap('Закрыть', True)
+    for i in range(3): log.write(f"     до картинки, Степь: стекло {paint('steppe', False)} с, без размытия {paint('steppe-flat', True)} с\n")
 bad = [l for l in adb('logcat', '-d').decode('utf8', 'replace').splitlines() if 'FATAL EXCEPTION' in l or ('android_asset' in l and 'CONSOLE' in l)]
 say(not bad, 'сбоев в журнале нет' if not bad else 'сбои: ' + ' // '.join(bad[:6]))

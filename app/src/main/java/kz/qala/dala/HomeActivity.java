@@ -31,8 +31,14 @@ public class HomeActivity extends Activity {
         super.onCreate(state);
         io = Executors.newFixedThreadPool(2);
         web = new WebView(this);
-        web.setBackgroundColor(0xff1a120c);
+        // пока страница рисуется, фон сразу в цвет выбранной темы, без тёмной вспышки
+        String saved = getPreferences(MODE_PRIVATE).getString("state", "{}");
+        boolean night = saved.contains("\"theme\":\"night\"") || (!saved.contains("\"theme\"") && isNight());
+        int bg = night ? 0xff1a120c : 0xfff4e9d8;
+        getWindow().getDecorView().setBackgroundColor(bg);
+        web.setBackgroundColor(bg);
         setContentView(web);
+        Bars.set(getWindow(), bg, bg, night);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setTextZoom(100);
@@ -49,6 +55,11 @@ public class HomeActivity extends Activity {
         web.loadUrl(PAGE);
     }
 
+    private boolean isNight() {
+        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+    }
+
     private final class Bridge {
         @JavascriptInterface
         public String load() {
@@ -60,10 +71,16 @@ public class HomeActivity extends Activity {
             getPreferences(MODE_PRIVATE).edit().putString("state", json).apply();
         }
 
+        /** На слабых телефонах стекло без размытия, чтобы экран не тормозил. */
+        @JavascriptInterface
+        public boolean flat() {
+            android.app.ActivityManager am = getSystemService(android.app.ActivityManager.class);
+            return (am != null && am.isLowRamDevice()) || getIntent().getBooleanExtra("flat", false);
+        }
+
         @JavascriptInterface
         public boolean phoneIsDark() {
-            return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                    == Configuration.UI_MODE_NIGHT_YES;
+            return isNight();
         }
 
         @JavascriptInterface

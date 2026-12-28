@@ -5,7 +5,8 @@ html,body{height:100%;margin:0;overflow:hidden}
 body{font:500 15px/1.35 Onest,system-ui,sans-serif;color:var(--tx);background:var(--bg);position:relative;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;text-align:left}h1,h2,p{margin:0}
-.g{background:var(--g);border:1px solid var(--gb);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 var(--gs),0 10px 26px var(--sh)}
+.dock,.shelf,.hero .row{-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}.flat .g{-webkit-backdrop-filter:none;backdrop-filter:none}.flat .dock,.flat .shelf{background:var(--solid)}
+.g{background:var(--g);border:1px solid var(--gb);box-shadow:inset 0 1px 0 var(--gs),0 10px 26px var(--sh)}
 .full{position:absolute;top:0;left:0;right:0;bottom:0}.scr{overflow-y:auto}
 .col{max-width:480px;margin:0 auto;padding:14px 16px 92px;display:flex;flex-direction:column;gap:12px}
 header{display:flex;align-items:center;gap:10px;height:44px}header h1{flex:1;font-size:25px;font-weight:750;letter-spacing:-.03em}
@@ -56,7 +57,7 @@ if(S.look!=="steppe")S.look="tiles";
 if(S.theme!=="day"&&S.theme!=="night")S.theme=D&&D.phoneIsDark()?"night":"day";
 S.extra=Array.isArray(S.extra)?S.extra:[];
 function save(){if(D)D.save(JSON.stringify(S))}
-var panel="";
+var panel="",flat=!!(D&&D.flat());
 var WMO={0:"ясно",1:"почти ясно",2:"облачно",3:"пасмурно",45:"туман",48:"изморозь",51:"морось",53:"морось",55:"морось",56:"ледяная морось",57:"ледяная морось",61:"дождь",63:"дождь",65:"сильный дождь",66:"ледяной дождь",67:"ледяной дождь",71:"снег",73:"снег",75:"сильный снег",77:"снежная крупа",80:"ливень",81:"ливень",82:"сильный ливень",85:"снегопад",86:"сильный снегопад",95:"гроза",96:"гроза с градом",99:"гроза с градом"};
 var SECT=[["qala","bus","Qala Avtobys","автобус остановка маршрут транспорт"],["qala","map","Карта города","адрес парковка"],["sport","matches","Матчи","футбол счёт хоккей баскетбол теннис"],["efir","home","Каналы","тв телевизор плейлист iptv эфир"],["music","music","Радио","музыка песни"],["qino","films","Фильмы","кино"],["qino","series","Сериалы","кино"],["qala","traffic","Погода и пробки","камеры сергек прогноз"],["qala","info","Курс валют","доллар евро рубль тенге"],["qala","sport","Афиша Астаны","концерт театр выставка"],["qala","wallet","Qala Pay","кошелёк перевод деньги"],["qala","ai","Qala AI","помощник вопрос"],["qala","tv","Qala TV","каналы телевизор"],["sport","news","Новости спорта",""],["efir","guide","Программа передач","тв каналы"],["efir","lists","Списки каналов","плейлист m3u iptv"],["qino","tv","Каналы в Qala Qino","тв телевизор"]];
 var NAME={qala:"QALA",sport:"Qala Sport",efir:"Qala Efir",music:"Qala Music",qino:"Qala Qino"};
@@ -77,7 +78,7 @@ function drawExtra(){
   });
 }
 function draw(){
-  document.body.className=S.theme;
+  document.body.className=S.theme+(flat?" flat":"");
   $("tiles").hidden=S.look!=="tiles";$("steppe").hidden=S.look!=="steppe";
   all("[data-look]").forEach(function(b){var on=b.dataset.look===S.look;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   all("[data-theme]").forEach(function(b){var on=b.dataset.theme===S.theme;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
