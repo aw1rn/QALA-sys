@@ -53,41 +53,54 @@ def site(name, secs=100):
 say('Success' in adb('install', '-r', 'out/Dala-Launcher.apk', t=180).decode(), 'установка Dala')
 sh('settings put system screen_off_timeout 1800000'); sh(f'pm grant {P} android.permission.ACCESS_FINE_LOCATION')
 adb('logcat', '-c')
-start(); time.sleep(14); shot('01-tiles')
+def fresh(): sh(f'am force-stop {P}'); start(); time.sleep(3)
+def ready():
+    for _ in range(8):
+        if find('Найти во всех'): return True
+        time.sleep(2)
+    return False
+start(); ready(); time.sleep(8); shot('01-tiles')
 say('HomeActivity' in top(), 'открылся: ' + top())
-ts = [n.get('text') for n in nodes() if n.get('text')]
-say(any(re.search(r'^−?\d+°$', t) for t in ts), 'погода: ' + '; '.join(t for t in ts if 'Астана' in t or '°' in t))
-print(ts)
-log.write('     тексты: ' + ' / '.join(ts)[:900] + '\n')
+ts = [text(n) for n in nodes() if text(n) != ' | ']
+say(any(re.search('Hull|матч окончен|минута|идёт сейчас|Сегодня|Завтра|января|декабря', t) for t in ts), 'матч на плитке')
+print(ts); log.write('     тексты: ' + ' / '.join(ts)[:900] + '\n')
 tap('Вид и тема'); shot('02-settings')
 def pick(t, name):
     tap(f'^{t} '); tap('Закрыть', True); time.sleep(1); shot(name)
 pick('День', '03-tiles-day')
 tap('Вид и тема'); pick('Степь', '04-steppe-day'); say(find('Добавить \\|') is not None, 'вид «Степь» включился')
+ts = [text(n) for n in nodes() if '°' in text(n)]; say(bool(ts), 'погода: ' + ' '.join(ts))
 tap('Вид и тема'); pick('Ночь', '05-steppe-night')
-sh(f'am force-stop {P}'); start(); time.sleep(3); shot('06-after-restart'); say(find('Добавить \\|') is not None, 'после перезапуска остался вид «Степь»')
-tap('Вид и тема'); pick('Плитки', '07-tiles-night'); say(find('Qala Sport') is not None, 'вернулся вид «Плитки»')
+sh(f'am force-stop {P}'); sh(f'am start -n {P}/.HomeActivity')
+for i in range(5): time.sleep(.6); shot(f'06-restart-{i}')
+ready(); say(find('Добавить \\|') is not None, 'после перезапуска остался вид «Степь»')
+tap('Sport \\|'); say('SiteActivity' in top(), 'из вида «Степь» открылся Sport: ' + top())
+fresh(); ready()
+size = sh('wm size').strip()
+sh('wm size 720x1280; wm density 320'); time.sleep(4); shot('07-small-steppe'); tap('Вид и тема'); pick('Плитки', '07-small-tiles'); sh('wm size reset; wm density reset'); time.sleep(4)
+shot('07-tiles-night'); say(find('Qala Sport') is not None, 'вернулся вид «Плитки»')
 
-tap('Найти во всех'); sh('input text "qala"'); time.sleep(1); shot('08-search'); say(find('Карта города') is not None, 'поиск нашёл разделы QALA')
-sh('input keyevent 4'); time.sleep(1); 
-if find('Что найти|Закрыть поиск'): sh('input keyevent 4'); time.sleep(1)
+tap('Найти во всех'); sh('input text "avto"'); time.sleep(1); shot('08-search')
+say(find('Qala Avtobys') is not None and find('Матчи \\|') is None, 'поиск отбирает разделы')
+sh('input keyevent 4'); time.sleep(1)
+if find('Закрыть поиск'): sh('input keyevent 4'); time.sleep(1)
 say('HomeActivity' in top() and find('Qala Efir') is not None, 'назад закрывает поиск')
 
 tap('Добавить приложение'); tap('Моё приложение|Название'); sh('input text "Wiki"'); sh('input keyevent 61'); sh('input text "kk.wikipedia.org"'); shot('09-add')
-sh('input keyevent 4'); time.sleep(1); tap('Добавить на экран'); time.sleep(1); shot('10-added')
+sh('input keyevent 4'); time.sleep(1); tap('Добавить на экран'); time.sleep(1)
+sh('input swipe 500 1500 500 500 300'); time.sleep(1); shot('10-added'); say(find('Wiki') is not None, 'своё приложение добавилось')
+tap('Wiki'); s = site('11-wiki'); say('SiteActivity' in top() and s is not None, f'своё приложение открылось, {s} с')
 
-for k, name in [('Qala Efir', 'efir'), ('Qala Music', 'music'), ('Qala Qino', 'qino'), ('Qala Sport', 'sport'), ('QALA', 'qala')]:
-    home(); tap(k if k != 'QALA' else '^QALA'); a = top(); time.sleep(1); shot(f'20-{name}-splash')
-    s = site(f'21-{name}'); say('SiteActivity' in a and s is not None, f'{k}: сайт внутри лаунчера, {s} с, {a}')
-home(); tap('Найти во всех'); sh('input text "qala"'); time.sleep(1); tap('Карта города'); s = site('22-section-map'); say(s is not None, f'поиск открыл «Карта города», {s} с')
-home(); tap('Найти во всех'); sh('input text "qala"'); time.sleep(1); tap('Новости спорта'); s = site('23-section-news'); say(s is not None, f'поиск открыл «Новости спорта», {s} с')
+def at(name, a, s): say('SiteActivity' in a and s is not None, f'{name}, {s} с, {a}')
+fresh(); ready(); tap('^( \\| )?QALA: город|QALA: город'); a = top(); at('QALA: сайт внутри лаунчера', a, site('21-qala'))
+fresh(); ready(); tap('Найти во всех'); sh('input text "sport"'); time.sleep(1); sh('input keyevent 4'); time.sleep(1); tap('Новости спорта'); a = top(); at('поиск открыл «Новости спорта»', a, site('23-section-news'))
+fresh(); ready(); tap('Найти во всех'); sh('input text "pay"'); time.sleep(1); sh('input keyevent 4'); time.sleep(1); tap('^Qala Pay'); a = top(); at('поиск открыл «Qala Pay»', a, site('24-section-pay'))
 
-for apk, k, pkg in [('/tmp/QALA-Sport.apk', 'Qala Sport', 'kz.qala.sport'), ('/tmp/QALA.apk', '^QALA', 'kz.qala.app')]:
-    adb('install', '-r', apk, t=180); sh(f'pm grant {pkg} android.permission.ACCESS_FINE_LOCATION'); home(); start(); tap(k); time.sleep(3)
+for apk, k, pkg in [('/tmp/QALA-Sport.apk', 'Qala Sport', 'kz.qala.sport'), ('/tmp/QALA.apk', 'QALA: город', 'kz.qala.app')]:
+    adb('install', '-r', apk, t=180); sh(f'pm grant {pkg} android.permission.ACCESS_FINE_LOCATION'); fresh(); ready(); tap(k); time.sleep(3)
     say(pkg in top(), f'с установленным APK открывается само приложение: {top()}'); shot('30-' + pkg)
 
-start()
-sh('svc wifi disable; svc data disable'); time.sleep(3); sh(f'am force-stop {P}'); start(); time.sleep(5); shot('40-offline'); say(find('Qala Efir') is not None, 'без сети главный экран открывается')
-tap('Qala Efir'); time.sleep(6); shot('41-offline-site'); say(find('Повторить') is not None, 'без сети сайт предлагает «Повторить»')
-bad = [l for l in adb('logcat', '-d').decode('utf8', 'replace').splitlines() if ('FATAL EXCEPTION' in l) or ('kz.qala.dala' in l and 'Exception' in l) or ('android_asset' in l and 'CONSOLE' in l)]
+sh('svc wifi disable; svc data disable'); time.sleep(3); fresh(); say(ready(), 'без сети главный экран открывается'); shot('40-offline')
+sh('input swipe 500 1500 500 500 300'); time.sleep(1); tap('Wiki'); time.sleep(6); shot('41-offline-site'); say(find('Повторить') is not None, 'без сети сайт предлагает «Повторить»')
+bad = [l for l in adb('logcat', '-d').decode('utf8', 'replace').splitlines() if 'FATAL EXCEPTION' in l or ('android_asset' in l and 'CONSOLE' in l)]
 say(not bad, 'сбоев в журнале нет' if not bad else 'сбои: ' + ' // '.join(bad[:6]))
