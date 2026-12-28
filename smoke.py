@@ -121,7 +121,9 @@ if PART == 'paint':
         if 'HomeActivity' not in top(): gone += 1; shot(f'60-gone-{i}'); start(); ready()
     say(gone == 0, f'12 переключений видов и тем подряд, вылетов: {gone}')
     shot('61-after-switching')
-bad = [l L = adb('logcat', '-b', 'all', '-d', t=90).decode('utf8', 'replace').splitlines()
+bad = [l for l in adb('logcat', '-d').decode('utf8', 'replace').splitlines() if ('FATAL EXCEPTION' in l and 'UiAutomation' not in l) or ('android_asset' in l and 'CONSOLE' in l)]
+say(not bad, 'сбоев в журнале нет' if not bad else 'сбои: ' + ' // '.join(bad[:6]))
+L = adb('logcat', '-b', 'all', '-d', t=90).decode('utf8', 'replace').splitlines()
 with open(f'shots/log-{PART}.txt', 'w') as f:
     for i, l in enumerate(L):
         if 'app died, no saved state' in l and P in l: f.write('\n=====\n' + '\n'.join(x[:260] for x in L[max(0, i-90):i+3]) + '\n')
