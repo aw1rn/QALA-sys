@@ -1,0 +1,8 @@
+OK   установка Dala
+OK   Qala Efir: сайт внутри лаунчера, 24 с, kz.qala.dala/.SiteActivity
+OK   Qala Music: сайт внутри лаунчера, 14 с, kz.qala.dala/.SiteActivity
+OK   Music открылась сразу на радио
+OK   Qala Qino: сайт внутри лаунчера, 40 с, kz.qala.dala/.SiteActivity
+OK   Qala Sport: сайт внутри лаунчера, 11 с, kz.qala.dala/.SiteActivity
+OK   кнопка назад вернула на главный экран: kz.qala.dala/.HomeActivity
+OK   сбоев в журнале нет

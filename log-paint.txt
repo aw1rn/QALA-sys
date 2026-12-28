@@ -1,0 +1,128 @@
+
+=====
+12-28 07:10:39.024  1029  1313 I bt_stack: [INFO:le_scanning_manager.cc(162)] Unregister in shim layer, scanner_id:2
+12-28 07:10:39.024  1029  1313 D BtGatt.ScanManager: handling stopping scan  [ScanClient scanModeApp -1 scanModeUsed -1 [appScanStats com.google.uid.shared:10131]]
+12-28 07:10:39.024  1029  1313 D BtGatt.ScanManager: stop gattClientScanNative
+12-28 07:10:39.024  1029  1313 I bt_stack: [INFO:le_scanning_manager.cc(168)] Scan in shim layer stopped
+12-28 07:10:39.024  1029  1313 W bt_shim_scanner: packages/modules/Bluetooth/system/main/shim/le_scanning_manager.cc:190 Scan: Invalid state: start:0, current scan state: 0
+12-28 07:10:39.024  1029  1313 W BtGatt.ScanManager: There is no scan radio to stop
+12-28 07:10:39.024  1029  1313 D BtGatt.ScanManager: app died, unregister scanner - 1
+12-28 07:10:39.024  1029  1210 I bluetooth: packages/modules/Bluetooth/system/gd/hci/le_scanning_manager.cc:588 stop_scan: Scanning already stopped, return!
+12-28 07:10:39.024   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 91549ms for start-requested
+12-28 07:10:39.024   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService,91549]
+12-28 07:10:39.024  1029  1313 D BtGatt.GattService: unregisterScanner() - scannerId=1
+12-28 07:10:39.025  1029  1313 I bt_stack: [INFO:le_scanning_manager.cc(162)] Unregister in shim layer, scanner_id:1
+12-28 07:10:39.025   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 101540ms for connection
+12-28 07:10:39.025   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.geotimezone.GeoTimeZoneService,101540]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.ReceiveSurfaceService in 111539ms for start-requested
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.nearby.sharing.ReceiveSurfaceService,111539]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 121539ms for start-requested
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService,121539]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 131539ms for connection
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService,131539]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.account.authenticator.GoogleAccountAuthenticatorService in 141539ms for connection
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.auth.account.authenticator.GoogleAccountAuthenticatorService,141539]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 151539ms for connection
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/com.google.android.location.network.NetworkLocationService,151539]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 161539ms for connection
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/com.google.android.location.fused.FusedLocationService,161539]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 171538ms for start-requested
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.common.stats.GmsCoreStatsService,171538]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 181538ms for start-requested
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.auth.setup.devicesignals.LockScreenService,181538]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService in 191538ms for start-requested
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService,191538]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 201538ms for start-requested
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.location.persistent.LocationPersistentService,201538]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 211538ms for start-requested
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.chimera.PersistentIntentOperationService,211538]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 221538ms for connection
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.chimera.PersistentDirectBootAwareApiService,221538]
+12-28 07:10:39.026   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 231538ms for connection
+12-28 07:10:39.026   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.chimera.PersistentBoundBrokerService,231538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 241538ms for start-requested
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.gcm.nts.SchedulerService,241538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureMatchingService in 251538ms for start-requested
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.nearby.exposurenotification.service.ExposureMatchingService,251538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 261538ms for start-requested
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService,261538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.reporting.service.ReportingAndroidService in 271538ms for connection
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/com.google.android.location.reporting.service.ReportingAndroidService,271538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureNotificationInternalService in 281538ms for start-requested
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.nearby.exposurenotification.service.ExposureNotificationInternalService,281538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 291538ms for connection
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.chimera.PersistentApiService,291538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 301538ms for start-requested
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService,301538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.thunderbird.EmergencyPersistentService in 311538ms for start-requested
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.thunderbird.EmergencyPersistentService,311538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 321538ms for start-requested
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.gcm.GcmService,321538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.messages.service.NearbyMessagesService in 331538ms for start-requested
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.nearby.messages.service.NearbyMessagesService,331538]
+12-28 07:10:39.027   522  2184 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 341538ms for connection
+12-28 07:10:39.027   522  2184 I am_schedule_service_restart: [0,com.google.android.gms/.location.geocode.GeocodeService,341538]
+12-28 07:10:39.029   522   608 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-28 07:10:39.030   522   764 W WificondScannerImpl: stopBatchedScan() is not supported
+12-28 07:10:39.031   522   608 I am_uid_running: 10118
+12-28 07:10:39.031   522   608 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10118; state: DISABLED
+12-28 07:10:39.031   522   608 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10118; state: DISABLED
+12-28 07:10:39.031   522   608 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10118; state: DISABLED
+12-28 07:10:39.031   522   608 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10118; state: ENABLED
+12-28 07:10:39.032   522   552 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10118; state: ENABLED
+12-28 07:10:39.033   522   550 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10131; state: DISABLED
+12-28 07:10:39.035   336   336 I Zygote  : Entering forkRepeatedly native zygote loop
+12-28 07:10:39.042   522  2184 I am_proc_died: [0,3467,kz.qala.dala,0,2]
+12-28 07:10:39.043   522  2184 I ActivityManager: Killing 3658:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-28 07:10:39.043   522  2184 I am_kill : [0,3658,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:10:39.043   522  2184 I am_uid_stopped: 10192
+12-28 07:10:39.043   522   536 I ImeTracker: kz.qala.dala:271d99b4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-28 07:10:39.043   522   536 I ImeTracker: kz.qala.dala:271d99b4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 07:10:39.044   522  2186 I WindowManager: WIN DEATH: Window{6924e1c u0 kz.qala.dala/kz.qala.dala.HomeActivity}
+12-28 07:10:39.044   522  2186 W InputManager-JNI: Input channel object '6924e1c kz.qala.dala/kz.qala.dala.HomeActivity (client)' was disposed without first being removed with the input manager!
+12-28 07:10:39.045   522   767 D ConnectivityService: releasing NetworkRequest [ REQUEST id=85, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: kz.qala.dala UnderlyingNetworks: Null] ] (release reque
+12-28 07:10:39.047   522   540 D DisplayManagerService: Drop pending events for gone uid 10192
+12-28 07:10:39.048   336   336 D Zygote  : Forked child process 5854
+12-28 07:10:39.048   336   336 I Zygote  : Process 3467 exited due to signal 9 (Killed)
+12-28 07:10:39.051   522   553 I libprocessgroup: Successfully killed process cgroup uid 99000 pid 3658 in 0ms
+12-28 07:10:39.055  5854  5854 I gs.intelligence: Using CollectorTypeCC GC.
+12-28 07:10:39.056  5854  5854 W gs.intelligence: Unexpected CPU variant for x86: x86_64.
+12-28 07:10:39.056  5854  5854 W gs.intelligence: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 07:10:39.062  5854  5854 E gs.intelligence: Not starting debugger since process cannot load the jdwp agent.
+12-28 07:10:39.071   522  2184 I dvm_lock_sample: [system_server,0,binder:522_1B,24,ActivityTaskManagerService.java,6327,void com.android.server.wm.ActivityTaskManagerService$LocalService.handleAppDied(com.android.server.wm.WindowProcessController, boolean, ja
+12-28 07:10:39.071   522  2184 W ActivityTaskManager: Force removing ActivityRecord{9ef68c2 u0 kz.qala.dala/.HomeActivity t8}: app died, no saved state
+12-28 07:10:39.254     0     0 I binder  : undelivered transaction 444208, process died.
+12-28 07:10:39.255     0     0 I binder  : undelivered transaction 444209, process died.
+
+===== kill
+12-28 07:09:22.411   522   828 I am_proc_died: [0,964,WebViewLoader-x86_64,-700,0]
+12-28 07:09:43.019   522   551 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+12-28 07:09:43.019   522   551 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-28 07:09:43.819  3467  3467 I service_manager_slow: [261,webviewupdate]
+12-28 07:09:44.592   522  2862 I ActivityManager: Killing 1102:com.google.android.apps.nexuslauncher/u0a169 (adj 100): bg anr
+12-28 07:09:44.592   522  2862 I am_kill : [0,1102,com.google.android.apps.nexuslauncher,100,bg anr]
+12-28 07:09:44.749   522  1094 I am_proc_died: [0,1102,com.google.android.apps.nexuslauncher,100,2]
+12-28 07:09:48.220   522  3903 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
+12-28 07:09:48.220   522  3903 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-28 07:09:49.585   522   575 I ActivityManager: Killing 3964:com.android.nfc/1027 (adj 0): change com.android.nfc
+12-28 07:09:49.585   522   575 I am_kill : [0,3964,com.android.nfc,0,change com.android.nfc]
+12-28 07:09:49.723   522   575 I ActivityManager: Killing 3916:com.android.intentresolver/u0a91 (adj 0): change com.android.intentresolver
+12-28 07:09:49.723   522   575 I am_kill : [0,3916,com.android.intentresolver,0,change com.android.intentresolver]
+12-28 07:09:51.946   522   575 I ActivityManager: Killing 2562:com.google.android.gm/u0a144 (adj 0): change com.google.android.gm
+12-28 07:09:51.946   522   575 I am_kill : [0,2562,com.google.android.gm,0,change com.google.android.gm]
+12-28 07:09:52.414   522   551 I ActivityManager: Killing 1763:com.google.android.youtube/u0a139 (adj 915): excessive binder traffic during cached
+12-28 07:09:52.415   522   551 I am_kill : [0,1763,com.google.android.youtube,915,excessive binder traffic during cached]
+12-28 07:09:52.471   522   957 I am_proc_died: [0,1763,com.google.android.youtube,915,19]
+12-28 07:09:54.770   522   575 I ActivityManager: Killing 4207:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-28 07:09:54.770   522   575 I am_kill : [0,4207,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-28 07:10:29.493   522   575 I ActivityManager: Killing 4324:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-28 07:10:29.493   522   575 I am_kill : [0,4324,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-28 07:10:38.988   522   536 I am_proc_died: [0,1463,com.google.android.gms,0,3]
+12-28 07:10:39.008   522  2184 I am_proc_died: [0,1415,com.google.android.gms.persistent,0,3]
+12-28 07:10:39.008   522  2184 I ActivityManager: Killing 3467:kz.qala.dala/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-28 07:10:39.008   522  2184 I am_kill : [0,3467,kz.qala.dala,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+12-28 07:10:39.042   522  2184 I am_proc_died: [0,3467,kz.qala.dala,0,2]
+12-28 07:10:39.043   522  2184 I ActivityManager: Killing 3658:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-28 07:10:39.043   522  2184 I am_kill : [0,3658,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:10:39.110   522   912 I am_proc_died: [0,3658,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-28 07:10:39.576   522  2186 I am_proc_died: [0,4726,com.google.android.gms.ui,0,10]

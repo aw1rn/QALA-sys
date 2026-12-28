@@ -1,0 +1,11 @@
+OK   установка Dala
+OK   своё приложение добавилось
+OK   своё приложение открылось, 11 с
+OK   QALA: сайт внутри лаунчера, 18 с, kz.qala.dala/.SiteActivity
+OK   поиск открыл «Новости спорта», 12 с, kz.qala.dala/.SiteActivity
+OK   поиск открыл «Qala Pay», 15 с, kz.qala.dala/.SiteActivity
+OK   с установленным APK открывается само приложение: kz.qala.sport/kz.qala.shell.MainActivity
+OK   с установленным APK открывается само приложение: kz.qala.app/kz.qala.shell.MainActivity
+OK   без сети главный экран открывается
+OK   без сети сайт предлагает «Повторить»
+OK   сбоев в журнале нет

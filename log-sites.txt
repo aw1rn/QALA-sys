@@ -1,0 +1,990 @@
+
+=====
+12-28 07:09:37.648  2104  2104 I chromium: [INFO:CONSOLE(520)] "This page is using the deprecated ResourceLoader module "mediawiki.ui.button".
+12-28 07:09:37.648  2104  2104 I chromium: [1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI", source: https://kk.wikipedia.org/wiki/%D0%91%D0%B0%D1%81%D1%82%D1%8B_%D0%B1%D0%B5%D1%82 (520)
+12-28 07:09:37.660  2104  2104 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+12-28 07:09:37.669   324  2794 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-28 07:09:37.670   324  2796 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 07:09:37.681   324  2796 I resolv  : res_nsend: used send_dg 425 terrno: 0
+12-28 07:09:37.681   324  2796 I resolv  : doQuery: rcode=0, ancount=8, return value=425
+12-28 07:09:37.694   324  2795 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 07:09:37.716  2104  2382 I OpenGLRenderer: Davey! duration=968ms; Flags=0, FrameTimelineVsyncId=5964, IntendedVsync=71541076300, Vsync=71541076300, InputEventId=0, HandleInputStart=71541386712, AnimationStart=71541387384, PerformTraversalsStart=715417671
+12-28 07:09:37.718   324  2795 I resolv  : res_nsend: used send_dg 273 terrno: 0
+12-28 07:09:37.718   324  2795 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-28 07:09:37.737  2104  2104 I chromium: [INFO:CONSOLE(1495)] "Сайтымыздың мобильді нұсқасы қалай жасалатыны жайлы көбірек біліңіз @ https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:MobileFrontend", source: https://kk.wikipedia.org/w/load.php?lang
+12-28 07:09:37.938   795   795 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 07:09:38.044  2104  2114 I OpenGLRenderer: Davey! duration=948ms; Flags=0, FrameTimelineVsyncId=6027, IntendedVsync=71691076294, Vsync=72507742928, InputEventId=0, HandleInputStart=72522626267, AnimationStart=72522626808, PerformTraversalsStart=725423056
+12-28 07:09:38.229   504  1807 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 07:09:40.644   324   362 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.07ms>
+12-28 07:09:40.644   324   362 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-28 07:09:40.644   324   362 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.02ms>
+12-28 07:09:40.644   324   362 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-28 07:09:40.838  1506  2282 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-28 07:09:40.896  2800  2800 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:09:40.899  2800  2800 I AndroidRuntime: Using default boot image
+12-28 07:09:40.899  2800  2800 I AndroidRuntime: Leaving lock profiling enabled
+12-28 07:09:40.901  2800  2800 I app_process: Core platform API reporting enabled, enforcing=false
+12-28 07:09:40.901  2800  2800 I app_process: Using CollectorTypeCC GC.
+12-28 07:09:40.949  2800  2800 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libic
+12-28 07:09:40.958  2800  2800 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-28 07:09:40.958  2800  2800 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-28 07:09:40.962  2800  2800 W app_process: Unexpected CPU variant for x86: x86_64.
+12-28 07:09:40.962  2800  2800 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 07:09:40.964  2800  2800 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-28 07:09:40.964  2800  2800 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.
+12-28 07:09:40.975  2800  2800 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-28 07:09:40.975  2800  2800 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-28 07:09:40.976  2800  2800 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-28 07:09:40.977  2800  2800 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 07:09:40.974  2800  2800 I auditd  : type=1400 audit(0.0:39): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:09:40.974  2800  2800 W main    : type=1400 audit(0.0:39): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:09:40.978  2800  2800 D UiAutomationConnection: Created on user UserHandle{0}
+12-28 07:09:40.979  2800  2800 I UiAutomation: Initialized for user 0 on display 0
+12-28 07:09:40.979  2800  2800 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-28 07:09:40.980   504   715 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-28 07:09:40.980   504   715 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-28 07:09:40.974  2800  2800 I auditd  : type=1400 audit(0.0:40): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:09:40.974  2800  2800 W main    : type=1400 audit(0.0:40): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:09:40.982   504   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:09:40.984   504   504 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-28 07:09:40.986  2800  2813 V UiAutomation: Init UiAutomation@73d616b[id=9, displayId=0, flags=0]
+12-28 07:09:40.974  2800  2800 I auditd  : type=1400 audit(0.0:41): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:09:40.974  2800  2800 W main    : type=1400 audit(0.0:41): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:09:40.987   504   881 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:09:41.052   504   514 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.am.ActivityManagerService$14
+12-28 07:09:41.052   504   514 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-28 07:09:41.184   504   588 I commit_sys_config_file: [settings-2-0,1]
+12-28 07:09:41.992  1506  2282 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 07:09:42.379  2800  2800 W AccessibilityNodeInfoDumper: Fetch time: 389ms
+12-28 07:09:42.381   504  2311 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:09:42.381   504  2311 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-28 07:09:42.381   504   504 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-28 07:09:42.382  2800  2800 D AndroidRuntime: Shutting down VM
+12-28 07:09:42.583   504   588 I commit_sys_config_file: [settings-2-0,1]
+12-28 07:09:43.521   453   466 D AT      : AT< +CSQ: 2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,17,2147483647,2147483647,2147483647,2147483647,214748
+12-28 07:09:43.521  1003  2391 E CellSignalStrengthLte: convertRssiAsuToDBm: invalid RSSI in ASU=2147483647
+12-28 07:09:43.530   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:09:43.533   795   856 D EGL_emulation: app_time_stats: avg=3918.56ms min=143.76ms max=7693.35ms count=2
+12-28 07:09:43.946   795   795 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 07:09:45.279   504   589 D ActivityManager: freezing 1371 android.process.acore
+12-28 07:09:45.279   504   589 I am_freeze: [1371,android.process.acore]
+12-28 07:09:45.279   504   589 D ActivityManager: freezing 1740 android.process.media
+12-28 07:09:45.280   504   589 I am_freeze: [1740,android.process.media]
+12-28 07:09:45.294   504   589 I am_compact: [1371,android.process.acore,ANON,114636,63036,50808,0,-5960,0,-5960,5960,15,SOME,0,915,19,29540,-2184]
+12-28 07:09:45.303   504   589 I am_compact: [1740,android.process.media,ANON,104276,54492,49020,0,-3256,0,-3256,3256,9,SOME,0,975,19,31724,-1052]
+12-28 07:09:46.975   504   778 D ActivityManager: sync unfroze 807 com.android.permissioncontroller for 6
+12-28 07:09:46.975   504   778 D OomAdjuster: Not killing cached processes
+12-28 07:09:46.976   504   589 I am_unfreeze: [807,com.android.permissioncontroller,6]
+12-28 07:09:46.978   807  2819 I PermissionControllerServiceImpl: Updating user sensitive for user 0
+12-28 07:09:46.982   504   932 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:09:47.301  2822  2822 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you shoul
+12-28 07:09:47.301  2822  2822 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-28 07:09:47.487     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-28 07:09:47.317   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 07:09:47.317  2822  2823 I Gralloc4: mapper 4.x is not supported
+12-28 07:09:47.706   504   932 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 2829
+12-28 07:09:47.706   504   932 I am_uid_stopped: 10141
+12-28 07:09:47.707   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:09:47.708   504   932 I ActivityManager: Killing 2104:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 2829
+12-28 07:09:47.709   504   932 I am_kill : [0,2104,kz.qala.dala,0,stop kz.qala.dala due to from pid 2829]
+12-28 07:09:47.710   504   932 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10103; state: ENABLED
+12-28 07:09:47.717   504   932 I ActivityManager: Killing 2214:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i0 (adj 0): isolated not needed
+12-28 07:09:47.717   504   932 I am_kill : [0,2214,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:09:47.718   504   932 W ActivityTaskManager: Force removing ActivityRecord{ccc955b u0 kz.qala.dala/.SiteActivity t8 f}}: app died, no saved state
+12-28 07:09:47.718   504   932 I wm_finish_activity: [0,214734171,8,kz.qala.dala/.SiteActivity,proc died without state saved]
+12-28 07:09:47.719   795   828 V WindowManagerShell: Transition requested: android.os.BinderProxy@576fe70 TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+
+=====
+12-28 07:09:37.669   324  2794 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-28 07:09:37.670   324  2796 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 07:09:37.681   324  2796 I resolv  : res_nsend: used send_dg 425 terrno: 0
+12-28 07:09:37.681   324  2796 I resolv  : doQuery: rcode=0, ancount=8, return value=425
+12-28 07:09:37.694   324  2795 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 07:09:37.716  2104  2382 I OpenGLRenderer: Davey! duration=968ms; Flags=0, FrameTimelineVsyncId=5964, IntendedVsync=71541076300, Vsync=71541076300, InputEventId=0, HandleInputStart=71541386712, AnimationStart=71541387384, PerformTraversalsStart=715417671
+12-28 07:09:37.718   324  2795 I resolv  : res_nsend: used send_dg 273 terrno: 0
+12-28 07:09:37.718   324  2795 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-28 07:09:37.737  2104  2104 I chromium: [INFO:CONSOLE(1495)] "Сайтымыздың мобильді нұсқасы қалай жасалатыны жайлы көбірек біліңіз @ https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:MobileFrontend", source: https://kk.wikipedia.org/w/load.php?lang
+12-28 07:09:37.938   795   795 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 07:09:38.044  2104  2114 I OpenGLRenderer: Davey! duration=948ms; Flags=0, FrameTimelineVsyncId=6027, IntendedVsync=71691076294, Vsync=72507742928, InputEventId=0, HandleInputStart=72522626267, AnimationStart=72522626808, PerformTraversalsStart=725423056
+12-28 07:09:38.229   504  1807 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 07:09:40.644   324   362 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.07ms>
+12-28 07:09:40.644   324   362 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-28 07:09:40.644   324   362 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.02ms>
+12-28 07:09:40.644   324   362 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-28 07:09:40.838  1506  2282 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-28 07:09:40.896  2800  2800 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:09:40.899  2800  2800 I AndroidRuntime: Using default boot image
+12-28 07:09:40.899  2800  2800 I AndroidRuntime: Leaving lock profiling enabled
+12-28 07:09:40.901  2800  2800 I app_process: Core platform API reporting enabled, enforcing=false
+12-28 07:09:40.901  2800  2800 I app_process: Using CollectorTypeCC GC.
+12-28 07:09:40.949  2800  2800 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libic
+12-28 07:09:40.958  2800  2800 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-28 07:09:40.958  2800  2800 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-28 07:09:40.962  2800  2800 W app_process: Unexpected CPU variant for x86: x86_64.
+12-28 07:09:40.962  2800  2800 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 07:09:40.964  2800  2800 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-28 07:09:40.964  2800  2800 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.
+12-28 07:09:40.975  2800  2800 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-28 07:09:40.975  2800  2800 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-28 07:09:40.976  2800  2800 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-28 07:09:40.977  2800  2800 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 07:09:40.974  2800  2800 I auditd  : type=1400 audit(0.0:39): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:09:40.974  2800  2800 W main    : type=1400 audit(0.0:39): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:09:40.978  2800  2800 D UiAutomationConnection: Created on user UserHandle{0}
+12-28 07:09:40.979  2800  2800 I UiAutomation: Initialized for user 0 on display 0
+12-28 07:09:40.979  2800  2800 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-28 07:09:40.980   504   715 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-28 07:09:40.980   504   715 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-28 07:09:40.974  2800  2800 I auditd  : type=1400 audit(0.0:40): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:09:40.974  2800  2800 W main    : type=1400 audit(0.0:40): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:09:40.982   504   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:09:40.984   504   504 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-28 07:09:40.986  2800  2813 V UiAutomation: Init UiAutomation@73d616b[id=9, displayId=0, flags=0]
+12-28 07:09:40.974  2800  2800 I auditd  : type=1400 audit(0.0:41): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:09:40.974  2800  2800 W main    : type=1400 audit(0.0:41): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:09:40.987   504   881 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:09:41.052   504   514 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.am.ActivityManagerService$14
+12-28 07:09:41.052   504   514 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-28 07:09:41.184   504   588 I commit_sys_config_file: [settings-2-0,1]
+12-28 07:09:41.992  1506  2282 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 07:09:42.379  2800  2800 W AccessibilityNodeInfoDumper: Fetch time: 389ms
+12-28 07:09:42.381   504  2311 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:09:42.381   504  2311 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-28 07:09:42.381   504   504 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-28 07:09:42.382  2800  2800 D AndroidRuntime: Shutting down VM
+12-28 07:09:42.583   504   588 I commit_sys_config_file: [settings-2-0,1]
+12-28 07:09:43.521   453   466 D AT      : AT< +CSQ: 2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,17,2147483647,2147483647,2147483647,2147483647,214748
+12-28 07:09:43.521  1003  2391 E CellSignalStrengthLte: convertRssiAsuToDBm: invalid RSSI in ASU=2147483647
+12-28 07:09:43.530   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:09:43.533   795   856 D EGL_emulation: app_time_stats: avg=3918.56ms min=143.76ms max=7693.35ms count=2
+12-28 07:09:43.946   795   795 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 07:09:45.279   504   589 D ActivityManager: freezing 1371 android.process.acore
+12-28 07:09:45.279   504   589 I am_freeze: [1371,android.process.acore]
+12-28 07:09:45.279   504   589 D ActivityManager: freezing 1740 android.process.media
+12-28 07:09:45.280   504   589 I am_freeze: [1740,android.process.media]
+12-28 07:09:45.294   504   589 I am_compact: [1371,android.process.acore,ANON,114636,63036,50808,0,-5960,0,-5960,5960,15,SOME,0,915,19,29540,-2184]
+12-28 07:09:45.303   504   589 I am_compact: [1740,android.process.media,ANON,104276,54492,49020,0,-3256,0,-3256,3256,9,SOME,0,975,19,31724,-1052]
+12-28 07:09:46.975   504   778 D ActivityManager: sync unfroze 807 com.android.permissioncontroller for 6
+12-28 07:09:46.975   504   778 D OomAdjuster: Not killing cached processes
+12-28 07:09:46.976   504   589 I am_unfreeze: [807,com.android.permissioncontroller,6]
+12-28 07:09:46.978   807  2819 I PermissionControllerServiceImpl: Updating user sensitive for user 0
+12-28 07:09:46.982   504   932 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:09:47.301  2822  2822 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you shoul
+12-28 07:09:47.301  2822  2822 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-28 07:09:47.487     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-28 07:09:47.317   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 07:09:47.317  2822  2823 I Gralloc4: mapper 4.x is not supported
+12-28 07:09:47.706   504   932 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 2829
+12-28 07:09:47.706   504   932 I am_uid_stopped: 10141
+12-28 07:09:47.707   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:09:47.708   504   932 I ActivityManager: Killing 2104:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 2829
+12-28 07:09:47.709   504   932 I am_kill : [0,2104,kz.qala.dala,0,stop kz.qala.dala due to from pid 2829]
+12-28 07:09:47.710   504   932 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10103; state: ENABLED
+12-28 07:09:47.717   504   932 I ActivityManager: Killing 2214:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i0 (adj 0): isolated not needed
+12-28 07:09:47.717   504   932 I am_kill : [0,2214,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:09:47.718   504   932 W ActivityTaskManager: Force removing ActivityRecord{ccc955b u0 kz.qala.dala/.SiteActivity t8 f}}: app died, no saved state
+12-28 07:09:47.718   504   932 I wm_finish_activity: [0,214734171,8,kz.qala.dala/.SiteActivity,proc died without state saved]
+12-28 07:09:47.719   795   828 V WindowManagerShell: Transition requested: android.os.BinderProxy@576fe70 TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-28 07:09:47.719   504   932 W ActivityTaskManager: Force removing ActivityRecord{d8a85be u0 kz.qala.dala/.HomeActivity t8 f}}: app died, no saved state
+12-28 07:09:47.719   504   932 I wm_finish_activity: [0,227182014,8,kz.qala.dala/.HomeActivity,proc died without state saved]
+12-28 07:09:47.720   504   932 I wm_resume_activity: [0,139373772,7,com.android.launcher3/.uioverrides.QuickstepLauncher]
+
+=====
+12-28 07:10:16.798  3052  3052 I UiAutomation: Initialized for user 0 on display 0
+12-28 07:10:16.798  3052  3052 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-28 07:10:16.829   504   715 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-28 07:10:16.829   504   715 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-28 07:10:16.831   504   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:16.834   504   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:16.834  3052  3065 V UiAutomation: Init UiAutomation@e41ce3c[id=15, displayId=0, flags=0]
+12-28 07:10:16.873   504   534 I am_uid_idle: 10094
+12-28 07:10:16.889   504   504 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-28 07:10:16.918   504   534 I am_uid_idle: 10069
+12-28 07:10:16.949   926  3027 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-28 07:10:16.949   926  3027 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-28 07:10:16.949   926  3027 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-28 07:10:16.949   926  3027 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:327
+12-28 07:10:16.954   324   362 I netd    : tetherGetStats() -> {[]} <0.42ms>
+12-28 07:10:16.958   795   828 W Looper  : Slow delivery took 30ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@2e15aa9 m=0
+12-28 07:10:16.965   926  3027 D android.hardware.gnss-service.ranchu: GnssHwConn:workerThread:119
+12-28 07:10:16.966   504   521 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda13@3869486
+12-28 07:10:16.966   504   521 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda12@7324147
+12-28 07:10:16.974   504   717 I service_manager_stats: [100,124,75453]
+12-28 07:10:16.974   504   717 I netstats_mobile_sample: [17487,23976,47,76,33853,13072,86,48,1798441817161]
+12-28 07:10:16.974   504   717 I netstats_wifi_sample: [1979233,121418,1758,1003,1993139,108274,1756,970,1798441817161]
+12-28 07:10:16.975   324   362 I netd    : bandwidthSetGlobalAlert(2097152) <0.15ms>
+12-28 07:10:17.037   504   534 I am_uid_idle: 10065
+12-28 07:10:17.039   504   588 I commit_sys_config_file: [settings-2-0,6]
+12-28 07:10:17.899  1506  2282 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 07:10:17.910   324  2094 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-28 07:10:17.910   324  2094 W resolv  : TLS Handshake failed
+12-28 07:10:17.910   324  2094 W resolv  : query failed
+12-28 07:10:17.910   324  2094 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.4
+12-28 07:10:17.910   324  2094 W resolv  : Validation failed
+12-28 07:10:17.910   324  2093 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-28 07:10:17.910   324  2093 W resolv  : TLS Handshake failed
+12-28 07:10:17.911   324  2093 W resolv  : query failed
+12-28 07:10:17.911   324  2093 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.3
+12-28 07:10:17.911   324  2093 W resolv  : Validation failed
+12-28 07:10:17.938  3052  3052 W AccessibilityNodeInfoDumper: Fetch time: 41ms
+12-28 07:10:17.944   504   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:17.944   504   715 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-28 07:10:17.945   504   504 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-28 07:10:17.945  3052  3052 D AndroidRuntime: Shutting down VM
+12-28 07:10:18.023   795   828 W Looper  : Drained
+12-28 07:10:18.023   795   828 W Looper  : Slow dispatch took 79ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@b49482e m=0
+12-28 07:10:18.150   504   588 I commit_sys_config_file: [settings-2-0,4]
+12-28 07:10:18.281  2839  3066 I OpenGLRenderer: Davey! duration=940ms; Flags=0, FrameTimelineVsyncId=7840, IntendedVsync=110574408072, Vsync=110574408072, InputEventId=0, HandleInputStart=110574652138, AnimationStart=110574652407, PerformTraversalsStart=11057
+12-28 07:10:18.305  2839  2855 D EGL_emulation: app_time_stats: avg=1675.07ms min=1675.07ms max=1675.07ms count=1
+12-28 07:10:18.536  2839  3066 I OpenGLRenderer: Davey! duration=1676ms; Flags=0, FrameTimelineVsyncId=7868, IntendedVsync=110641074736, Vsync=110641074736, InputEventId=0, HandleInputStart=110641661155, AnimationStart=110641661747, PerformTraversalsStart=1106
+12-28 07:10:18.537   324  2095 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-28 07:10:18.537   324  2095 W resolv  : TLS Handshake failed
+12-28 07:10:18.537   324  2095 W resolv  : query failed
+12-28 07:10:18.537   324  2095 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.5
+12-28 07:10:18.537   324  2095 W resolv  : Validation failed
+12-28 07:10:18.570   504   534 I am_uid_idle: 10104
+12-28 07:10:18.841   504   534 I am_uid_idle: 10100
+12-28 07:10:19.057   504   534 I am_uid_idle: 10062
+12-28 07:10:19.299   504   534 I am_uid_idle: 10095
+12-28 07:10:20.430   504   534 I am_uid_idle: 10108
+12-28 07:10:21.066   504   534 I am_uid_idle: 10134
+12-28 07:10:21.500   504   534 I am_uid_idle: 2000
+12-28 07:10:21.781   504   534 I am_uid_idle: 10059
+12-28 07:10:22.038   504   534 I am_uid_idle: 10066
+12-28 07:10:22.984  3071  3071 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you shoul
+12-28 07:10:22.985  3071  3071 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-28 07:10:22.994   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 07:10:22.994  3071  3072 I Gralloc4: mapper 4.x is not supported
+12-28 07:10:23.161     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-28 07:10:23.521   453   466 D AT      : AT< +CSQ: 2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,29,2147483647,2147483647,2147483647,2147483647,214748
+12-28 07:10:23.522  1003  1014 E CellSignalStrengthLte: convertRssiAsuToDBm: invalid RSSI in ASU=2147483647
+12-28 07:10:23.525   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:10:23.540   504   715 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 3075
+12-28 07:10:23.540   504   715 I am_uid_stopped: 10141
+12-28 07:10:23.540   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:10:23.541   504   715 I ActivityManager: Killing 2839:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 3075
+12-28 07:10:23.542   504   715 I am_kill : [0,2839,kz.qala.dala,0,stop kz.qala.dala due to from pid 3075]
+12-28 07:10:23.542   504   715 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+12-28 07:10:23.547   504   715 D OomAdjuster: Not killing cached processes
+12-28 07:10:23.547   504   715 I ActivityManager: Killing 2871:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i1 (adj 0): isolated not needed
+12-28 07:10:23.547   504   715 I am_kill : [0,2871,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:10:23.547  2871  2871 I cr_ChildProcessService: Destroying ChildProcessService pid=2871
+12-28 07:10:23.553   504  1625 I WindowManager: WIN DEATH: Window{594637e u0 kz.qala.dala/kz.qala.dala.HomeActivity}
+12-28 07:10:23.553   504  1625 W InputManager-JNI: Input channel object '594637e kz.qala.dala/kz.qala.dala.HomeActivity (client)' was disposed without first being removed with the input manager!
+12-28 07:10:23.554   504  2311 I ImeTracker: kz.qala.dala:c8cb2c11: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-28 07:10:23.554   504  2311 I ImeTracker: kz.qala.dala:c8cb2c11: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 07:10:23.556   504   728 D ConnectivityService: releasing NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: kz.qala.dala UnderlyingNetworks: Null] ] (release reque
+12-28 07:10:23.556   504   536 I libprocessgroup: Successfully killed process cgroup uid 99001 pid 2871 in 8ms
+12-28 07:10:23.556   325   325 I Zygote  : Process 2839 exited due to signal 9 (Killed)
+12-28 07:10:23.559   504  2311 I dvm_lock_sample: [system_server,0,binder:504_18,5,WindowState.java,2920,void com.android.server.wm.WindowState$DeathRecipient.binderDied(),-,2934,void com.android.server.wm.WindowState$DeathRecipient.binderDied(),1]
+12-28 07:10:23.559   504  2311 I WindowManager: WIN DEATH: Window{4d31b4d u0 kz.qala.dala/kz.qala.dala.SiteActivity}
+12-28 07:10:23.559   504  2311 W InputManager-JNI: Input channel object '4d31b4d kz.qala.dala/kz.qala.dala.SiteActivity (client)' was disposed without first being removed with the input manager!
+12-28 07:10:23.560   504   525 I input_focus: [Requesting to set focus to null window,reason=UpdateInputWindows]
+12-28 07:10:23.561   504   715 W ActivityTaskManager: Force removing ActivityRecord{a80338 u0 kz.qala.dala/.SiteActivity t9 f}}: app died, no saved state
+12-28 07:10:23.561   504   715 I wm_finish_activity: [0,11010872,9,kz.qala.dala/.SiteActivity,proc died without state saved]
+12-28 07:10:23.561   795   828 V WindowManagerShell: Transition requested: android.os.BinderProxy@3c5efcf TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+
+=====
+12-28 07:10:16.829   504   715 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-28 07:10:16.831   504   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:16.834   504   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:16.834  3052  3065 V UiAutomation: Init UiAutomation@e41ce3c[id=15, displayId=0, flags=0]
+12-28 07:10:16.873   504   534 I am_uid_idle: 10094
+12-28 07:10:16.889   504   504 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-28 07:10:16.918   504   534 I am_uid_idle: 10069
+12-28 07:10:16.949   926  3027 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-28 07:10:16.949   926  3027 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-28 07:10:16.949   926  3027 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-28 07:10:16.949   926  3027 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:327
+12-28 07:10:16.954   324   362 I netd    : tetherGetStats() -> {[]} <0.42ms>
+12-28 07:10:16.958   795   828 W Looper  : Slow delivery took 30ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@2e15aa9 m=0
+12-28 07:10:16.965   926  3027 D android.hardware.gnss-service.ranchu: GnssHwConn:workerThread:119
+12-28 07:10:16.966   504   521 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda13@3869486
+12-28 07:10:16.966   504   521 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda12@7324147
+12-28 07:10:16.974   504   717 I service_manager_stats: [100,124,75453]
+12-28 07:10:16.974   504   717 I netstats_mobile_sample: [17487,23976,47,76,33853,13072,86,48,1798441817161]
+12-28 07:10:16.974   504   717 I netstats_wifi_sample: [1979233,121418,1758,1003,1993139,108274,1756,970,1798441817161]
+12-28 07:10:16.975   324   362 I netd    : bandwidthSetGlobalAlert(2097152) <0.15ms>
+12-28 07:10:17.037   504   534 I am_uid_idle: 10065
+12-28 07:10:17.039   504   588 I commit_sys_config_file: [settings-2-0,6]
+12-28 07:10:17.899  1506  2282 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 07:10:17.910   324  2094 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-28 07:10:17.910   324  2094 W resolv  : TLS Handshake failed
+12-28 07:10:17.910   324  2094 W resolv  : query failed
+12-28 07:10:17.910   324  2094 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.4
+12-28 07:10:17.910   324  2094 W resolv  : Validation failed
+12-28 07:10:17.910   324  2093 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-28 07:10:17.910   324  2093 W resolv  : TLS Handshake failed
+12-28 07:10:17.911   324  2093 W resolv  : query failed
+12-28 07:10:17.911   324  2093 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.3
+12-28 07:10:17.911   324  2093 W resolv  : Validation failed
+12-28 07:10:17.938  3052  3052 W AccessibilityNodeInfoDumper: Fetch time: 41ms
+12-28 07:10:17.944   504   715 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:17.944   504   715 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-28 07:10:17.945   504   504 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-28 07:10:17.945  3052  3052 D AndroidRuntime: Shutting down VM
+12-28 07:10:18.023   795   828 W Looper  : Drained
+12-28 07:10:18.023   795   828 W Looper  : Slow dispatch took 79ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@b49482e m=0
+12-28 07:10:18.150   504   588 I commit_sys_config_file: [settings-2-0,4]
+12-28 07:10:18.281  2839  3066 I OpenGLRenderer: Davey! duration=940ms; Flags=0, FrameTimelineVsyncId=7840, IntendedVsync=110574408072, Vsync=110574408072, InputEventId=0, HandleInputStart=110574652138, AnimationStart=110574652407, PerformTraversalsStart=11057
+12-28 07:10:18.305  2839  2855 D EGL_emulation: app_time_stats: avg=1675.07ms min=1675.07ms max=1675.07ms count=1
+12-28 07:10:18.536  2839  3066 I OpenGLRenderer: Davey! duration=1676ms; Flags=0, FrameTimelineVsyncId=7868, IntendedVsync=110641074736, Vsync=110641074736, InputEventId=0, HandleInputStart=110641661155, AnimationStart=110641661747, PerformTraversalsStart=1106
+12-28 07:10:18.537   324  2095 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-28 07:10:18.537   324  2095 W resolv  : TLS Handshake failed
+12-28 07:10:18.537   324  2095 W resolv  : query failed
+12-28 07:10:18.537   324  2095 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.5
+12-28 07:10:18.537   324  2095 W resolv  : Validation failed
+12-28 07:10:18.570   504   534 I am_uid_idle: 10104
+12-28 07:10:18.841   504   534 I am_uid_idle: 10100
+12-28 07:10:19.057   504   534 I am_uid_idle: 10062
+12-28 07:10:19.299   504   534 I am_uid_idle: 10095
+12-28 07:10:20.430   504   534 I am_uid_idle: 10108
+12-28 07:10:21.066   504   534 I am_uid_idle: 10134
+12-28 07:10:21.500   504   534 I am_uid_idle: 2000
+12-28 07:10:21.781   504   534 I am_uid_idle: 10059
+12-28 07:10:22.038   504   534 I am_uid_idle: 10066
+12-28 07:10:22.984  3071  3071 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you shoul
+12-28 07:10:22.985  3071  3071 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-28 07:10:22.994   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 07:10:22.994  3071  3072 I Gralloc4: mapper 4.x is not supported
+12-28 07:10:23.161     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-28 07:10:23.521   453   466 D AT      : AT< +CSQ: 2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,29,2147483647,2147483647,2147483647,2147483647,214748
+12-28 07:10:23.522  1003  1014 E CellSignalStrengthLte: convertRssiAsuToDBm: invalid RSSI in ASU=2147483647
+12-28 07:10:23.525   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:10:23.540   504   715 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 3075
+12-28 07:10:23.540   504   715 I am_uid_stopped: 10141
+12-28 07:10:23.540   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:10:23.541   504   715 I ActivityManager: Killing 2839:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 3075
+12-28 07:10:23.542   504   715 I am_kill : [0,2839,kz.qala.dala,0,stop kz.qala.dala due to from pid 3075]
+12-28 07:10:23.542   504   715 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+12-28 07:10:23.547   504   715 D OomAdjuster: Not killing cached processes
+12-28 07:10:23.547   504   715 I ActivityManager: Killing 2871:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i1 (adj 0): isolated not needed
+12-28 07:10:23.547   504   715 I am_kill : [0,2871,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:10:23.547  2871  2871 I cr_ChildProcessService: Destroying ChildProcessService pid=2871
+12-28 07:10:23.553   504  1625 I WindowManager: WIN DEATH: Window{594637e u0 kz.qala.dala/kz.qala.dala.HomeActivity}
+12-28 07:10:23.553   504  1625 W InputManager-JNI: Input channel object '594637e kz.qala.dala/kz.qala.dala.HomeActivity (client)' was disposed without first being removed with the input manager!
+12-28 07:10:23.554   504  2311 I ImeTracker: kz.qala.dala:c8cb2c11: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-28 07:10:23.554   504  2311 I ImeTracker: kz.qala.dala:c8cb2c11: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 07:10:23.556   504   728 D ConnectivityService: releasing NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: kz.qala.dala UnderlyingNetworks: Null] ] (release reque
+12-28 07:10:23.556   504   536 I libprocessgroup: Successfully killed process cgroup uid 99001 pid 2871 in 8ms
+12-28 07:10:23.556   325   325 I Zygote  : Process 2839 exited due to signal 9 (Killed)
+12-28 07:10:23.559   504  2311 I dvm_lock_sample: [system_server,0,binder:504_18,5,WindowState.java,2920,void com.android.server.wm.WindowState$DeathRecipient.binderDied(),-,2934,void com.android.server.wm.WindowState$DeathRecipient.binderDied(),1]
+12-28 07:10:23.559   504  2311 I WindowManager: WIN DEATH: Window{4d31b4d u0 kz.qala.dala/kz.qala.dala.SiteActivity}
+12-28 07:10:23.559   504  2311 W InputManager-JNI: Input channel object '4d31b4d kz.qala.dala/kz.qala.dala.SiteActivity (client)' was disposed without first being removed with the input manager!
+12-28 07:10:23.560   504   525 I input_focus: [Requesting to set focus to null window,reason=UpdateInputWindows]
+12-28 07:10:23.561   504   715 W ActivityTaskManager: Force removing ActivityRecord{a80338 u0 kz.qala.dala/.SiteActivity t9 f}}: app died, no saved state
+12-28 07:10:23.561   504   715 I wm_finish_activity: [0,11010872,9,kz.qala.dala/.SiteActivity,proc died without state saved]
+12-28 07:10:23.561   795   828 V WindowManagerShell: Transition requested: android.os.BinderProxy@3c5efcf TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-28 07:10:23.562   504   715 W ActivityTaskManager: Force removing ActivityRecord{50c29c8 u0 kz.qala.dala/.HomeActivity t9 f}}: app died, no saved state
+12-28 07:10:23.562   504   715 I wm_finish_activity: [0,84683208,9,kz.qala.dala/.HomeActivity,proc died without state saved]
+12-28 07:10:23.562   504   715 I wm_task_removed: [9,9,0,removeChild, last child = ActivityRecord{50c29c8 u0 kz.qala.dala/.HomeActivity t-1 f}} in Task{398ea61 #9 type=standard A=10141:kz.qala.dala}]
+
+=====
+12-28 07:10:48.358   324  3291 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-28 07:10:48.364   324  3295 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 07:10:48.365   324  3293 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 07:10:48.365   324  3294 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 07:10:48.365   324  3292 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 07:10:48.382   324  3294 I resolv  : res_nsend: used send_dg 202 terrno: 0
+12-28 07:10:48.382   324  3294 I resolv  : doQuery: rcode=0, ancount=3, return value=202
+12-28 07:10:48.466   324  3292 I resolv  : res_nsend: used send_dg 258 terrno: 0
+12-28 07:10:48.466   324  3292 I resolv  : doQuery: rcode=0, ancount=4, return value=258
+12-28 07:10:48.473   324  3293 I resolv  : res_nsend: used send_dg 500 terrno: 0
+12-28 07:10:48.473   324  3293 I resolv  : doQuery: rcode=0, ancount=11, return value=500
+12-28 07:10:48.475   324  3295 I resolv  : res_nsend: used send_dg 178 terrno: 0
+12-28 07:10:48.475   324  3295 I resolv  : doQuery: rcode=0, ancount=3, return value=178
+12-28 07:10:48.593  3086  3098 I OpenGLRenderer: Davey! duration=2158ms; Flags=0, FrameTimelineVsyncId=9812, IntendedVsync=140424406878, Vsync=142007740148, InputEventId=0, HandleInputStart=142029316710, AnimationStart=142029317562, PerformTraversalsStart=1420
+12-28 07:10:48.962  3086  3098 I OpenGLRenderer: Davey! duration=918ms; Flags=0, FrameTimelineVsyncId=9827, IntendedVsync=142041073480, Vsync=142557740126, InputEventId=0, HandleInputStart=142574104259, AnimationStart=142574105001, PerformTraversalsStart=14260
+12-28 07:10:49.630  3114  3122 I ocessService0:0: Background concurrent copying GC freed 3050(214KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2034KB/4069KB, paused 37us,4us total 108.212ms
+12-28 07:10:49.692  1506  2938 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-28 07:10:49.772  3299  3299 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:10:49.775  3299  3299 I AndroidRuntime: Using default boot image
+12-28 07:10:49.776  3299  3299 I AndroidRuntime: Leaving lock profiling enabled
+12-28 07:10:49.777  3299  3299 I app_process: Core platform API reporting enabled, enforcing=false
+12-28 07:10:49.778  3299  3299 I app_process: Using CollectorTypeCC GC.
+12-28 07:10:49.825  3299  3299 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libic
+12-28 07:10:49.833  3299  3299 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-28 07:10:49.833  3299  3299 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-28 07:10:49.838  3299  3299 W app_process: Unexpected CPU variant for x86: x86_64.
+12-28 07:10:49.838  3299  3299 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 07:10:49.839  3299  3299 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-28 07:10:49.840  3299  3299 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.
+12-28 07:10:49.854  3299  3299 I auditd  : type=1400 audit(0.0:72): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:10:49.854  3299  3299 W main    : type=1400 audit(0.0:72): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:10:49.860  3299  3299 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-28 07:10:49.858  3299  3299 I auditd  : type=1400 audit(0.0:73): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:10:49.858  3299  3299 W main    : type=1400 audit(0.0:73): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:10:49.865  3299  3299 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-28 07:10:49.865  3299  3299 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-28 07:10:49.866  3299  3299 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 07:10:49.862  3299  3299 I auditd  : type=1400 audit(0.0:74): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:10:49.862  3299  3299 W main    : type=1400 audit(0.0:74): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:10:49.873  3299  3299 D UiAutomationConnection: Created on user UserHandle{0}
+12-28 07:10:49.873  3299  3299 I UiAutomation: Initialized for user 0 on display 0
+12-28 07:10:49.873  3299  3299 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-28 07:10:49.878   504  1992 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-28 07:10:49.878   504  1992 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-28 07:10:49.935   504  1992 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:49.935   504   504 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-28 07:10:49.939  3299  3312 V UiAutomation: Init UiAutomation@d10ffb8[id=20, displayId=0, flags=0]
+12-28 07:10:50.039   504   504 W Looper  : Slow dispatch took 103ms main h=android.os.Handler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@c5471d3 m=0
+12-28 07:10:50.041   504  1992 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:50.137   504   588 I commit_sys_config_file: [settings-2-0,2]
+12-28 07:10:50.379   324   362 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-28 07:10:50.382   504   717 I netstats_mobile_sample: [17487,23976,47,76,33853,13072,86,48,1798441850569]
+12-28 07:10:50.382   504   717 I netstats_wifi_sample: [7263483,265131,5929,2649,7271971,251987,5879,2616,1798441850569]
+12-28 07:10:50.383   324   362 I netd    : bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-28 07:10:50.384   324   362 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.42ms>
+12-28 07:10:50.385   324   362 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.42ms>
+12-28 07:10:50.636  3086  3098 I OpenGLRenderer: Davey! duration=962ms; Flags=0, FrameTimelineVsyncId=9842, IntendedVsync=142607740124, Vsync=143107740104, InputEventId=0, HandleInputStart=143124184875, AnimationStart=143124186037, PerformTraversalsStart=14319
+12-28 07:10:50.654  3086  3102 D EGL_emulation: app_time_stats: avg=799.96ms min=353.24ms max=1685.25ms count=3
+12-28 07:10:50.674  3086  3098 I OpenGLRenderer: Davey! duration=1961ms; Flags=0, FrameTimelineVsyncId=9857, IntendedVsync=143207740100, Vsync=143457740090, InputEventId=0, HandleInputStart=143472967940, AnimationStart=143472968301, PerformTraversalsStart=1434
+12-28 07:10:50.677  3086  3086 I Choreographer: Skipped 97 frames!  The application may be doing too much work on its main thread.
+12-28 07:10:50.828  3086  3086 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@kz.qala.dala>
+12-28 07:10:51.241  3086  3086 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@kz.qala.dala>
+12-28 07:10:51.468  3086  3098 I OpenGLRenderer: Davey! duration=1969ms; Flags=0, FrameTimelineVsyncId=9894, IntendedVsync=143907740072, Vsync=145524406674, InputEventId=0, HandleInputStart=145547848866, AnimationStart=145547849467, PerformTraversalsStart=1455
+12-28 07:10:51.858  1506  2938 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 07:10:51.906  3299  3299 W AccessibilityNodeInfoDumper: Fetch time: 49ms
+12-28 07:10:51.907   504  1992 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:51.907   504  1992 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-28 07:10:51.907   504   504 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-28 07:10:51.910  3299  3299 D AndroidRuntime: Shutting down VM
+12-28 07:10:52.110   504   588 I commit_sys_config_file: [settings-2-0,2]
+12-28 07:10:53.055   795   795 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 07:10:53.521   453   466 D AT      : AT< +CSQ: 2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,25,2147483647,2147483647,2147483647,2147483647,214748
+12-28 07:10:53.521  1003  1014 E CellSignalStrengthLte: convertRssiAsuToDBm: invalid RSSI in ASU=2147483647
+12-28 07:10:53.523   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:10:56.059   795   795 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 07:10:56.805  3320  3320 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you shoul
+12-28 07:10:56.805  3320  3320 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-28 07:10:56.816   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 07:10:56.816  3320  3321 I Gralloc4: mapper 4.x is not supported
+12-28 07:10:56.985     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-28 07:10:57.029   504   534 I am_uid_idle: 10140
+12-28 07:10:57.476   504  1992 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 3324
+12-28 07:10:57.476   504  1992 I am_uid_stopped: 10141
+12-28 07:10:57.476   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:10:57.477   504  1992 I ActivityManager: Killing 3086:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 3324
+12-28 07:10:57.477   504  1992 I am_kill : [0,3086,kz.qala.dala,0,stop kz.qala.dala due to from pid 3324]
+12-28 07:10:57.478   504  1992 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+12-28 07:10:57.478   504  1992 D OomAdjuster: Not killing cached processes
+12-28 07:10:57.478   504  1992 I ActivityManager: Killing 3114:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i2 (adj 0): isolated not needed
+12-28 07:10:57.479   504  1992 I am_kill : [0,3114,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:10:57.479   504  1992 W ActivityTaskManager: Force removing ActivityRecord{8f98357 u0 kz.qala.dala/.SiteActivity t10 f}}: app died, no saved state
+12-28 07:10:57.479   504  1992 I wm_finish_activity: [0,150569815,10,kz.qala.dala/.SiteActivity,proc died without state saved]
+12-28 07:10:57.480   795   828 V WindowManagerShell: Transition requested: android.os.BinderProxy@719d2ee TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+
+=====
+12-28 07:10:48.365   324  3294 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 07:10:48.365   324  3292 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-28 07:10:48.382   324  3294 I resolv  : res_nsend: used send_dg 202 terrno: 0
+12-28 07:10:48.382   324  3294 I resolv  : doQuery: rcode=0, ancount=3, return value=202
+12-28 07:10:48.466   324  3292 I resolv  : res_nsend: used send_dg 258 terrno: 0
+12-28 07:10:48.466   324  3292 I resolv  : doQuery: rcode=0, ancount=4, return value=258
+12-28 07:10:48.473   324  3293 I resolv  : res_nsend: used send_dg 500 terrno: 0
+12-28 07:10:48.473   324  3293 I resolv  : doQuery: rcode=0, ancount=11, return value=500
+12-28 07:10:48.475   324  3295 I resolv  : res_nsend: used send_dg 178 terrno: 0
+12-28 07:10:48.475   324  3295 I resolv  : doQuery: rcode=0, ancount=3, return value=178
+12-28 07:10:48.593  3086  3098 I OpenGLRenderer: Davey! duration=2158ms; Flags=0, FrameTimelineVsyncId=9812, IntendedVsync=140424406878, Vsync=142007740148, InputEventId=0, HandleInputStart=142029316710, AnimationStart=142029317562, PerformTraversalsStart=1420
+12-28 07:10:48.962  3086  3098 I OpenGLRenderer: Davey! duration=918ms; Flags=0, FrameTimelineVsyncId=9827, IntendedVsync=142041073480, Vsync=142557740126, InputEventId=0, HandleInputStart=142574104259, AnimationStart=142574105001, PerformTraversalsStart=14260
+12-28 07:10:49.630  3114  3122 I ocessService0:0: Background concurrent copying GC freed 3050(214KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2034KB/4069KB, paused 37us,4us total 108.212ms
+12-28 07:10:49.692  1506  2938 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-28 07:10:49.772  3299  3299 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:10:49.775  3299  3299 I AndroidRuntime: Using default boot image
+12-28 07:10:49.776  3299  3299 I AndroidRuntime: Leaving lock profiling enabled
+12-28 07:10:49.777  3299  3299 I app_process: Core platform API reporting enabled, enforcing=false
+12-28 07:10:49.778  3299  3299 I app_process: Using CollectorTypeCC GC.
+12-28 07:10:49.825  3299  3299 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libic
+12-28 07:10:49.833  3299  3299 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-28 07:10:49.833  3299  3299 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-28 07:10:49.838  3299  3299 W app_process: Unexpected CPU variant for x86: x86_64.
+12-28 07:10:49.838  3299  3299 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 07:10:49.839  3299  3299 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-28 07:10:49.840  3299  3299 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.
+12-28 07:10:49.854  3299  3299 I auditd  : type=1400 audit(0.0:72): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:10:49.854  3299  3299 W main    : type=1400 audit(0.0:72): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:10:49.860  3299  3299 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-28 07:10:49.858  3299  3299 I auditd  : type=1400 audit(0.0:73): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:10:49.858  3299  3299 W main    : type=1400 audit(0.0:73): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:10:49.865  3299  3299 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-28 07:10:49.865  3299  3299 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-28 07:10:49.866  3299  3299 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 07:10:49.862  3299  3299 I auditd  : type=1400 audit(0.0:74): avc:  denied  { read } for  comm="main" name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissiv
+12-28 07:10:49.862  3299  3299 W main    : type=1400 audit(0.0:74): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-28 07:10:49.873  3299  3299 D UiAutomationConnection: Created on user UserHandle{0}
+12-28 07:10:49.873  3299  3299 I UiAutomation: Initialized for user 0 on display 0
+12-28 07:10:49.873  3299  3299 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-28 07:10:49.878   504  1992 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-28 07:10:49.878   504  1992 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-28 07:10:49.935   504  1992 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:49.935   504   504 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-28 07:10:49.939  3299  3312 V UiAutomation: Init UiAutomation@d10ffb8[id=20, displayId=0, flags=0]
+12-28 07:10:50.039   504   504 W Looper  : Slow dispatch took 103ms main h=android.os.Handler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@c5471d3 m=0
+12-28 07:10:50.041   504  1992 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:50.137   504   588 I commit_sys_config_file: [settings-2-0,2]
+12-28 07:10:50.379   324   362 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-28 07:10:50.382   504   717 I netstats_mobile_sample: [17487,23976,47,76,33853,13072,86,48,1798441850569]
+12-28 07:10:50.382   504   717 I netstats_wifi_sample: [7263483,265131,5929,2649,7271971,251987,5879,2616,1798441850569]
+12-28 07:10:50.383   324   362 I netd    : bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-28 07:10:50.384   324   362 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.42ms>
+12-28 07:10:50.385   324   362 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.42ms>
+12-28 07:10:50.636  3086  3098 I OpenGLRenderer: Davey! duration=962ms; Flags=0, FrameTimelineVsyncId=9842, IntendedVsync=142607740124, Vsync=143107740104, InputEventId=0, HandleInputStart=143124184875, AnimationStart=143124186037, PerformTraversalsStart=14319
+12-28 07:10:50.654  3086  3102 D EGL_emulation: app_time_stats: avg=799.96ms min=353.24ms max=1685.25ms count=3
+12-28 07:10:50.674  3086  3098 I OpenGLRenderer: Davey! duration=1961ms; Flags=0, FrameTimelineVsyncId=9857, IntendedVsync=143207740100, Vsync=143457740090, InputEventId=0, HandleInputStart=143472967940, AnimationStart=143472968301, PerformTraversalsStart=1434
+12-28 07:10:50.677  3086  3086 I Choreographer: Skipped 97 frames!  The application may be doing too much work on its main thread.
+12-28 07:10:50.828  3086  3086 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@kz.qala.dala>
+12-28 07:10:51.241  3086  3086 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@kz.qala.dala>
+12-28 07:10:51.468  3086  3098 I OpenGLRenderer: Davey! duration=1969ms; Flags=0, FrameTimelineVsyncId=9894, IntendedVsync=143907740072, Vsync=145524406674, InputEventId=0, HandleInputStart=145547848866, AnimationStart=145547849467, PerformTraversalsStart=1455
+12-28 07:10:51.858  1506  2938 W MediaProvider: isAppCloneUserPair for user 0: false
+12-28 07:10:51.906  3299  3299 W AccessibilityNodeInfoDumper: Fetch time: 49ms
+12-28 07:10:51.907   504  1992 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:10:51.907   504  1992 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-28 07:10:51.907   504   504 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-28 07:10:51.910  3299  3299 D AndroidRuntime: Shutting down VM
+12-28 07:10:52.110   504   588 I commit_sys_config_file: [settings-2-0,2]
+12-28 07:10:53.055   795   795 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 07:10:53.521   453   466 D AT      : AT< +CSQ: 2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,2147483647,25,2147483647,2147483647,2147483647,2147483647,214748
+12-28 07:10:53.521  1003  1014 E CellSignalStrengthLte: convertRssiAsuToDBm: invalid RSSI in ASU=2147483647
+12-28 07:10:53.523   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:10:56.059   795   795 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-28 07:10:56.805  3320  3320 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you shoul
+12-28 07:10:56.805  3320  3320 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-28 07:10:56.816   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 07:10:56.816  3320  3321 I Gralloc4: mapper 4.x is not supported
+12-28 07:10:56.985     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-28 07:10:57.029   504   534 I am_uid_idle: 10140
+12-28 07:10:57.476   504  1992 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 3324
+12-28 07:10:57.476   504  1992 I am_uid_stopped: 10141
+12-28 07:10:57.476   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:10:57.477   504  1992 I ActivityManager: Killing 3086:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 3324
+12-28 07:10:57.477   504  1992 I am_kill : [0,3086,kz.qala.dala,0,stop kz.qala.dala due to from pid 3324]
+12-28 07:10:57.478   504  1992 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+12-28 07:10:57.478   504  1992 D OomAdjuster: Not killing cached processes
+12-28 07:10:57.478   504  1992 I ActivityManager: Killing 3114:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i2 (adj 0): isolated not needed
+12-28 07:10:57.479   504  1992 I am_kill : [0,3114,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:10:57.479   504  1992 W ActivityTaskManager: Force removing ActivityRecord{8f98357 u0 kz.qala.dala/.SiteActivity t10 f}}: app died, no saved state
+12-28 07:10:57.479   504  1992 I wm_finish_activity: [0,150569815,10,kz.qala.dala/.SiteActivity,proc died without state saved]
+12-28 07:10:57.480   795   828 V WindowManagerShell: Transition requested: android.os.BinderProxy@719d2ee TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-28 07:10:57.481   504  1992 W ActivityTaskManager: Force removing ActivityRecord{562fa79 u0 kz.qala.dala/.HomeActivity t10 f}}: app died, no saved state
+12-28 07:10:57.481   504  1992 I wm_finish_activity: [0,90372729,10,kz.qala.dala/.HomeActivity,proc died without state saved]
+12-28 07:10:57.482   504   533 W UsageStatsService: Unexpected activity event reported! (kz.qala.dala/kz.qala.dala.HomeActivity event : 23 instanceId : 112434207)
+
+=====
+12-28 07:11:35.240  3598  3598 W dex2oat64: Unexpected CPU variant for x86: x86_64.
+12-28 07:11:35.240  3598  3598 W dex2oat64: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 07:11:35.242  3598  3598 W dex2oat64: Mismatch between dex2oat instruction set features to use (ISA: X86_64 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86_64 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,
+12-28 07:11:35.242  3598  3598 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~_xNXE4gosSWEBDs-GJfQrw==/kz.qala.sport-WvivgTQUXXVBhD5lpBbliQ==/base.apk --oat-fd=8 --oat-location=/data/app/~~_xNXE4gosSWEBDs-GJfQrw==/kz.qal
+12-28 07:11:35.242  3598  3598 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~_xNXE4gosSWEBDs-GJfQrw==/kz.qala.sport-WvivgTQUXXVBhD5lpBbliQ== --compiler-filter=verify --compilation-r
+12-28 07:11:35.243  3598  3598 I dex2oat64: Using CollectorTypeCC GC.
+12-28 07:11:35.279  3598  3598 I dex2oat64: dex2oat took 39.160ms (36.717ms cpu) (threads: 2) arena alloc=0B (0B) java alloc=32KB (32768B) native alloc=1105KB (1131920B) free=950KB (972960B)
+12-28 07:11:35.281  3594  3595 I artd    : dex2oat returned code 0
+12-28 07:11:35.282   504   558 I ArtService: Dexopt result: [packageName = kz.qala.sport] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~_xNXE4gosSWEBDs-GJfQrw==/kz.qala.sport-WvivgTQUXXVBhD5lpBbliQ==/base.apk, primaryAbi=true, abi=x86_64, actualCom
+12-28 07:11:35.283   504   558 V BackupManagerService: [UserID:0] restoreAtInstall pkg=kz.qala.sport token=2 restoreSet=0
+12-28 07:11:35.283   504   558 V BackupManagerService: [UserID:0] Finishing install immediately
+12-28 07:11:35.285   504   558 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:11:35.286   504   558 I unknown_sources_enabled: 1
+12-28 07:11:35.286   504   558 D PackageInstallerSession: Marking session 659920755 as applied
+12-28 07:11:35.292   504   523 I commit_sys_config_file: [package-session,168347]
+12-28 07:11:35.293   504   534 D OomAdjuster: Not killing cached processes
+12-28 07:11:35.295   504   566 I commit_sys_config_file: [package-session,168350]
+12-28 07:11:35.295   504   558 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10142; state: DISABLED
+12-28 07:11:35.295   504   558 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10142; state: DISABLED
+12-28 07:11:35.290   504   504 I auditd  : type=1400 audit(0.0:97): avc:  denied  { getopt } for  comm="binder:504_19" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.290   504   504 W binder:504_19: type=1400 audit(0.0:97): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.300   504   570 I commit_sys_config_file: [overlays,174328]
+12-28 07:11:35.302   504   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:11:35.307  1003  1003 D CarrierSvcBindHelper: onPackageAdded: kz.qala.sport
+12-28 07:11:35.307  1003  1003 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 07:11:35.298   504   504 I auditd  : type=1400 audit(0.0:98): avc:  denied  { getopt } for  comm="binder:504_19" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.298   504   504 W binder:504_19: type=1400 audit(0.0:98): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.313   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-28 07:11:35.314   504   766 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10142, mPackageName='kz.qala.sport, mAppProcessToken='null'}
+12-28 07:11:35.316   504   734 E AppOps  : attributionTag VCN not declared in manifest of android
+12-28 07:11:35.317   504   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-28 07:11:35.318   504   534 D ActivityManager: sync unfroze 807 com.android.permissioncontroller for 3
+12-28 07:11:35.302   504   504 I auditd  : type=1400 audit(0.0:99): avc:  denied  { getopt } for  comm="binder:504_19" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.302   504   504 W binder:504_19: type=1400 audit(0.0:99): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.322   504   589 I am_unfreeze: [807,com.android.permissioncontroller,3]
+12-28 07:11:35.325   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-28 07:11:35.325   795   848 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-28 07:11:35.326   504   504 D TransparencyService: Not an update. Skipping...
+12-28 07:11:35.327   504   504 V BackupManagerConstants: getFullBackupIntervalMilliseconds(...) returns 86400000
+12-28 07:11:35.498     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-28 07:11:35.332   504   778 I am_uid_active: 10140
+12-28 07:11:35.341   504  1992 I sysui_multi_action: [757,1243,758,4,806,kz.qala.sport,1241,android.permission.ACCESS_FINE_LOCATION]
+12-28 07:11:35.342   504   504 V BackupManagerConstants: getFullBackupRequiredNetworkType(...) returns 2
+12-28 07:11:35.342   504   504 V BackupManagerConstants: getFullBackupRequireCharging(...) returns true
+12-28 07:11:35.343   504   504 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 1000; state: ENABLED
+12-28 07:11:35.343   504   504 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 1000; state: ENABLED
+12-28 07:11:35.343   504   504 I notification_cancel_all: [1000,504,kz.qala.sport,0,0,0,5,NULL]
+12-28 07:11:35.347   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-28 07:11:35.347   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-28 07:11:35.348   504   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-28 07:11:35.349   504   590 I RoleService: Granting default roles...
+12-28 07:11:35.350   504   533 W PackageManager: Failed registering loading progress callback. Package is fully loaded.
+12-28 07:11:35.350   504  1054 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.350   807   807 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: kz.qala.sport, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-28 07:11:35.353   807  3607 I PermissionControllerServiceImpl: Updating user sensitive for uid 10142
+12-28 07:11:35.354   807  2475 I PermissionControllerServiceImpl: Updating user sensitive for uid 10142
+12-28 07:11:35.354   795   848 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-28 07:11:35.355   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.355   795   848 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-28 07:11:35.356   795   848 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-28 07:11:35.357   795   848 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-28 07:11:35.357   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.359   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.361  1003  1258 D ImsResolver: maybeAddedImsService, packageName: kz.qala.sport
+12-28 07:11:35.370   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.370   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.371   504  2555 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.371  1003  1003 D CarrierSvcBindHelper: onPackageModified: kz.qala.sport
+12-28 07:11:35.371  1003  1003 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 07:11:35.372   504  2311 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.373   504  2311 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.377  1003  1258 D ImsResolver: maybeAddedImsService, packageName: kz.qala.sport
+12-28 07:11:35.380   504  2311 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.380   795   848 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-28 07:11:35.380   504  1992 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 3614
+12-28 07:11:35.381   504  2311 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.381   504  1992 I am_uid_stopped: 10141
+12-28 07:11:35.381   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:11:35.382   504  1992 I ActivityManager: Killing 3334:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 3614
+12-28 07:11:35.382   504  1992 I am_kill : [0,3334,kz.qala.dala,0,stop kz.qala.dala due to from pid 3614]
+12-28 07:11:35.391   504   533 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-28 07:11:35.391   795   848 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-28 07:11:35.392   795   848 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-28 07:11:35.392   504  1992 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+12-28 07:11:35.393   795   848 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-28 07:11:35.393   795   848 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-28 07:11:35.394   795   848 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-28 07:11:35.399   504  1992 I ActivityManager: Killing 3367:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i3 (adj 0): isolated not needed
+12-28 07:11:35.399   504  1992 I am_kill : [0,3367,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:11:35.400   504   536 I libprocessgroup: Successfully killed process cgroup uid 99003 pid 3367 in 0ms
+12-28 07:11:35.400   504  1992 W ActivityTaskManager: Force removing ActivityRecord{fd66879 u0 kz.qala.dala/.SiteActivity t11 f}}: app died, no saved state
+12-28 07:11:35.400   504  1992 I wm_finish_activity: [0,265709689,11,kz.qala.dala/.SiteActivity,proc died without state saved]
+12-28 07:11:35.401   795   828 V WindowManagerShell: Transition requested: android.os.BinderProxy@8696cec TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+
+=====
+12-28 07:11:35.242  3598  3598 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~_xNXE4gosSWEBDs-GJfQrw==/kz.qala.sport-WvivgTQUXXVBhD5lpBbliQ== --compiler-filter=verify --compilation-r
+12-28 07:11:35.243  3598  3598 I dex2oat64: Using CollectorTypeCC GC.
+12-28 07:11:35.279  3598  3598 I dex2oat64: dex2oat took 39.160ms (36.717ms cpu) (threads: 2) arena alloc=0B (0B) java alloc=32KB (32768B) native alloc=1105KB (1131920B) free=950KB (972960B)
+12-28 07:11:35.281  3594  3595 I artd    : dex2oat returned code 0
+12-28 07:11:35.282   504   558 I ArtService: Dexopt result: [packageName = kz.qala.sport] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~_xNXE4gosSWEBDs-GJfQrw==/kz.qala.sport-WvivgTQUXXVBhD5lpBbliQ==/base.apk, primaryAbi=true, abi=x86_64, actualCom
+12-28 07:11:35.283   504   558 V BackupManagerService: [UserID:0] restoreAtInstall pkg=kz.qala.sport token=2 restoreSet=0
+12-28 07:11:35.283   504   558 V BackupManagerService: [UserID:0] Finishing install immediately
+12-28 07:11:35.285   504   558 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:11:35.286   504   558 I unknown_sources_enabled: 1
+12-28 07:11:35.286   504   558 D PackageInstallerSession: Marking session 659920755 as applied
+12-28 07:11:35.292   504   523 I commit_sys_config_file: [package-session,168347]
+12-28 07:11:35.293   504   534 D OomAdjuster: Not killing cached processes
+12-28 07:11:35.295   504   566 I commit_sys_config_file: [package-session,168350]
+12-28 07:11:35.295   504   558 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10142; state: DISABLED
+12-28 07:11:35.295   504   558 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10142; state: DISABLED
+12-28 07:11:35.290   504   504 I auditd  : type=1400 audit(0.0:97): avc:  denied  { getopt } for  comm="binder:504_19" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.290   504   504 W binder:504_19: type=1400 audit(0.0:97): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.300   504   570 I commit_sys_config_file: [overlays,174328]
+12-28 07:11:35.302   504   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:11:35.307  1003  1003 D CarrierSvcBindHelper: onPackageAdded: kz.qala.sport
+12-28 07:11:35.307  1003  1003 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 07:11:35.298   504   504 I auditd  : type=1400 audit(0.0:98): avc:  denied  { getopt } for  comm="binder:504_19" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.298   504   504 W binder:504_19: type=1400 audit(0.0:98): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.313   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-28 07:11:35.314   504   766 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10142, mPackageName='kz.qala.sport, mAppProcessToken='null'}
+12-28 07:11:35.316   504   734 E AppOps  : attributionTag VCN not declared in manifest of android
+12-28 07:11:35.317   504   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-28 07:11:35.318   504   534 D ActivityManager: sync unfroze 807 com.android.permissioncontroller for 3
+12-28 07:11:35.302   504   504 I auditd  : type=1400 audit(0.0:99): avc:  denied  { getopt } for  comm="binder:504_19" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.302   504   504 W binder:504_19: type=1400 audit(0.0:99): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:35.322   504   589 I am_unfreeze: [807,com.android.permissioncontroller,3]
+12-28 07:11:35.325   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-28 07:11:35.325   795   848 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-28 07:11:35.326   504   504 D TransparencyService: Not an update. Skipping...
+12-28 07:11:35.327   504   504 V BackupManagerConstants: getFullBackupIntervalMilliseconds(...) returns 86400000
+12-28 07:11:35.498     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-28 07:11:35.332   504   778 I am_uid_active: 10140
+12-28 07:11:35.341   504  1992 I sysui_multi_action: [757,1243,758,4,806,kz.qala.sport,1241,android.permission.ACCESS_FINE_LOCATION]
+12-28 07:11:35.342   504   504 V BackupManagerConstants: getFullBackupRequiredNetworkType(...) returns 2
+12-28 07:11:35.342   504   504 V BackupManagerConstants: getFullBackupRequireCharging(...) returns true
+12-28 07:11:35.343   504   504 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 1000; state: ENABLED
+12-28 07:11:35.343   504   504 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 1000; state: ENABLED
+12-28 07:11:35.343   504   504 I notification_cancel_all: [1000,504,kz.qala.sport,0,0,0,5,NULL]
+12-28 07:11:35.347   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-28 07:11:35.347   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-28 07:11:35.348   504   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-28 07:11:35.349   504   590 I RoleService: Granting default roles...
+12-28 07:11:35.350   504   533 W PackageManager: Failed registering loading progress callback. Package is fully loaded.
+12-28 07:11:35.350   504  1054 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.350   807   807 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: kz.qala.sport, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-28 07:11:35.353   807  3607 I PermissionControllerServiceImpl: Updating user sensitive for uid 10142
+12-28 07:11:35.354   807  2475 I PermissionControllerServiceImpl: Updating user sensitive for uid 10142
+12-28 07:11:35.354   795   848 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-28 07:11:35.355   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.355   795   848 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-28 07:11:35.356   795   848 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-28 07:11:35.357   795   848 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-28 07:11:35.357   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.359   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.361  1003  1258 D ImsResolver: maybeAddedImsService, packageName: kz.qala.sport
+12-28 07:11:35.370   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.370   504  1992 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.371   504  2555 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.371  1003  1003 D CarrierSvcBindHelper: onPackageModified: kz.qala.sport
+12-28 07:11:35.371  1003  1003 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 07:11:35.372   504  2311 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.373   504  2311 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.377  1003  1258 D ImsResolver: maybeAddedImsService, packageName: kz.qala.sport
+12-28 07:11:35.380   504  2311 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.380   795   848 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-28 07:11:35.380   504  1992 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 3614
+12-28 07:11:35.381   504  2311 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-28 07:11:35.381   504  1992 I am_uid_stopped: 10141
+12-28 07:11:35.381   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:11:35.382   504  1992 I ActivityManager: Killing 3334:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 3614
+12-28 07:11:35.382   504  1992 I am_kill : [0,3334,kz.qala.dala,0,stop kz.qala.dala due to from pid 3614]
+12-28 07:11:35.391   504   533 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-28 07:11:35.391   795   848 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-28 07:11:35.392   795   848 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-28 07:11:35.392   504  1992 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+12-28 07:11:35.393   795   848 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-28 07:11:35.393   795   848 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-28 07:11:35.394   795   848 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-28 07:11:35.399   504  1992 I ActivityManager: Killing 3367:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i3 (adj 0): isolated not needed
+12-28 07:11:35.399   504  1992 I am_kill : [0,3367,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:11:35.400   504   536 I libprocessgroup: Successfully killed process cgroup uid 99003 pid 3367 in 0ms
+12-28 07:11:35.400   504  1992 W ActivityTaskManager: Force removing ActivityRecord{fd66879 u0 kz.qala.dala/.SiteActivity t11 f}}: app died, no saved state
+12-28 07:11:35.400   504  1992 I wm_finish_activity: [0,265709689,11,kz.qala.dala/.SiteActivity,proc died without state saved]
+12-28 07:11:35.401   795   828 V WindowManagerShell: Transition requested: android.os.BinderProxy@8696cec TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-28 07:11:35.406   795   848 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-28 07:11:35.411   504  1992 W ActivityTaskManager: Force removing ActivityRecord{e31eae9 u0 kz.qala.dala/.HomeActivity t11 f}}: app died, no saved state
+12-28 07:11:35.411   504  1992 I wm_finish_activity: [0,238152425,11,kz.qala.dala/.HomeActivity,proc died without state saved]
+12-28 07:11:35.412   504  1992 I wm_resume_activity: [0,139373772,7,com.android.launcher3/.uioverrides.QuickstepLauncher]
+
+=====
+12-28 07:11:55.586   504   504 I auditd  : type=1400 audit(0.0:112): avc:  denied  { getopt } for  comm="binder:504_1A" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:55.586   504   504 W binder:504_1A: type=1400 audit(0.0:112): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:55.594   504   523 I commit_sys_config_file: [package-session,188649]
+12-28 07:11:55.595   504   566 I commit_sys_config_file: [package-session,188650]
+12-28 07:11:55.602   504   607 W RuleEvaluation: Integrity rule files are not available.
+12-28 07:11:55.602   504   558 I PackageManager: Integrity check passed for file:///data/app/vmdl186148393.tmp
+12-28 07:11:55.603   504   523 I commit_sys_config_file: [package-session,188659]
+12-28 07:11:55.635   504   558 I commit_sys_config_file: [package,14]
+12-28 07:11:55.636   504   558 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-28 07:11:55.636   504   558 D PackageManager: Clear ephemeral installer activity
+12-28 07:11:55.650   504   555 I commit_sys_config_file: [package-user-0,15]
+12-28 07:11:55.815     0     0 I servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+12-28 07:11:55.827     0     0 I init    : starting service 'artd'...
+12-28 07:11:55.847     0     0 I init    : ... started service 'artd' has pid 3871
+12-28 07:11:55.849     0     0 I init    : Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 132 (/system/bin/servicemanager)
+12-28 07:11:55.695  3871  3871 I artd    : Starting artd
+12-28 07:11:55.696  3871  3871 I AidlLazyServiceRegistrar: Registering service artd
+12-28 07:11:55.869     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-28 07:11:55.872     0     0 I servicemanager: Notifying artd they do (previously: don't) have clients when service is guaranteed to be in use
+12-28 07:11:55.703  3871  3871 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification artd has clients: 1
+12-28 07:11:55.704  3871  3871 I artd    : Merge skipped because there are no existing profiles
+12-28 07:11:55.718  3871  3871 W ziparchive: Unable to open '/data/app/~~EYY87jf5-s7pIvcLhGSBXg==/kz.qala.app-SAArtgPHsmYlkUrpjq2HGg==/base.dm': No such file or directory
+12-28 07:11:55.719  3871  3871 W ziparchive: Unable to open '/data/app/~~EYY87jf5-s7pIvcLhGSBXg==/kz.qala.app-SAArtgPHsmYlkUrpjq2HGg==/base.dm': No such file or directory
+12-28 07:11:55.728  3871  3873 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-loca
+12-28 07:11:55.728  3871  3873 I artd    : Opened FDs: 7:/data/app/~~EYY87jf5-s7pIvcLhGSBXg==/kz.qala.app-SAArtgPHsmYlkUrpjq2HGg==/base.apk 8:/data/app/~~EYY87jf5-s7pIvcLhGSBXg==/kz.qala.app-SAArtgPHsmYlkUrpjq2HGg==/oat/x86_64/base.odex.Abhw6C.tmp 9:/data/app/
+12-28 07:11:55.779  3875  3875 W dex2oat64: Unexpected CPU variant for x86: x86_64.
+12-28 07:11:55.779  3875  3875 W dex2oat64: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 07:11:55.783  3875  3875 W dex2oat64: Mismatch between dex2oat instruction set features to use (ISA: X86_64 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86_64 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,
+12-28 07:11:55.783  3875  3875 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~EYY87jf5-s7pIvcLhGSBXg==/kz.qala.app-SAArtgPHsmYlkUrpjq2HGg==/base.apk --oat-fd=8 --oat-location=/data/app/~~EYY87jf5-s7pIvcLhGSBXg==/kz.qala.
+12-28 07:11:55.784  3875  3875 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~EYY87jf5-s7pIvcLhGSBXg==/kz.qala.app-SAArtgPHsmYlkUrpjq2HGg== --compiler-filter=verify --compilation-rea
+12-28 07:11:55.788  3875  3875 I dex2oat64: Using CollectorTypeCC GC.
+12-28 07:11:55.840  3875  3875 I dex2oat64: dex2oat took 62.123ms (49.688ms cpu) (threads: 2) arena alloc=0B (0B) java alloc=32KB (32768B) native alloc=972KB (996288B) free=950KB (973424B)
+12-28 07:11:55.844  3871  3873 I artd    : dex2oat returned code 0
+12-28 07:11:55.844   504   558 I ArtService: Dexopt result: [packageName = kz.qala.app] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~EYY87jf5-s7pIvcLhGSBXg==/kz.qala.app-SAArtgPHsmYlkUrpjq2HGg==/base.apk, primaryAbi=true, abi=x86_64, actualCompile
+12-28 07:11:55.846   504   558 V BackupManagerService: [UserID:0] restoreAtInstall pkg=kz.qala.app token=3 restoreSet=0
+12-28 07:11:55.846   504   558 V BackupManagerService: [UserID:0] Finishing install immediately
+12-28 07:11:55.852   504   558 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:11:55.853   504   558 I unknown_sources_enabled: 1
+12-28 07:11:55.858   504   558 D PackageInstallerSession: Marking session 186148393 as applied
+12-28 07:11:55.861   504   523 I commit_sys_config_file: [package-session,188916]
+12-28 07:11:55.858   504   504 I auditd  : type=1400 audit(0.0:113): avc:  denied  { getopt } for  comm="binder:504_1A" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:55.858   504   504 W binder:504_1A: type=1400 audit(0.0:113): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:55.869   504   558 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10143; state: DISABLED
+12-28 07:11:55.870   504   558 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10143; state: DISABLED
+12-28 07:11:55.862   504   504 I auditd  : type=1400 audit(0.0:114): avc:  denied  { getopt } for  comm="binder:504_1A" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:55.862   504   504 W binder:504_1A: type=1400 audit(0.0:114): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:55.881   504   590 I RoleService: Granting default roles...
+12-28 07:11:55.881   504   570 I commit_sys_config_file: [overlays,194909]
+12-28 07:11:55.866   504   504 I auditd  : type=1400 audit(0.0:115): avc:  denied  { getopt } for  comm="binder:504_1A" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:55.866   504   504 W binder:504_1A: type=1400 audit(0.0:115): avc:  denied  { getopt } for  scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-28 07:11:55.883   504   566 I commit_sys_config_file: [package-session,188938]
+12-28 07:11:55.889  1003  1003 D CarrierSvcBindHelper: onPackageAdded: kz.qala.app
+12-28 07:11:55.889  1003  1003 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 07:11:55.889   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-28 07:11:55.890   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-28 07:11:55.891   504   534 D OomAdjuster: Not killing cached processes
+12-28 07:11:55.895   504   766 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10143, mPackageName='kz.qala.app, mAppProcessToken='null'}
+12-28 07:11:55.898   504   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-28 07:11:55.899   504   504 I notification_cancel_all: [1000,504,kz.qala.app,0,0,0,5,NULL]
+12-28 07:11:55.899   504   504 D TransparencyService: Not an update. Skipping...
+12-28 07:11:55.900   504   504 V BackupManagerConstants: getFullBackupIntervalMilliseconds(...) returns 86400000
+12-28 07:11:55.900   504   504 V BackupManagerConstants: getFullBackupRequiredNetworkType(...) returns 2
+12-28 07:11:55.900   504   504 V BackupManagerConstants: getFullBackupRequireCharging(...) returns true
+12-28 07:11:55.901   504   734 E AppOps  : attributionTag VCN not declared in manifest of android
+12-28 07:11:55.910   504   787 I service_manager_slow: [15,user]
+12-28 07:11:55.911   795   848 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-28 07:11:55.915  1003  1258 D ImsResolver: maybeAddedImsService, packageName: kz.qala.app
+12-28 07:11:55.920   807  2819 I PermissionControllerServiceImpl: Updating user sensitive for uid 10143
+12-28 07:11:55.929   807   807 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: kz.qala.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-28 07:11:55.930   504  3079 I sysui_multi_action: [757,1243,758,4,806,kz.qala.app,1241,android.permission.ACCESS_FINE_LOCATION]
+12-28 07:11:55.932   795   848 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-28 07:11:55.934  1003  1003 D CarrierSvcBindHelper: onPackageModified: kz.qala.app
+12-28 07:11:55.935  1003  1003 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 07:11:55.938   795   848 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-28 07:11:55.939   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-28 07:11:55.939   978   978 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-28 07:11:55.946   807  2819 I PermissionControllerServiceImpl: Updating user sensitive for uid 10143
+12-28 07:11:55.949   504   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-28 07:11:55.967   504   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-28 07:11:55.977  1003  1258 D ImsResolver: maybeAddedImsService, packageName: kz.qala.app
+12-28 07:11:55.977   795   848 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-28 07:11:55.989   795   848 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-28 07:11:55.991   504  2555 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 3888
+12-28 07:11:55.992   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:11:55.993   504  2555 I am_uid_stopped: 10141
+12-28 07:11:55.993   504  2555 I ActivityManager: Killing 3624:kz.qala.dala/u0a141 (adj 700): stop kz.qala.dala due to from pid 3888
+12-28 07:11:55.993   504  2555 I am_kill : [0,3624,kz.qala.dala,700,stop kz.qala.dala due to from pid 3888]
+12-28 07:11:56.003   504  2555 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10142; state: ENABLED
+12-28 07:11:56.003   504  2555 I ActivityManager: Killing 3648:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i4 (adj 0): isolated not needed
+12-28 07:11:56.003   504  2555 I am_kill : [0,3648,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:11:56.004   504  2555 W ActivityTaskManager: Force removing ActivityRecord{9c101b u0 kz.qala.dala/.HomeActivity t12 f}}: app died, no saved state
+12-28 07:11:56.004   504  2555 I wm_finish_activity: [0,10227739,12,kz.qala.dala/.HomeActivity,proc died without state saved]
+12-28 07:11:56.005   504  2555 W InputManager-JNI: Input channel object '6e04476 kz.qala.dala/kz.qala.dala.HomeActivity (client)' was disposed without first being removed with the input manager!
+
+=====
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: Ignoring call from non primary Mode Manager ConcreteClientModeManager{id=21737 iface=wlan0 role=ROLE_CLIENT_SCAN_ONLY}
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: java.lang.Throwable
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at com.android.server.wifi.WifiConnectivityManager.handleConnectionStateChanged(WifiConnectivityManager.java:2955)
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at com.android.server.wifi.ClientModeImpl$DisconnectedState.exitImpl(ClientModeImpl.java:7342)
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at com.android.server.wifi.RunnerState.exit(RunnerState.java:88)
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler.invokeExitMethods(StateMachine.java:1022)
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler.performTransitions(StateMachine.java:878)
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler.handleMessage(StateMachine.java:820)
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at android.os.Looper.loop(Looper.java:294)
+12-28 07:12:18.308   504   721 W WifiConnectivityManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-28 07:12:18.308   504   721 E SupplicantStaIfaceHalAidlImpl: Can't call listNetworks, ISupplicantStaIface is null for iface=wlan0
+12-28 07:12:18.308   504   721 E SupplicantStaIfaceHalAidlImpl: removeAllNetworks failed, got null networks
+12-28 07:12:18.308   504   721 E WifiClientModeImpl[21943:wlan0]: Failed to remove networks on exiting connect mode
+12-28 07:12:18.309  1003  1003 D DNC-0   : onAddNetworkRequest: added [NetworkRequest [ REQUEST id=35, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], mPriority=20,
+12-28 07:12:18.310   504  3079 I Telecom : : isInEmergencyCall: false: TSI.iIEC@AJU🔒
+12-28 07:12:18.310   504   721 E SupplicantStaIfaceHalAidlImpl: Can't call setPowerSave, ISupplicantStaIface is null for iface=wlan0
+12-28 07:12:18.310   504   721 E SupplicantStaIfaceHalAidlImpl: Can't call setBtCoexistenceMode, ISupplicantStaIface is null for iface=wlan0
+12-28 07:12:18.310   504   721 D WifiDiags: stopLogging() iface list is {} after removing wlan0
+12-28 07:12:18.310  1003  1003 D DNC-0   : Data evaluation: evaluation reason:NEW_REQUEST, Data disallowed reasons: DATA_DISABLED, candidate profile=null, time=07:12:18.309, network type=HSPA, reg state=HOME, [NetworkRequest [ REQUEST id=35, [ Capabilities: IN
+12-28 07:12:18.310  1003  1003 D DNC-0   : onAddNetworkRequest: added [NetworkRequest [ REQUEST id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10094 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], mPriority=20
+12-28 07:12:18.310   504  3079 I Telecom : : isInEmergencyCall: false: TSI.iIEC@AJY🔒
+12-28 07:12:18.311  1003  1003 D DNC-0   : Data evaluation: evaluation reason:NEW_REQUEST, Data disallowed reasons: DATA_DISABLED, candidate profile=null, time=07:12:18.310, network type=HSPA, reg state=HOME, [NetworkRequest [ REQUEST id=38, [ Capabilities: IN
+12-28 07:12:18.311  1003  1003 D DNC-0   : onAddNetworkRequest: added [NetworkRequest [ REQUEST id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10133 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], mPriority=20
+12-28 07:12:18.311   504  3079 I Telecom : : isInEmergencyCall: false: TSI.iIEC@AJc🔒
+12-28 07:12:18.314   504   721 E WifiChipAidlImpl: stopLoggingToDebugRingBuffer failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-28 07:12:18.314   504   721 W WifiDiags: Fail to reset log handler
+12-28 07:12:18.315  1003  1003 D DNC-0   : Data evaluation: evaluation reason:NEW_REQUEST, Data disallowed reasons: DATA_DISABLED, candidate profile=null, time=07:12:18.311, network type=HSPA, reg state=HOME, [NetworkRequest [ REQUEST id=40, [ Capabilities: IN
+12-28 07:12:18.315  1003  1003 D DNC-0   : onAddNetworkRequest: added [NetworkRequest [ REQUEST id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], mPriority=20
+12-28 07:12:18.315   504  3079 I Telecom : : isInEmergencyCall: false: TSI.iIEC@AJg🔒
+12-28 07:12:18.315  1003  1003 D DNC-0   : Data evaluation: evaluation reason:NEW_REQUEST, Data disallowed reasons: DATA_DISABLED, candidate profile=null, time=07:12:18.315, network type=HSPA, reg state=HOME, [NetworkRequest [ REQUEST id=47, [ Capabilities: IN
+12-28 07:12:18.315  1003  1003 D DNC-0   : onAddNetworkRequest: added [NetworkRequest [ REQUEST id=49, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10134 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], mPriority=20
+12-28 07:12:18.315   504  3079 I Telecom : : isInEmergencyCall: false: TSI.iIEC@AJk🔒
+12-28 07:12:18.318   935  1095 D DhcpClient: DHCP Packet Handler stopped
+12-28 07:12:18.319   935  1095 D DhcpClient: onQuitting
+12-28 07:12:18.319   324   362 I netd    : interfaceSetCfg(InterfaceConfigurationParcel{ifName: wlan0, hwAddr: , ipv4Addr: 0.0.0.0, prefixLength: 0, flags: []}) <0.09ms>
+12-28 07:12:18.320   324   352 I Netd    : Destroyed 6 sockets on 10.0.2.16 in 399us
+12-28 07:12:18.322   324   362 I netd    : interfaceSetEnableIPv6(wlan0, false) <0.29ms>
+12-28 07:12:18.324   324   362 I netd    : interfaceClearAddrs(wlan0) <0.05ms>
+12-28 07:12:18.328   504  3079 D WifiMemoryStoreImpl: Set cluster Ga42d147913fc02f8 for Wcaec69f496993969: SUCCESS
+12-28 07:12:18.331   324  4165 I resolv  : GetAddrInfoHandler::run: {0 0 0 983040 10143 0}
+12-28 07:12:18.332   324   362 I netd    : interfaceGetCfg(wlan0) -> {InterfaceConfigurationParcel{ifName: wlan0, hwAddr: 02:15:b2:00:00:00, ipv4Addr: 0.0.0.0, prefixLength: 0, flags: [up, broadcast, multicast]}} <0.05ms>
+12-28 07:12:18.333   504   721 D WifiNetworkAgent: NetworkAgent: NetworkAgent channel lost
+12-28 07:12:18.334   324   362 I netd    : interfaceGetCfg(wlan0) -> {InterfaceConfigurationParcel{ifName: wlan0, hwAddr: 02:15:b2:00:00:00, ipv4Addr: 0.0.0.0, prefixLength: 0, flags: [up, broadcast, multicast]}} <0.10ms>
+12-28 07:12:18.335   504  3079 D WifiMemoryStoreImpl: Set cluster Ga42d147913fc02f8 for Wa42d147913fc02f8: SUCCESS
+12-28 07:12:18.343  1003  1012 W System  : A resource failed to call AbstractCursor.close. 
+12-28 07:12:18.343  1003  1012 W System  : A resource failed to call AbstractCursor.close. 
+12-28 07:12:18.343  1003  1012 W System  : A resource failed to call AbstractCursor.close. 
+12-28 07:12:18.354   324  4166 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 07:12:18.354   324  4166 I resolv  : doQuery: rcode=0, ancount=0, return value=-3
+12-28 07:12:18.363   504   588 I commit_sys_config_file: [settings-0-0,1]
+12-28 07:12:18.371  1003  1003 D DNC-0   : Data evaluation: evaluation reason:NEW_REQUEST, Data disallowed reasons: DATA_DISABLED, candidate profile=null, time=07:12:18.315, network type=HSPA, reg state=HOME, [NetworkRequest [ REQUEST id=49, [ Capabilities: IN
+12-28 07:12:18.371  1003  1003 D DNC-0   : onAddNetworkRequest: added [NetworkRequest [ REQUEST id=53, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10059 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], mPriority=20
+12-28 07:12:18.385   504  3079 I Telecom : : isInEmergencyCall: false: TSI.iIEC@AJo🔒
+12-28 07:12:18.385  1003  1003 D DNC-0   : Data evaluation: evaluation reason:NEW_REQUEST, Data disallowed reasons: DATA_DISABLED, candidate profile=null, time=07:12:18.371, network type=HSPA, reg state=HOME, [NetworkRequest [ REQUEST id=53, [ Capabilities: IN
+12-28 07:12:18.385  1003  1003 D DNC-0   : onAddNetworkRequest: added [NetworkRequest [ REQUEST id=69, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10142 RequestorUid: 10142 RequestorPkg: kz.qala.sport UnderlyingNetworks: Null] ], mPrio
+12-28 07:12:18.390   504  3079 I Telecom : : isInEmergencyCall: false: TSI.iIEC@AJs🔒
+12-28 07:12:18.391  1003  1003 D DNC-0   : Data evaluation: evaluation reason:NEW_REQUEST, Data disallowed reasons: DATA_DISABLED, candidate profile=null, time=07:12:18.385, network type=HSPA, reg state=HOME, [NetworkRequest [ REQUEST id=69, [ Capabilities: IN
+12-28 07:12:18.391  1003  1003 D DNC-0   : onAddNetworkRequest: added [NetworkRequest [ REQUEST id=72, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: kz.qala.dala UnderlyingNetworks: Null] ], mPrior
+12-28 07:12:18.392   795   856 D EGL_emulation: app_time_stats: avg=1131.23ms min=1.80ms max=3074.47ms count=3
+12-28 07:12:18.393   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:12:18.393   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:12:18.393   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:12:18.395   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:12:18.395   324  4167 I resolv  : GetAddrInfoHandler::run: {0 0 0 983040 10143 0}
+12-28 07:12:18.400   324  4168 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 07:12:18.400   324  4168 I resolv  : doQuery: rcode=0, ancount=0, return value=-3
+12-28 07:12:18.401   504  3079 I Telecom : : isInEmergencyCall: false: TSI.iIEC@AJw🔒
+12-28 07:12:18.402  1003  1003 D DNC-0   : Data evaluation: evaluation reason:NEW_REQUEST, Data disallowed reasons: DATA_DISABLED, candidate profile=null, time=07:12:18.391, network type=HSPA, reg state=HOME, [NetworkRequest [ REQUEST id=72, [ Capabilities: IN
+12-28 07:12:18.404  1003  1003 D DNC-0   : onAddNetworkRequest: added [NetworkRequest [ REQUEST id=75, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10143 RequestorUid: 10143 RequestorPkg: kz.qala.app UnderlyingNetworks: Null] ], mPriori
+12-28 07:12:18.427   504  3079 I Telecom : : isInEmergencyCall: false: TSI.iIEC@AJ0🔒
+12-28 07:12:18.428  1003  1003 D DNC-0   : Data evaluation: evaluation reason:NEW_REQUEST, Data disallowed reasons: DATA_DISABLED, candidate profile=null, time=07:12:18.404, network type=HSPA, reg state=HOME, [NetworkRequest [ REQUEST id=75, [ Capabilities: IN
+12-28 07:12:18.428   324  4169 I resolv  : GetAddrInfoHandler::run: {0 0 0 983040 10143 0}
+12-28 07:12:18.428   324  4170 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-28 07:12:18.428   324  4170 I resolv  : doQuery: rcode=0, ancount=0, return value=-3
+12-28 07:12:18.436   795   795 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 07:12:18.477   504   504 I sysui_multi_action: [757,1501,758,1,793,201,794,0,795,201,796,43,797,com.android.wifi,806,android,857,NETWORK_STATUS,858,2,947,0,1500,0,1688,1]
+12-28 07:12:18.477   504   504 I sysui_multi_action: [757,804,799,note_interruptive,801,0,802,1]
+12-28 07:12:18.478   504   504 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-28 07:12:18.604   795   848 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-28 07:12:18.620   795   848 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-28 07:12:19.114   795   828 W Looper  : Drained
+12-28 07:12:21.205   504  3079 I ActivityManager: Force stopping kz.qala.dala appid=10141 user=0: from pid 4174
+12-28 07:12:21.206   504  3079 I am_uid_stopped: 10141
+12-28 07:12:21.206   504   522 D DisplayManagerService: Drop pending events for gone uid 10141
+12-28 07:12:21.206   504  3079 I ActivityManager: Killing 3901:kz.qala.dala/u0a141 (adj 700): stop kz.qala.dala due to from pid 4174
+12-28 07:12:21.206   504  3079 I am_kill : [0,3901,kz.qala.dala,700,stop kz.qala.dala due to from pid 4174]
+12-28 07:12:21.206   504  3079 I ActivityManager: Killing 3926:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i6 (adj 0): isolated not needed
+12-28 07:12:21.206   504  3079 I am_kill : [0,3926,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:12:21.207   504  3079 W ActivityTaskManager: Force removing ActivityRecord{21c4f87 u0 kz.qala.dala/.HomeActivity t14 f}}: app died, no saved state
+12-28 07:12:21.207   504  3079 I wm_finish_activity: [0,35409799,14,kz.qala.dala/.HomeActivity,proc died without state saved]
+12-28 07:12:21.207   504   533 W UsageStatsService: Unexpected activity event reported! (kz.qala.dala/kz.qala.dala.HomeActivity event : 23 instanceId : 180218589)
+
+===== kill
+12-28 07:08:48.569   910   910 I service_manager_slow: [31,webviewupdate]
+12-28 07:08:48.610   504   932 I am_proc_died: [0,910,WebViewLoader-x86_64,-700,0]
+12-28 07:09:00.413   504   558 I ActivityManager: Killing 2154:com.android.intentresolver/u0a61 (adj 0): change com.android.intentresolver
+12-28 07:09:00.413   504   558 I am_kill : [0,2154,com.android.intentresolver,0,change com.android.intentresolver]
+12-28 07:09:00.663   504   558 I ActivityManager: Killing 2227:com.android.nfc/1027 (adj 905): change com.android.nfc
+12-28 07:09:00.663   504   558 I am_kill : [0,2227,com.android.nfc,905,change com.android.nfc]
+12-28 07:09:00.691   504  2283 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
+12-28 07:09:00.691   504  2283 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-28 07:09:47.708   504   932 I ActivityManager: Killing 2104:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 2829
+12-28 07:09:47.709   504   932 I am_kill : [0,2104,kz.qala.dala,0,stop kz.qala.dala due to from pid 2829]
+12-28 07:09:47.717   504   932 I ActivityManager: Killing 2214:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i0 (adj 0): isolated not needed
+12-28 07:09:47.717   504   932 I am_kill : [0,2214,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:09:47.790   504  1054 I am_proc_died: [0,2214,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-28 07:10:23.541   504   715 I ActivityManager: Killing 2839:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 3075
+12-28 07:10:23.542   504   715 I am_kill : [0,2839,kz.qala.dala,0,stop kz.qala.dala due to from pid 3075]
+12-28 07:10:23.547   504   715 I ActivityManager: Killing 2871:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i1 (adj 0): isolated not needed
+12-28 07:10:23.547   504   715 I am_kill : [0,2871,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:10:23.590   504  2311 I am_proc_died: [0,2871,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-28 07:10:57.477   504  1992 I ActivityManager: Killing 3086:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 3324
+12-28 07:10:57.477   504  1992 I am_kill : [0,3086,kz.qala.dala,0,stop kz.qala.dala due to from pid 3324]
+12-28 07:10:57.478   504  1992 I ActivityManager: Killing 3114:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i2 (adj 0): isolated not needed
+12-28 07:10:57.479   504  1992 I am_kill : [0,3114,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:10:57.496   504  1647 I am_proc_died: [0,3114,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-28 07:11:35.382   504  1992 I ActivityManager: Killing 3334:kz.qala.dala/u0a141 (adj 0): stop kz.qala.dala due to from pid 3614
+12-28 07:11:35.382   504  1992 I am_kill : [0,3334,kz.qala.dala,0,stop kz.qala.dala due to from pid 3614]
+12-28 07:11:35.399   504  1992 I ActivityManager: Killing 3367:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i3 (adj 0): isolated not needed
+12-28 07:11:35.399   504  1992 I am_kill : [0,3367,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:11:35.430   504  1052 I am_proc_died: [0,3367,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-28 07:11:55.993   504  2555 I ActivityManager: Killing 3624:kz.qala.dala/u0a141 (adj 700): stop kz.qala.dala due to from pid 3888
+12-28 07:11:55.993   504  2555 I am_kill : [0,3624,kz.qala.dala,700,stop kz.qala.dala due to from pid 3888]
+12-28 07:11:56.003   504  2555 I ActivityManager: Killing 3648:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i4 (adj 0): isolated not needed
+12-28 07:11:56.003   504  2555 I am_kill : [0,3648,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:11:56.033   504  1737 I am_proc_died: [0,3648,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-28 07:12:21.206   504  3079 I ActivityManager: Killing 3901:kz.qala.dala/u0a141 (adj 700): stop kz.qala.dala due to from pid 4174
+12-28 07:12:21.206   504  3079 I am_kill : [0,3901,kz.qala.dala,700,stop kz.qala.dala due to from pid 4174]
+12-28 07:12:21.206   504  3079 I ActivityManager: Killing 3926:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i6 (adj 0): isolated not needed
+12-28 07:12:21.206   504  3079 I am_kill : [0,3926,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-28 07:12:21.228   504  3079 I am_proc_died: [0,3926,com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
