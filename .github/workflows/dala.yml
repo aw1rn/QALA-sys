@@ -1,0 +1,66 @@
+name: Dala Launcher APK
+on:
+  push:
+    branches: [dala-launcher]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build
+        run: gradle --no-daemon assembleRelease
+      - name: Sign
+        run: |
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          PW="$(openssl rand -hex 24)"
+          keytool -genkeypair -keystore ci.jks -storetype PKCS12 -alias qala -keyalg RSA -keysize 3072 \
+            -validity 10000 -storepass "$PW" -keypass "$PW" -dname "CN=QALA, O=QALA, L=Astana, C=KZ"
+          mkdir -p out shots
+          "$BT/apksigner" sign --ks ci.jks --ks-pass "pass:$PW" --ks-key-alias qala \
+            --out out/Dala-Launcher.apk app/build/outputs/apk/release/app-release-unsigned.apk
+          "$BT/apksigner" verify --print-certs out/Dala-Launcher.apk | head -3
+          rm -f ci.jks
+          ls -la out
+      - name: Other QALA apps for the test
+        run: |
+          git fetch -q --depth 1 origin apk-out
+          git show FETCH_HEAD:QALA.apk > /tmp/QALA.apk
+          git show FETCH_HEAD:QALA-Sport.apk > /tmp/QALA-Sport.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test on emulator
+        id: emu
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: python3 smoke.py
+      - name: Publish APK and screenshots to branch dala-out
+        if: always()
+        run: |
+          cp out/*.apk shots/ 2>/dev/null || true
+          cd shots
+          git init -q -b dala-out
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          echo "Build of ${GITHUB_SHA}, test ${{ steps.emu.outcome }}" > README.md
+          git add -A && git commit -qm "Dala ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" dala-out

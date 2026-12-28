@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="DalaTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dala_bg</item>
+        <item name="android:colorBackground">@color/dala_bg</item>
+        <item name="android:statusBarColor">@color/dala_bg</item>
+        <item name="android:navigationBarColor">@color/dala_bg</item>
+        <item name="android:colorAccent">#e8792a</item>
+    </style>
+    <color name="dala_bg">#1a120c</color>
+    <color name="ic_bg">#c2561c</color>
+</resources>
