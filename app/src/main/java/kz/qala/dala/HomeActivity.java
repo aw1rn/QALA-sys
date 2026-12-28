@@ -8,6 +8,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -50,6 +51,14 @@ public class HomeActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return true; // эта страница никуда не уходит: сайты открывает SiteActivity
+            }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                // система выгрузила страницу из памяти: рисуем экран заново, а не закрываемся
+                android.util.Log.w("Dala", "render gone, crash=" + (android.os.Build.VERSION.SDK_INT >= 26 && detail.didCrash()));
+                recreate();
+                return true;
             }
         });
         web.loadUrl(PAGE);
@@ -180,7 +189,7 @@ public class HomeActivity extends Activity {
         io.shutdownNow();
         WebView w = web;
         web = null;
-        w.destroy();
+        if (w != null) w.destroy();
         super.onDestroy();
     }
 }

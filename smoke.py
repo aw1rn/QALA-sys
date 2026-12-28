@@ -115,9 +115,13 @@ if PART == 'sites':
     sh('svc wifi disable; svc data disable'); time.sleep(3); fresh(); say(ready(), 'без сети главный экран открывается'); shot('40-offline')
     sh('input swipe 500 1500 500 500 300'); time.sleep(1); tap('Wiki'); time.sleep(6); shot('41-offline-site'); say(find('(?i)повторить') is not None, 'без сети сайт предлагает «Повторить»')
 if PART == 'paint':
-    start(); ready()
-    for i in range(3): log.write(f"     до картинки, Плитки: стекло {paint('tiles', False)} с, без размытия {paint('tiles-flat', True)} с\n")
-    start(); ready(); tap('Вид и тема'); tap('^Степь '); tap('Закрыть', True)
-    for i in range(3): log.write(f"     до картинки, Степь: стекло {paint('steppe', False)} с, без размытия {paint('steppe-flat', True)} с\n")
-bad = [l for l in adb('logcat', '-d').decode('utf8', 'replace').splitlines() if 'FATAL EXCEPTION' in l or ('android_asset' in l and 'CONSOLE' in l)]
+    start(); ready(); gone = 0
+    for i in range(12):
+        tap('Вид и тема'); tap('^Степь ' if i % 2 == 0 else '^Плитки '); tap('^Ночь ' if i % 4 < 2 else '^День '); tap('Закрыть', True)
+        if 'HomeActivity' not in top(): gone += 1; shot(f'60-gone-{i}'); start(); ready()
+    say(gone == 0, f'12 переключений видов и тем подряд, вылетов: {gone}')
+    shot('61-after-switching')
+bad = [l for l in adb('logcat', '-d').decode('utf8', 'replace').splitlines() if ('FATAL EXCEPTION' in l and 'UiAutomation' not in l) or ('android_asset' in l and 'CONSOLE' in l)]
 say(not bad, 'сбоев в журнале нет' if not bad else 'сбои: ' + ' // '.join(bad[:6]))
+for l in adb('logcat', '-d').decode('utf8', 'replace').splitlines():
+    if re.search(r'kz\.qala\.dala.*(died|crash|kill|ANR)|Fatal signal|F DEBUG|F libc|Render process|render gone|chromium.*(FATAL|gone)|lowmemorykiller.*Kill|am_(kill|crash|proc_died)|START u0.*(HOME|dala)', l): log.write('     ' + l[:230] + '\n')

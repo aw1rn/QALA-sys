@@ -212,6 +212,13 @@ public class SiteActivity extends Activity {
 
     private class Client extends WebViewClient {
         @Override
+        public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+            android.util.Log.w("Dala", "site render gone");
+            finish(); // возвращаемся на главный экран, а не закрываем весь лаунчер
+            return true;
+        }
+
+        @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
             String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
