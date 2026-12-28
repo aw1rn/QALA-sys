@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [ui, sites, paint]
+        part: [ui, sites, apps, paint]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

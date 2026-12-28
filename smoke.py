@@ -114,6 +114,11 @@ if PART == 'sites':
 
     sh('svc wifi disable; svc data disable'); time.sleep(3); fresh(); say(ready(), 'без сети главный экран открывается'); shot('40-offline')
     sh('input swipe 500 1500 500 500 300'); time.sleep(1); tap('Wiki'); time.sleep(6); shot('41-offline-site'); say(find('(?i)повторить') is not None, 'без сети сайт предлагает «Повторить»')
+if PART == 'apps':
+    for k, name in [('Qala Efir', 'efir'), ('Qala Music', 'music'), ('Qala Qino', 'qino'), ('Qala Sport', 'sport')]:
+        fresh(); ready(); tap(k); a = top(); s = site(f'21-{name}'); say('SiteActivity' in a and s is not None, f'{k}: сайт внутри лаунчера, {s} с, {a}')
+        if name == 'music': say(find('Шалқар') is not None, 'Music открылась сразу на радио')
+    sh('input keyevent 4'); time.sleep(3); shot('25-back'); say('HomeActivity' in top(), 'кнопка назад вернула на главный экран: ' + top())
 if PART == 'paint':
     start(); ready(); gone = 0
     for i in range(12):
